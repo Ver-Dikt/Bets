@@ -44,6 +44,24 @@ test('replay excludes future, simultaneous and late result observations', () => 
  assert.deepEqual(projectFeatures(archive,[],[next],'cs2',Date.parse(date(16))).get(next.id).vector,base.vector);
 });
 
+test('PGL Major form carries across stages of the same edition using only known results', () => {
+ const stageOne = {tournament:'PGL Major Singapore 2026 Stage 1',winner:'Bravo'};
+ const archive = [
+  series('cs-1',1,stageOne),
+  series('cs-2',2,{...stageOne,tournament:'PGL Major Singapore 2025 Stage 1'}),
+  series('cs-3',3,{...stageOne,resultObservedAt:date(6)}),
+  series('cs-target',5,{tournament:'PGL Major Singapore 2026 Stage 2'})
+ ];
+ const batch = replayResearch(archive,[],'cs2');
+ const row = batch.find(row=>row.id==='cs-target');
+ assert.equal(row.metadata.tournamentA,1);
+ assert.equal(row.metadata.tournamentB,1);
+ assert.ok(row.vector[featureNames.indexOf('tournamentForm')]<0);
+ const fixture = {...archive.at(-1),game:'cs2',status:'upcoming'};
+ const projected = projectFeatures(archive,[],[fixture],'cs2',Date.parse(date(4))).get(fixture.id);
+ assert.deepEqual(projected.metadata,row.metadata);
+});
+
 test('map result validation checks orientation and target wins', () => {
  assert.equal(observedMaps(series('x',1)),3);
  assert.equal(observedMaps(series('x',1,{wins:[1,2]})),null);

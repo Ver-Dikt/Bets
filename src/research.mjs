@@ -19,6 +19,12 @@ const day = 86400000;
 const pairKey = (a, b) => [a, b].sort().join('\u0000');
 const valid = row => row?.resultKind!=='technical' && row?.a && row.b && row.a !== row.b && [row.a, row.b].includes(row.winner) && Number.isFinite(Date.parse(row.date));
 const normalizedTag = value => typeof value === 'string' && value.trim() ? value.trim().toLowerCase() : null;
+const tournamentTag = value => {
+  const name = normalizedTag(value);
+  return /^pgl major .+ \d{4} stage [123]$/.test(name)
+    ? name.replace(/ stage [123]$/, '')
+    : name;
+};
 const mean = values => values.length ? values.reduce((sum, x) => sum + x, 0) / values.length : 0;
 const sorted = rows => [...rows].sort((a, b) => Date.parse(a.date) - Date.parse(b.date) || a.id.localeCompare(b.id));
 const times = knownTime;
@@ -98,7 +104,7 @@ function addSeries(state, row, available) {
   const bSkill = b.rating.elo;
   updateRatings(a.rating, b.rating, result, available, games[state.game]);
   for (const [name, team, win, opponent] of [[row.a, a, result, bSkill], [row.b, b, 1 - result, aSkill]]) {
-    team.recent.push({win, opponent, format: row.format, tournament: normalizedTag(row.tournament), patch: normalizedTag(row.patch)});
+    team.recent.push({win, opponent, format: row.format, tournament: tournamentTag(row.tournament), patch: normalizedTag(row.patch)});
     state.teams.set(name, team);
   }
   const key = pairKey(row.a, row.b);
@@ -124,7 +130,7 @@ function features(state, row, at) {
     .25 * (.5 + .75 * (form(legacyA.matches, 12) - form(legacyB.matches, 12))) +
     .1 * headRate(state.legacyPairs.get(key) ?? [], row.a);
   const legacy = state.game === 'dota' ? seriesChance(legacyMap, row.format, [0, 0]) : legacyMap;
-  const tournament = normalizedTag(row.tournament);
+  const tournament = tournamentTag(row.tournament);
   const latestPatch = team => [...team.mapRecent].reverse().find(entry => entry.patch)?.patch;
   const patchA = latestPatch(a);
   const patchB = latestPatch(b);
