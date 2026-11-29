@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28T22:50:40.666Z",
+  "updatedAt": "2026-11-29T15:39:55.606Z",
   "matches": [
     {
       "finishedAt": "2025-11-28T12:05:27.698Z",
@@ -184768,6 +184768,25 @@
       ]
     },
     {
+      "finishedAt": "2026-05-25T15:01:59.000Z",
+      "id": "dota-8825146210",
+      "discipline": "dota",
+      "date": "2026-05-25T14:34:24.000Z",
+      "a": "The Last Titan",
+      "b": "LV United",
+      "winner": "The Last Titan",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102013",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10145429",
+        "9878494"
+      ]
+    },
+    {
       "finishedAt": "2026-05-25T18:06:44.000Z",
       "id": "cs-121104",
       "discipline": "cs2",
@@ -184787,6 +184806,44 @@
       "providerTeamIds": [
         "7411",
         "22420"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T16:01:08.000Z",
+      "id": "dota-8825194009",
+      "discipline": "dota",
+      "date": "2026-05-25T15:07:34.000Z",
+      "a": "Cinqueblinks",
+      "b": "Air Defence",
+      "winner": "Cinqueblinks",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102040",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10060977",
+        "9530716"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T15:40:31.000Z",
+      "id": "dota-8825201226",
+      "discipline": "dota",
+      "date": "2026-05-25T15:12:15.000Z",
+      "a": "LV United",
+      "b": "The Last Titan",
+      "winner": "The Last Titan",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102013",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9878494",
+        "10145429"
       ]
     },
     {
@@ -184828,6 +184885,82 @@
       "providerTeamIds": [
         "23440",
         "24032"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T16:18:23.000Z",
+      "id": "dota-8825258054",
+      "discipline": "dota",
+      "date": "2026-05-25T15:53:33.000Z",
+      "a": "Foxy gaming",
+      "b": "Nova Pulse",
+      "winner": "Foxy gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102056",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "2443375",
+        "9767998"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T17:00:04.000Z",
+      "id": "dota-8825306228",
+      "discipline": "dota",
+      "date": "2026-05-25T16:28:57.000Z",
+      "a": "Air Defence",
+      "b": "Cinqueblinks",
+      "winner": "Air Defence",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102040",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9530716",
+        "10060977"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T17:03:32.000Z",
+      "id": "dota-8825308751",
+      "discipline": "dota",
+      "date": "2026-05-25T16:31:49.000Z",
+      "a": "Nova Pulse",
+      "b": "Foxy gaming",
+      "winner": "Foxy gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102056",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9767998",
+        "2443375"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T17:26:55.000Z",
+      "id": "dota-8825315572",
+      "discipline": "dota",
+      "date": "2026-05-25T16:37:00.000Z",
+      "a": "Roflan Buldiga",
+      "b": "loodowolfs",
+      "winner": "loodowolfs",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "WB team CyberClub CUP",
+      "leagueId": 17910,
+      "seriesId": "1102077",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10129317",
+        "9949210"
       ]
     },
     {
@@ -184963,6 +185096,63 @@
       ]
     },
     {
+      "finishedAt": "2026-05-25T18:03:28.000Z",
+      "id": "dota-8825366913",
+      "discipline": "dota",
+      "date": "2026-05-25T17:16:41.000Z",
+      "a": "wb farm pattern",
+      "b": "Ballas reborn",
+      "winner": "wb farm pattern",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "WB team CyberClub CUP",
+      "leagueId": 17910,
+      "seriesId": "1102093",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10157006",
+        "9957513"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T18:12:25.000Z",
+      "id": "dota-8825376811",
+      "discipline": "dota",
+      "date": "2026-05-25T17:25:26.000Z",
+      "a": "Cinqueblinks",
+      "b": "Air Defence",
+      "winner": "Air Defence",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102040",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10060977",
+        "9530716"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T18:43:55.000Z",
+      "id": "dota-8825416538",
+      "discipline": "dota",
+      "date": "2026-05-25T17:56:58.000Z",
+      "a": "loodowolfs",
+      "b": "Roflan Buldiga",
+      "winner": "loodowolfs",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "WB team CyberClub CUP",
+      "leagueId": 17910,
+      "seriesId": "1102111",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9949210",
+        "10129317"
+      ]
+    },
+    {
       "finishedAt": "2026-05-25T19:48:03.000Z",
       "id": "cs-119367",
       "discipline": "cs2",
@@ -185051,6 +185241,25 @@
       ]
     },
     {
+      "finishedAt": "2026-05-25T19:10:20.000Z",
+      "id": "dota-8825464885",
+      "discipline": "dota",
+      "date": "2026-05-25T18:35:50.000Z",
+      "a": "Ballas reborn",
+      "b": "wb farm pattern",
+      "winner": "Ballas reborn",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "WB team CyberClub CUP",
+      "leagueId": 17910,
+      "seriesId": "1102127",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9957513",
+        "10157006"
+      ]
+    },
+    {
       "finishedAt": "2026-05-25T21:25:28.000Z",
       "id": "cs-121109",
       "discipline": "cs2",
@@ -185070,6 +185279,139 @@
       "providerTeamIds": [
         "23187",
         "22939"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T19:36:42.000Z",
+      "id": "dota-8825479700",
+      "discipline": "dota",
+      "date": "2026-05-25T18:47:50.000Z",
+      "a": "Elite Eclipse",
+      "b": "Eye Gaming",
+      "winner": "Eye Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102132",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9729342",
+        "10007804"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T20:32:48.000Z",
+      "id": "dota-8825536610",
+      "discipline": "dota",
+      "date": "2026-05-25T19:37:00.000Z",
+      "a": "wb farm pattern",
+      "b": "Ballas reborn",
+      "winner": "wb farm pattern",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "WB team CyberClub CUP",
+      "leagueId": 17910,
+      "seriesId": "1102156",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10157006",
+        "9957513"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T20:56:15.000Z",
+      "id": "dota-8825556872",
+      "discipline": "dota",
+      "date": "2026-05-25T19:54:26.000Z",
+      "a": "Eye Gaming",
+      "b": "Elite Eclipse",
+      "winner": "Eye Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102164",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10007804",
+        "9461271"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T20:30:08.000Z",
+      "id": "dota-8825559104",
+      "discipline": "dota",
+      "date": "2026-05-25T20:02:38.000Z",
+      "a": "CrimsonSky",
+      "b": "DARKNESS GAMING",
+      "winner": "CrimsonSky",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102165",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9025669",
+        "8850015"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T21:10:49.000Z",
+      "id": "dota-8825606334",
+      "discipline": "dota",
+      "date": "2026-05-25T20:44:17.000Z",
+      "a": "DARKNESS GAMING",
+      "b": "CrimsonSky",
+      "winner": "DARKNESS GAMING",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102165",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8850015",
+        "9025669"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T22:34:02.000Z",
+      "id": "dota-8825628516",
+      "discipline": "dota",
+      "date": "2026-05-25T21:10:34.000Z",
+      "a": "Roflan Buldiga",
+      "b": "Ballas reborn",
+      "winner": "Ballas reborn",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "WB team CyberClub CUP",
+      "leagueId": 17910,
+      "seriesId": "1102187",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10129317",
+        "9957513"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T22:03:10.000Z",
+      "id": "dota-8825629619",
+      "discipline": "dota",
+      "date": "2026-05-25T21:11:22.000Z",
+      "a": "wb farm pattern",
+      "b": "loodowolfs",
+      "winner": "wb farm pattern",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "WB team CyberClub CUP",
+      "leagueId": 17910,
+      "seriesId": "1102188",
+      "seriesType": 2,
+      "providerTeamIds": [
+        "10157006",
+        "9949210"
       ]
     },
     {
@@ -185095,6 +185437,44 @@
       ]
     },
     {
+      "finishedAt": "2026-05-25T21:49:27.000Z",
+      "id": "dota-8825635447",
+      "discipline": "dota",
+      "date": "2026-05-25T21:19:05.000Z",
+      "a": "CrimsonSky",
+      "b": "DARKNESS GAMING",
+      "winner": "DARKNESS GAMING",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102165",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9025669",
+        "8850015"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T22:28:15.000Z",
+      "id": "dota-8825665128",
+      "discipline": "dota",
+      "date": "2026-05-25T22:02:17.000Z",
+      "a": "Night Vision",
+      "b": "Vitality Warriors",
+      "winner": "Vitality Warriors",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102195",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9005364",
+        "9048057"
+      ]
+    },
+    {
       "finishedAt": "2026-05-26T00:06:43.000Z",
       "id": "cs-121110",
       "discipline": "cs2",
@@ -185114,6 +185494,595 @@
       "providerTeamIds": [
         "23043",
         "22729"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T23:09:08.000Z",
+      "id": "dota-8825681775",
+      "discipline": "dota",
+      "date": "2026-05-25T22:26:00.000Z",
+      "a": "loodowolfs",
+      "b": "Kotyatki",
+      "winner": "loodowolfs",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "WB team CyberClub CUP",
+      "leagueId": 17910,
+      "seriesId": "1102200",
+      "seriesType": 2,
+      "providerTeamIds": [
+        "9949210",
+        "9938992"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T23:05:10.000Z",
+      "id": "dota-8825687476",
+      "discipline": "dota",
+      "date": "2026-05-25T22:35:49.000Z",
+      "a": "Vitality Warriors",
+      "b": "Night Vision",
+      "winner": "Vitality Warriors",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102195",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9048057",
+        "9005364"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T23:41:19.000Z",
+      "id": "dota-8825697100",
+      "discipline": "dota",
+      "date": "2026-05-25T22:53:02.000Z",
+      "a": "Ballas reborn",
+      "b": "Roflan Buldiga",
+      "winner": "Roflan Buldiga",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "WB team CyberClub CUP",
+      "leagueId": 17910,
+      "seriesId": "1102203",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9957513",
+        "10129317"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-25T23:43:33.000Z",
+      "id": "dota-8825708349",
+      "discipline": "dota",
+      "date": "2026-05-25T23:14:39.000Z",
+      "a": "FALL VICTIMS",
+      "b": "Silent killer",
+      "winner": "FALL VICTIMS",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102208",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8849837",
+        "8957156"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T00:12:14.000Z",
+      "id": "dota-8825718368",
+      "discipline": "dota",
+      "date": "2026-05-25T23:35:14.000Z",
+      "a": "loodowolfs",
+      "b": "wb farm pattern",
+      "winner": "loodowolfs",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "WB team CyberClub CUP",
+      "leagueId": 17910,
+      "seriesId": "1102215",
+      "seriesType": 2,
+      "providerTeamIds": [
+        "9949210",
+        "10157006"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T00:26:06.000Z",
+      "id": "dota-8825726196",
+      "discipline": "dota",
+      "date": "2026-05-25T23:54:10.000Z",
+      "a": "Silent killer",
+      "b": "FALL VICTIMS",
+      "winner": "Silent killer",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102208",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8957156",
+        "8849837"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T01:16:34.000Z",
+      "id": "dota-8825745704",
+      "discipline": "dota",
+      "date": "2026-05-26T00:32:48.000Z",
+      "a": "wb farm pattern",
+      "b": "loodowolfs",
+      "winner": "loodowolfs",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "WB team CyberClub CUP",
+      "leagueId": 17910,
+      "seriesId": "1102228",
+      "seriesType": 2,
+      "providerTeamIds": [
+        "10157006",
+        "9949210"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T01:05:10.000Z",
+      "id": "dota-8825748559",
+      "discipline": "dota",
+      "date": "2026-05-26T00:39:23.000Z",
+      "a": "FALL VICTIMS",
+      "b": "Silent killer",
+      "winner": "Silent killer",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102208",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8849837",
+        "8957156"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T02:00:34.000Z",
+      "id": "dota-8825772406",
+      "discipline": "dota",
+      "date": "2026-05-26T01:28:32.000Z",
+      "a": "FLYING FORTUNE",
+      "b": "HELLBEAR HEROES",
+      "winner": "FLYING FORTUNE",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102241",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8850016",
+        "8849850"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T02:37:35.000Z",
+      "id": "dota-8825793495",
+      "discipline": "dota",
+      "date": "2026-05-26T02:09:18.000Z",
+      "a": "HELLBEAR HEROES",
+      "b": "FLYING FORTUNE",
+      "winner": "HELLBEAR HEROES",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102241",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8849850",
+        "8850016"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T03:17:22.000Z",
+      "id": "dota-8825814056",
+      "discipline": "dota",
+      "date": "2026-05-26T02:47:59.000Z",
+      "a": "FLYING FORTUNE",
+      "b": "HELLBEAR HEROES",
+      "winner": "HELLBEAR HEROES",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102241",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8850016",
+        "8849850"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T04:13:16.000Z",
+      "id": "dota-8825825990",
+      "discipline": "dota",
+      "date": "2026-05-26T03:22:46.000Z",
+      "a": "Shinigami Gaming",
+      "b": "Nethercore",
+      "winner": "Shinigami Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102265",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9493513",
+        "9593609"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T04:37:49.000Z",
+      "id": "dota-8825856099",
+      "discipline": "dota",
+      "date": "2026-05-26T04:06:44.000Z",
+      "a": "Wiser Warriors",
+      "b": "LSG",
+      "winner": "LSG",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102270",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8629315",
+        "9425656"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T04:37:07.000Z",
+      "id": "dota-8825858032",
+      "discipline": "dota",
+      "date": "2026-05-26T04:09:28.000Z",
+      "a": "Nova Pulse",
+      "b": "Lunar Vibes",
+      "winner": "Nova Pulse",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102271",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9767998",
+        "9768002"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T05:02:07.000Z",
+      "id": "dota-8825865884",
+      "discipline": "dota",
+      "date": "2026-05-26T04:27:48.000Z",
+      "a": "Savage Wolves",
+      "b": "stek deal",
+      "winner": "stek deal",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Lunar Trophy ",
+      "leagueId": 19545,
+      "seriesId": "1102276",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10129133",
+        "9488152"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T05:04:08.000Z",
+      "id": "dota-8825871123",
+      "discipline": "dota",
+      "date": "2026-05-26T04:32:33.000Z",
+      "a": "Nethercore",
+      "b": "Shinigami Gaming",
+      "winner": "Shinigami Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102265",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9593609",
+        "9493513"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T05:23:12.000Z",
+      "id": "dota-8825880391",
+      "discipline": "dota",
+      "date": "2026-05-26T04:49:43.000Z",
+      "a": "LSG",
+      "b": "Wiser Warriors",
+      "winner": "LSG",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102270",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9425656",
+        "8629315"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T05:27:12.000Z",
+      "id": "dota-8825883035",
+      "discipline": "dota",
+      "date": "2026-05-26T04:54:37.000Z",
+      "a": "Lunar Vibes",
+      "b": "Nova Pulse",
+      "winner": "Nova Pulse",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102271",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768002",
+        "9767998"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T05:57:35.000Z",
+      "id": "dota-8825900347",
+      "discipline": "dota",
+      "date": "2026-05-26T05:26:40.000Z",
+      "a": "Dominion",
+      "b": "Elite Eclipse",
+      "winner": "Dominion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102284",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9730490",
+        "9563873"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T05:58:27.000Z",
+      "id": "dota-8825906368",
+      "discipline": "dota",
+      "date": "2026-05-26T05:36:15.000Z",
+      "a": "Savage Wolves",
+      "b": "stek deal",
+      "winner": "stek deal",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Lunar Trophy ",
+      "leagueId": 19545,
+      "seriesId": "1102276",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10129133",
+        "9488152"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T06:07:39.000Z",
+      "id": "dota-8825906232",
+      "discipline": "dota",
+      "date": "2026-05-26T05:37:23.000Z",
+      "a": "The Last Titan",
+      "b": "Foxy gaming",
+      "winner": "Foxy gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102287",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10145429",
+        "2443375"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T06:20:01.000Z",
+      "id": "dota-8825909765",
+      "discipline": "dota",
+      "date": "2026-05-26T05:43:33.000Z",
+      "a": "Night Force",
+      "b": "Riftwalkers",
+      "winner": "Night Force",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102289",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768243",
+        "9814269"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T07:19:20.000Z",
+      "id": "dota-8825926197",
+      "discipline": "dota",
+      "date": "2026-05-26T06:11:07.000Z",
+      "a": "Elite Eclipse",
+      "b": "Dominion",
+      "winner": "Dominion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102284",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9563873",
+        "9730490"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T06:51:14.000Z",
+      "id": "dota-8825930484",
+      "discipline": "dota",
+      "date": "2026-05-26T06:18:56.000Z",
+      "a": "Foxy gaming",
+      "b": "The Last Titan",
+      "winner": "Foxy gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102287",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "2443375",
+        "10145429"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T07:00:50.000Z",
+      "id": "dota-8825939431",
+      "discipline": "dota",
+      "date": "2026-05-26T06:33:49.000Z",
+      "a": "Riftwalkers",
+      "b": "Night Force",
+      "winner": "Riftwalkers",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102289",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9814269",
+        "9768243"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T07:46:25.000Z",
+      "id": "dota-8825956989",
+      "discipline": "dota",
+      "date": "2026-05-26T07:02:17.000Z",
+      "a": "LV United",
+      "b": "Dark Rebellion",
+      "winner": "Dark Rebellion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102293",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9878494",
+        "9426115"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T07:45:05.000Z",
+      "id": "dota-8825965926",
+      "discipline": "dota",
+      "date": "2026-05-26T07:16:24.000Z",
+      "a": "Night Force",
+      "b": "Riftwalkers",
+      "winner": "Night Force",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102289",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768243",
+        "9814269"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T07:49:56.000Z",
+      "id": "dota-8825966163",
+      "discipline": "dota",
+      "date": "2026-05-26T07:17:01.000Z",
+      "a": "D Family",
+      "b": "Velocity Viking",
+      "winner": "Velocity Viking",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Lunar Trophy ",
+      "leagueId": 19545,
+      "seriesId": "1102295",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10129693",
+        "10144667"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T08:17:41.000Z",
+      "id": "dota-8825984373",
+      "discipline": "dota",
+      "date": "2026-05-26T07:47:24.000Z",
+      "a": "Teiko",
+      "b": "Nethercore",
+      "winner": "Teiko",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102297",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9906210",
+        "9593609"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T08:32:03.000Z",
+      "id": "dota-8825992855",
+      "discipline": "dota",
+      "date": "2026-05-26T07:56:13.000Z",
+      "a": "Dark Rebellion",
+      "b": "LV United",
+      "winner": "LV United",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102293",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9426115",
+        "9878494"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T08:42:31.000Z",
+      "id": "dota-8825993964",
+      "discipline": "dota",
+      "date": "2026-05-26T07:57:11.000Z",
+      "a": "Team Falcons",
+      "b": "GLYPH",
+      "winner": "GLYPH",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102299",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9247354",
+        "10081680"
       ]
     },
     {
@@ -185183,6 +186152,25 @@
       ]
     },
     {
+      "finishedAt": "2026-05-26T08:36:32.000Z",
+      "id": "dota-8825996999",
+      "discipline": "dota",
+      "date": "2026-05-26T08:01:27.000Z",
+      "a": "PARIVISION",
+      "b": "OG",
+      "winner": "PARIVISION",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102301",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9824702",
+        "2586976"
+      ]
+    },
+    {
       "finishedAt": "2026-05-26T10:53:56.442Z",
       "id": "cs-121268",
       "discipline": "cs2",
@@ -185224,6 +186212,215 @@
       "providerTeamIds": [
         "5473",
         "21012"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T08:49:56.000Z",
+      "id": "dota-8826010607",
+      "discipline": "dota",
+      "date": "2026-05-26T08:20:17.000Z",
+      "a": "Velocity Viking",
+      "b": "D Family",
+      "winner": "Velocity Viking",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Lunar Trophy ",
+      "leagueId": 19545,
+      "seriesId": "1102295",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10144667",
+        "10129693"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T09:01:52.000Z",
+      "id": "dota-8826022731",
+      "discipline": "dota",
+      "date": "2026-05-26T08:36:47.000Z",
+      "a": "Nethercore",
+      "b": "Teiko",
+      "winner": "Teiko",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102302",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9593609",
+        "9729268"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T09:23:47.000Z",
+      "id": "dota-8826037635",
+      "discipline": "dota",
+      "date": "2026-05-26T08:57:31.000Z",
+      "a": "LV United",
+      "b": "Dark Rebellion",
+      "winner": "Dark Rebellion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102293",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9878494",
+        "9426115"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T09:34:54.000Z",
+      "id": "dota-8826042346",
+      "discipline": "dota",
+      "date": "2026-05-26T09:03:11.000Z",
+      "a": "BETBOOM TEAM",
+      "b": "LGD Gaming",
+      "winner": "LGD Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102303",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "8255888",
+        "10150538"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T09:58:55.000Z",
+      "id": "dota-8826052816",
+      "discipline": "dota",
+      "date": "2026-05-26T09:16:44.000Z",
+      "a": "Xtreme Gaming",
+      "b": "Team Liquid",
+      "winner": "Team Liquid",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102306",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "8261500",
+        "2163"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T10:06:26.000Z",
+      "id": "dota-8826068671",
+      "discipline": "dota",
+      "date": "2026-05-26T09:37:32.000Z",
+      "a": "Lunar Vibes",
+      "b": "Night Force",
+      "winner": "Night Force",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102311",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768002",
+        "9768243"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T10:42:31.000Z",
+      "id": "dota-8826097782",
+      "discipline": "dota",
+      "date": "2026-05-26T10:15:01.000Z",
+      "a": "Ghost Sheep",
+      "b": "Teiko",
+      "winner": "Ghost Sheep",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102317",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9636142",
+        "9729268"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T11:16:49.000Z",
+      "id": "dota-8826099852",
+      "discipline": "dota",
+      "date": "2026-05-26T10:15:16.000Z",
+      "a": "Aurora Gaming",
+      "b": "Iron Wing",
+      "winner": "Aurora Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102320",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9467224",
+        "10150413"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T10:47:12.000Z",
+      "id": "dota-8826102210",
+      "discipline": "dota",
+      "date": "2026-05-26T10:18:36.000Z",
+      "a": "Night Force",
+      "b": "Lunar Vibes",
+      "winner": "Night Force",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102311",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768243",
+        "9768002"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T11:01:15.000Z",
+      "id": "dota-8826110206",
+      "discipline": "dota",
+      "date": "2026-05-26T10:27:20.000Z",
+      "a": "Team Yandex",
+      "b": "Team Spirit",
+      "winner": "Team Yandex",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102322",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9823272",
+        "7119388"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T11:36:20.000Z",
+      "id": "dota-8826138447",
+      "discipline": "dota",
+      "date": "2026-05-26T10:58:12.000Z",
+      "a": "Teiko",
+      "b": "Ghost Sheep",
+      "winner": "Teiko",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1101931",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9729268",
+        "8831040"
       ]
     },
     {
@@ -185381,6 +186578,158 @@
       ]
     },
     {
+      "finishedAt": "2026-05-26T12:07:30.000Z",
+      "id": "dota-8826168772",
+      "discipline": "dota",
+      "date": "2026-05-26T11:28:24.000Z",
+      "a": "Team Falcons",
+      "b": "OG",
+      "winner": "Team Falcons",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102334",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9247354",
+        "2586976"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T12:23:58.000Z",
+      "id": "dota-8826189006",
+      "discipline": "dota",
+      "date": "2026-05-26T11:47:00.000Z",
+      "a": "LGD Gaming",
+      "b": "GLYPH",
+      "winner": "LGD Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102338",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10150538",
+        "10081680"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T12:29:32.000Z",
+      "id": "dota-8826194034",
+      "discipline": "dota",
+      "date": "2026-05-26T11:52:01.000Z",
+      "a": "Teiko",
+      "b": "Ghost Sheep",
+      "winner": "Teiko",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1101931",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9729268",
+        "8831040"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T12:45:18.000Z",
+      "id": "dota-8826206184",
+      "discipline": "dota",
+      "date": "2026-05-26T12:02:35.000Z",
+      "a": "不吃素",
+      "b": "软柿子人身意外饱险",
+      "winner": "软柿子人身意外饱险",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1102343",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "9366802",
+        "10144936"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T12:39:08.000Z",
+      "id": "dota-8826208948",
+      "discipline": "dota",
+      "date": "2026-05-26T12:05:03.000Z",
+      "a": "法式可颂蛋挞",
+      "b": "蛋仔派对",
+      "winner": "法式可颂蛋挞",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1102344",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "10151159",
+        "10150707"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T12:54:27.000Z",
+      "id": "dota-8826218381",
+      "discipline": "dota",
+      "date": "2026-05-26T12:14:04.000Z",
+      "a": "兄弟DOTA",
+      "b": "汤臣一品",
+      "winner": "兄弟DOTA",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1102349",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "10144969",
+        "10150644"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T12:43:27.000Z",
+      "id": "dota-8826220238",
+      "discipline": "dota",
+      "date": "2026-05-26T12:14:34.000Z",
+      "a": "Dark Rebellion",
+      "b": "Nova Pulse",
+      "winner": "Dark Rebellion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102351",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9426115",
+        "9767998"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T13:03:29.000Z",
+      "id": "dota-8826240943",
+      "discipline": "dota",
+      "date": "2026-05-26T12:30:51.000Z",
+      "a": "莲陈诀",
+      "b": "PSG.LGD",
+      "winner": "莲陈诀",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1102362",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "9980793",
+        "9580444"
+      ]
+    },
+    {
       "finishedAt": "2026-05-26T14:06:14.000Z",
       "id": "cs-121503",
       "discipline": "cs2",
@@ -185400,6 +186749,101 @@
       "providerTeamIds": [
         "23441",
         "9756"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T13:14:44.000Z",
+      "id": "dota-8826258112",
+      "discipline": "dota",
+      "date": "2026-05-26T12:43:35.000Z",
+      "a": "PARIVISION",
+      "b": "Xtreme Gaming",
+      "winner": "PARIVISION",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102368",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9824702",
+        "8261500"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T13:16:35.000Z",
+      "id": "dota-8826268112",
+      "discipline": "dota",
+      "date": "2026-05-26T12:51:01.000Z",
+      "a": "Aurora Gaming",
+      "b": "BETBOOM TEAM",
+      "winner": "BETBOOM TEAM",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102372",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9467224",
+        "8255888"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T13:21:41.000Z",
+      "id": "dota-8826268665",
+      "discipline": "dota",
+      "date": "2026-05-26T12:51:31.000Z",
+      "a": "Nova Pulse",
+      "b": "Dark Rebellion",
+      "winner": "Dark Rebellion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102351",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9767998",
+        "9426115"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T13:35:35.000Z",
+      "id": "dota-8826283719",
+      "discipline": "dota",
+      "date": "2026-05-26T13:02:33.000Z",
+      "a": "蛋仔派对",
+      "b": "法式可颂蛋挞",
+      "winner": "法式可颂蛋挞",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1102375",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "10150707",
+        "10151159"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T13:19:00.000Z",
+      "id": "dota-8826283627",
+      "discipline": "dota",
+      "date": "2026-05-26T13:02:45.000Z",
+      "a": "软柿子人身意外饱险",
+      "b": "不吃素",
+      "winner": "软柿子人身意外饱险",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1102374",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "10144936",
+        "9366802"
       ]
     },
     {
@@ -185425,6 +186869,101 @@
       ]
     },
     {
+      "finishedAt": "2026-05-26T13:43:15.000Z",
+      "id": "dota-8826291933",
+      "discipline": "dota",
+      "date": "2026-05-26T13:10:40.000Z",
+      "a": "Air Defence",
+      "b": "Nethercore",
+      "winner": "Nethercore",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102378",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9530716",
+        "9593609"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T13:58:03.000Z",
+      "id": "dota-8826305243",
+      "discipline": "dota",
+      "date": "2026-05-26T13:17:38.000Z",
+      "a": "汤臣一品",
+      "b": "兄弟DOTA",
+      "winner": "兄弟DOTA",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1102381",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "10150644",
+        "10144969"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T14:28:41.000Z",
+      "id": "dota-8826317115",
+      "discipline": "dota",
+      "date": "2026-05-26T13:25:51.000Z",
+      "a": "PSG.LGD",
+      "b": "莲陈诀",
+      "winner": "莲陈诀",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1102387",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "9580444",
+        "9980793"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T14:04:56.000Z",
+      "id": "dota-8826326176",
+      "discipline": "dota",
+      "date": "2026-05-26T13:32:59.000Z",
+      "a": "Wiser Warriors",
+      "b": "The Last Titan",
+      "winner": "Wiser Warriors",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102390",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8629315",
+        "10145429"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T14:32:50.000Z",
+      "id": "dota-8826341985",
+      "discipline": "dota",
+      "date": "2026-05-26T13:43:07.000Z",
+      "a": "Team Spirit",
+      "b": "Iron Wing",
+      "winner": "Team Spirit",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102393",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "7119388",
+        "10150413"
+      ]
+    },
+    {
       "finishedAt": "2026-05-26T15:28:57.017Z",
       "id": "cs-121148",
       "discipline": "cs2",
@@ -185444,6 +186983,63 @@
       "providerTeamIds": [
         "10994",
         "20952"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T14:15:22.000Z",
+      "id": "dota-8826347921",
+      "discipline": "dota",
+      "date": "2026-05-26T13:47:11.000Z",
+      "a": "Team Yandex",
+      "b": "Team Liquid",
+      "winner": "Team Yandex",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102396",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9823272",
+        "2163"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T14:41:56.000Z",
+      "id": "dota-8826353613",
+      "discipline": "dota",
+      "date": "2026-05-26T13:51:43.000Z",
+      "a": "九州忠诚",
+      "b": "海南水果大亨",
+      "winner": "海南水果大亨",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1102398",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10150388",
+        "10151030"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T14:52:04.000Z",
+      "id": "dota-8826362754",
+      "discipline": "dota",
+      "date": "2026-05-26T13:57:33.000Z",
+      "a": "你也想喝酒吗",
+      "b": "软柿子人身意外饱险",
+      "winner": "软柿子人身意外饱险",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1102401",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10151952",
+        "10144936"
       ]
     },
     {
@@ -185488,6 +187084,25 @@
       "providerTeamIds": [
         "23107",
         "22185"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T14:23:02.000Z",
+      "id": "dota-8826368986",
+      "discipline": "dota",
+      "date": "2026-05-26T14:01:23.000Z",
+      "a": "Nethercore",
+      "b": "Air Defence",
+      "winner": "Nethercore",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102378",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9593609",
+        "9530716"
       ]
     },
     {
@@ -185576,6 +187191,25 @@
       ]
     },
     {
+      "finishedAt": "2026-05-26T14:44:28.000Z",
+      "id": "dota-8826387068",
+      "discipline": "dota",
+      "date": "2026-05-26T14:13:22.000Z",
+      "a": "The Last Titan",
+      "b": "Wiser Warriors",
+      "winner": "Wiser Warriors",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102390",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10145429",
+        "8629315"
+      ]
+    },
+    {
       "finishedAt": "2026-05-26T16:40:08.000Z",
       "id": "cs-120785",
       "discipline": "cs2",
@@ -185595,6 +187229,101 @@
       "providerTeamIds": [
         "1406",
         "21062"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T15:31:55.000Z",
+      "id": "dota-8826437838",
+      "discipline": "dota",
+      "date": "2026-05-26T14:46:36.000Z",
+      "a": "Xtreme Gaming",
+      "b": "OG",
+      "winner": "Xtreme Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102418",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "8261500",
+        "2586976"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T15:24:11.000Z",
+      "id": "dota-8826451072",
+      "discipline": "dota",
+      "date": "2026-05-26T14:56:19.000Z",
+      "a": "LV United",
+      "b": "Lunar Vibes",
+      "winner": "LV United",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102422",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9878494",
+        "9768002"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T15:46:22.000Z",
+      "id": "dota-8826446566",
+      "discipline": "dota",
+      "date": "2026-05-26T15:03:44.000Z",
+      "a": "Cinqueblinks",
+      "b": "Air Defence",
+      "winner": "Air Defence",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102420",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10156935",
+        "9530716"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T16:04:04.000Z",
+      "id": "dota-8826468180",
+      "discipline": "dota",
+      "date": "2026-05-26T15:06:51.000Z",
+      "a": "LGD Gaming",
+      "b": "Team Falcons",
+      "winner": "Team Falcons",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102430",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10150538",
+        "9247354"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T16:02:32.000Z",
+      "id": "dota-8826503708",
+      "discipline": "dota",
+      "date": "2026-05-26T15:32:32.000Z",
+      "a": "Lunar Vibes",
+      "b": "LV United",
+      "winner": "LV United",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102422",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768002",
+        "9878494"
       ]
     },
     {
@@ -185620,6 +187349,44 @@
       ]
     },
     {
+      "finishedAt": "2026-05-26T16:39:04.000Z",
+      "id": "dota-8826537048",
+      "discipline": "dota",
+      "date": "2026-05-26T15:57:01.000Z",
+      "a": "Aurora Gaming",
+      "b": "GLYPH",
+      "winner": "GLYPH",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102445",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9467224",
+        "10081680"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T16:39:44.000Z",
+      "id": "dota-8826546060",
+      "discipline": "dota",
+      "date": "2026-05-26T16:03:44.000Z",
+      "a": "Air Defence",
+      "b": "Cinqueblinks",
+      "winner": "Air Defence",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102448",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9530716",
+        "10060977"
+      ]
+    },
+    {
       "finishedAt": "2026-05-26T17:44:21.000Z",
       "id": "cs-119366",
       "discipline": "cs2",
@@ -185639,6 +187406,25 @@
       "providerTeamIds": [
         "2740",
         "2744"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T17:30:01.000Z",
+      "id": "dota-8826591758",
+      "discipline": "dota",
+      "date": "2026-05-26T16:38:04.000Z",
+      "a": "PARIVISION",
+      "b": "Team Yandex",
+      "winner": "Team Yandex",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102461",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9824702",
+        "9823272"
       ]
     },
     {
@@ -185752,6 +187538,25 @@
       ]
     },
     {
+      "finishedAt": "2026-05-26T17:35:19.000Z",
+      "id": "dota-8826631538",
+      "discipline": "dota",
+      "date": "2026-05-26T17:09:17.000Z",
+      "a": "Iron Wing",
+      "b": "Team Liquid",
+      "winner": "Iron Wing",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102470",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10150413",
+        "2163"
+      ]
+    },
+    {
       "finishedAt": "2026-05-26T20:14:18.000Z",
       "id": "cs-121510",
       "discipline": "cs2",
@@ -185796,6 +187601,63 @@
       ]
     },
     {
+      "finishedAt": "2026-05-26T18:06:52.000Z",
+      "id": "dota-8826656828",
+      "discipline": "dota",
+      "date": "2026-05-26T17:30:29.000Z",
+      "a": "Eye Gaming",
+      "b": "Dominion",
+      "winner": "Eye Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102482",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9995737",
+        "9564280"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T18:38:32.000Z",
+      "id": "dota-8826691962",
+      "discipline": "dota",
+      "date": "2026-05-26T17:57:19.000Z",
+      "a": "Team Spirit",
+      "b": "BETBOOM TEAM",
+      "winner": "BETBOOM TEAM",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102488",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "7119388",
+        "8255888"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T18:58:46.000Z",
+      "id": "dota-8826726482",
+      "discipline": "dota",
+      "date": "2026-05-26T18:25:06.000Z",
+      "a": "Dominion",
+      "b": "Eye Gaming",
+      "winner": "Dominion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102482",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9564280",
+        "9995737"
+      ]
+    },
+    {
       "finishedAt": "2026-05-26T18:30:01.000Z",
       "id": "cs-121505",
       "discipline": "cs2",
@@ -185812,6 +187674,44 @@
       "providerTeamIds": [
         "24034",
         "9737"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T19:59:12.000Z",
+      "id": "dota-8826788734",
+      "discipline": "dota",
+      "date": "2026-05-26T19:17:41.000Z",
+      "a": "Dominion",
+      "b": "Eye Gaming",
+      "winner": "Dominion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102482",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9564280",
+        "9995737"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T20:31:51.000Z",
+      "id": "dota-8826839821",
+      "discipline": "dota",
+      "date": "2026-05-26T20:02:07.000Z",
+      "a": "HELLBEAR HEROES",
+      "b": "CrimsonSky",
+      "winner": "CrimsonSky",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102531",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8849850",
+        "9025669"
       ]
     },
     {
@@ -185859,6 +187759,139 @@
       ]
     },
     {
+      "finishedAt": "2026-05-26T21:15:22.000Z",
+      "id": "dota-8826878944",
+      "discipline": "dota",
+      "date": "2026-05-26T20:41:27.000Z",
+      "a": "CrimsonSky",
+      "b": "HELLBEAR HEROES",
+      "winner": "CrimsonSky",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102531",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9025669",
+        "8849850"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T21:59:51.000Z",
+      "id": "dota-8826916067",
+      "discipline": "dota",
+      "date": "2026-05-26T21:25:29.000Z",
+      "a": "FLYING FORTUNE",
+      "b": "FALL VICTIMS",
+      "winner": "FLYING FORTUNE",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102556",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8850016",
+        "8849837"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T22:46:27.000Z",
+      "id": "dota-8826950190",
+      "discipline": "dota",
+      "date": "2026-05-26T22:15:05.000Z",
+      "a": "FALL VICTIMS",
+      "b": "FLYING FORTUNE",
+      "winner": "FLYING FORTUNE",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102556",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8849837",
+        "8850016"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T23:15:23.000Z",
+      "id": "dota-8826957169",
+      "discipline": "dota",
+      "date": "2026-05-26T22:21:01.000Z",
+      "a": "lee lr",
+      "b": "Rangoon",
+      "winner": "Rangoon",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Immigrant Night Club #1",
+      "leagueId": 19752,
+      "seriesId": "1102563",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "8464190",
+        "10089085"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-26T23:35:40.000Z",
+      "id": "dota-8826979273",
+      "discipline": "dota",
+      "date": "2026-05-26T23:02:53.000Z",
+      "a": "DARKNESS GAMING",
+      "b": "Night Vision",
+      "winner": "Night Vision",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102567",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8850015",
+        "9005364"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T00:08:46.000Z",
+      "id": "dota-8826999594",
+      "discipline": "dota",
+      "date": "2026-05-26T23:43:10.000Z",
+      "a": "Night Vision",
+      "b": "DARKNESS GAMING",
+      "winner": "Night Vision",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102567",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9005364",
+        "8850015"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T00:54:12.000Z",
+      "id": "dota-8827017485",
+      "discipline": "dota",
+      "date": "2026-05-27T00:21:27.000Z",
+      "a": "Vitality Warriors",
+      "b": "Silent killer",
+      "winner": "Vitality Warriors",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102591",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9048057",
+        "8957156"
+      ]
+    },
+    {
       "finishedAt": "2026-05-27T02:46:49.000Z",
       "id": "cs-121347",
       "discipline": "cs2",
@@ -185878,6 +187911,405 @@
       "providerTeamIds": [
         "7430",
         "24126"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T01:36:09.000Z",
+      "id": "dota-8827042224",
+      "discipline": "dota",
+      "date": "2026-05-27T01:11:27.000Z",
+      "a": "Silent killer",
+      "b": "Vitality Warriors",
+      "winner": "Silent killer",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102591",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8957156",
+        "9048057"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T02:18:24.000Z",
+      "id": "dota-8827058172",
+      "discipline": "dota",
+      "date": "2026-05-27T01:44:26.000Z",
+      "a": "Vitality Warriors",
+      "b": "Silent killer",
+      "winner": "Vitality Warriors",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102591",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9048057",
+        "8957156"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T03:42:47.000Z",
+      "id": "dota-8827108853",
+      "discipline": "dota",
+      "date": "2026-05-27T03:15:26.000Z",
+      "a": "Elite Eclipse",
+      "b": "Teiko",
+      "winner": "Elite Eclipse",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102630",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9878408",
+        "9850400"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T04:43:02.000Z",
+      "id": "dota-8827133285",
+      "discipline": "dota",
+      "date": "2026-05-27T03:58:06.000Z",
+      "a": "Teiko",
+      "b": "Elite Eclipse",
+      "winner": "Elite Eclipse",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102630",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9850400",
+        "9878408"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T04:43:27.000Z",
+      "id": "dota-8827136859",
+      "discipline": "dota",
+      "date": "2026-05-27T04:05:06.000Z",
+      "a": "The Last Titan",
+      "b": "Night Force",
+      "winner": "Night Force",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102640",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10145429",
+        "9768243"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T04:43:26.000Z",
+      "id": "dota-8827140852",
+      "discipline": "dota",
+      "date": "2026-05-27T04:12:09.000Z",
+      "a": "Dark Rebellion",
+      "b": "Foxy gaming",
+      "winner": "Dark Rebellion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102643",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9426115",
+        "2443375"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T04:44:03.000Z",
+      "id": "dota-8827146519",
+      "discipline": "dota",
+      "date": "2026-05-27T04:23:30.000Z",
+      "a": "Shark Squad",
+      "b": "Velocity Viking",
+      "winner": "Shark Squad",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Lunar Trophy ",
+      "leagueId": 19545,
+      "seriesId": "1102644",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10157319",
+        "10144667"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T05:28:14.000Z",
+      "id": "dota-8827165107",
+      "discipline": "dota",
+      "date": "2026-05-27T04:55:48.000Z",
+      "a": "Night Force",
+      "b": "The Last Titan",
+      "winner": "Night Force",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102640",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768243",
+        "10145429"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T05:30:55.000Z",
+      "id": "dota-8827167203",
+      "discipline": "dota",
+      "date": "2026-05-27T04:58:56.000Z",
+      "a": "Foxy gaming",
+      "b": "Dark Rebellion",
+      "winner": "Foxy gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102643",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "2443375",
+        "9426115"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T05:39:38.000Z",
+      "id": "dota-8827170962",
+      "discipline": "dota",
+      "date": "2026-05-27T05:05:41.000Z",
+      "a": "Nethercore",
+      "b": "Elite Eclipse",
+      "winner": "Nethercore",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102650",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9593609",
+        "9878408"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T06:20:22.000Z",
+      "id": "dota-8827193189",
+      "discipline": "dota",
+      "date": "2026-05-27T05:44:36.000Z",
+      "a": "LSG",
+      "b": "Riftwalkers",
+      "winner": "Riftwalkers",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102654",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9425656",
+        "9814269"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T06:17:55.000Z",
+      "id": "dota-8827193373",
+      "discipline": "dota",
+      "date": "2026-05-27T05:45:14.000Z",
+      "a": "Dark Rebellion",
+      "b": "Foxy gaming",
+      "winner": "Foxy gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102643",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9426115",
+        "2443375"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T06:18:54.000Z",
+      "id": "dota-8827203309",
+      "discipline": "dota",
+      "date": "2026-05-27T05:59:57.000Z",
+      "a": "Elite Eclipse",
+      "b": "Nethercore",
+      "winner": "Nethercore",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102650",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9878408",
+        "9593609"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T07:10:30.000Z",
+      "id": "dota-8827222540",
+      "discipline": "dota",
+      "date": "2026-05-27T06:31:25.000Z",
+      "a": "Riftwalkers",
+      "b": "LSG",
+      "winner": "LSG",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102654",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9814269",
+        "9425656"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T07:05:49.000Z",
+      "id": "dota-8827224993",
+      "discipline": "dota",
+      "date": "2026-05-27T06:34:43.000Z",
+      "a": "Nova Pulse",
+      "b": "LV United",
+      "winner": "LV United",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102660",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9767998",
+        "9878494"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T07:51:47.000Z",
+      "id": "dota-8827246237",
+      "discipline": "dota",
+      "date": "2026-05-27T07:09:54.000Z",
+      "a": "Roar",
+      "b": "Carstensz Esports",
+      "winner": "Carstensz Esports",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Lunar Trophy ",
+      "leagueId": 19545,
+      "seriesId": "1102665",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9885310",
+        "9098294"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T07:52:30.000Z",
+      "id": "dota-8827253448",
+      "discipline": "dota",
+      "date": "2026-05-27T07:17:44.000Z",
+      "a": "LV United",
+      "b": "Nova Pulse",
+      "winner": "Nova Pulse",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102660",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9878494",
+        "9767998"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T07:46:56.000Z",
+      "id": "dota-8827255762",
+      "discipline": "dota",
+      "date": "2026-05-27T07:20:27.000Z",
+      "a": "LSG",
+      "b": "Riftwalkers",
+      "winner": "Riftwalkers",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102654",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9425656",
+        "9814269"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T08:04:38.000Z",
+      "id": "dota-8827263526",
+      "discipline": "dota",
+      "date": "2026-05-27T07:31:05.000Z",
+      "a": "Nethercore",
+      "b": "Teiko",
+      "winner": "Nethercore",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102662",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9593609",
+        "9906210"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T08:37:25.000Z",
+      "id": "dota-8827282767",
+      "discipline": "dota",
+      "date": "2026-05-27T07:56:58.000Z",
+      "a": "Xtreme Gaming",
+      "b": "Team Falcons",
+      "winner": "Team Falcons",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102668",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "8261500",
+        "9247354"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T08:37:58.000Z",
+      "id": "dota-8827284410",
+      "discipline": "dota",
+      "date": "2026-05-27T07:59:57.000Z",
+      "a": "Foxy gaming",
+      "b": "Wiser Warriors",
+      "winner": "Wiser Warriors",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102670",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "2443375",
+        "8629315"
       ]
     },
     {
@@ -185969,6 +188401,44 @@
       ]
     },
     {
+      "finishedAt": "2026-05-27T08:52:22.000Z",
+      "id": "dota-8827289834",
+      "discipline": "dota",
+      "date": "2026-05-27T08:06:13.000Z",
+      "a": "LGD Gaming",
+      "b": "Aurora Gaming",
+      "winner": "LGD Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102671",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10150538",
+        "9467224"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T08:33:03.000Z",
+      "id": "dota-8827290720",
+      "discipline": "dota",
+      "date": "2026-05-27T08:08:02.000Z",
+      "a": "Nova Pulse",
+      "b": "LV United",
+      "winner": "Nova Pulse",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102660",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9767998",
+        "9878494"
+      ]
+    },
+    {
       "finishedAt": "2026-05-27T10:09:44.725Z",
       "id": "cs-121391",
       "discipline": "cs2",
@@ -186013,6 +188483,120 @@
       ]
     },
     {
+      "finishedAt": "2026-05-27T09:02:28.000Z",
+      "id": "dota-8827297225",
+      "discipline": "dota",
+      "date": "2026-05-27T08:15:34.000Z",
+      "a": "Roar",
+      "b": "Carstensz Esports",
+      "winner": "Roar",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Lunar Trophy ",
+      "leagueId": 19545,
+      "seriesId": "1102665",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9885310",
+        "9098294"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T08:46:06.000Z",
+      "id": "dota-8827299376",
+      "discipline": "dota",
+      "date": "2026-05-27T08:18:23.000Z",
+      "a": "Teiko",
+      "b": "Nethercore",
+      "winner": "Teiko",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102673",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9729268",
+        "9593609"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T09:19:23.000Z",
+      "id": "dota-8827321459",
+      "discipline": "dota",
+      "date": "2026-05-27T08:46:45.000Z",
+      "a": "Wiser Warriors",
+      "b": "Foxy gaming",
+      "winner": "Foxy gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102670",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8629315",
+        "2443375"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T09:47:00.000Z",
+      "id": "dota-8827339763",
+      "discipline": "dota",
+      "date": "2026-05-27T09:08:34.000Z",
+      "a": "Team Spirit",
+      "b": "GLYPH",
+      "winner": "Team Spirit",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102678",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "7119388",
+        "10081680"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T09:42:22.000Z",
+      "id": "dota-8827351366",
+      "discipline": "dota",
+      "date": "2026-05-27T09:22:17.000Z",
+      "a": "OG",
+      "b": "Team Yandex",
+      "winner": "Team Yandex",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102679",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "2586976",
+        "9823272"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T09:58:02.000Z",
+      "id": "dota-8827353357",
+      "discipline": "dota",
+      "date": "2026-05-27T09:29:42.000Z",
+      "a": "Nethercore",
+      "b": "Teiko",
+      "winner": "Teiko",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102673",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9593609",
+        "9729268"
+      ]
+    },
+    {
       "finishedAt": "2026-05-27T09:30:01.000Z",
       "id": "cs-121563",
       "discipline": "cs2",
@@ -186029,6 +188613,44 @@
       "providerTeamIds": [
         "23158",
         "23058"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T10:01:37.000Z",
+      "id": "dota-8827357534",
+      "discipline": "dota",
+      "date": "2026-05-27T09:30:01.000Z",
+      "a": "Foxy gaming",
+      "b": "Wiser Warriors",
+      "winner": "Foxy gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102670",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "2443375",
+        "8629315"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T10:15:32.000Z",
+      "id": "dota-8827349524",
+      "discipline": "dota",
+      "date": "2026-05-27T09:30:15.000Z",
+      "a": "Carstensz Esports",
+      "b": "Roar",
+      "winner": "Carstensz Esports",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Lunar Trophy ",
+      "leagueId": 19545,
+      "seriesId": "1102665",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9098294",
+        "9885310"
       ]
     },
     {
@@ -186051,6 +188673,82 @@
       "providerTeamIds": [
         "696",
         "22218"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T10:55:36.000Z",
+      "id": "dota-8827394170",
+      "discipline": "dota",
+      "date": "2026-05-27T10:11:23.000Z",
+      "a": "PARIVISION",
+      "b": "Iron Wing",
+      "winner": "PARIVISION",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102686",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9824702",
+        "10150413"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T11:02:30.000Z",
+      "id": "dota-8827394869",
+      "discipline": "dota",
+      "date": "2026-05-27T10:13:01.000Z",
+      "a": "Dark Rebellion",
+      "b": "Lunar Vibes",
+      "winner": "Lunar Vibes",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102687",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9426115",
+        "9768002"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T11:21:38.000Z",
+      "id": "dota-8827398120",
+      "discipline": "dota",
+      "date": "2026-05-27T10:15:39.000Z",
+      "a": "Team Liquid",
+      "b": "BETBOOM TEAM",
+      "winner": "Team Liquid",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102689",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "2163",
+        "8255888"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T11:02:28.000Z",
+      "id": "dota-8827412844",
+      "discipline": "dota",
+      "date": "2026-05-27T10:32:16.000Z",
+      "a": "Ghost Sheep",
+      "b": "Cinqueblinks",
+      "winner": "Ghost Sheep",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102690",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8831040",
+        "10060977"
       ]
     },
     {
@@ -186142,6 +188840,25 @@
       ]
     },
     {
+      "finishedAt": "2026-05-27T11:28:08.000Z",
+      "id": "dota-8827451089",
+      "discipline": "dota",
+      "date": "2026-05-27T11:11:05.000Z",
+      "a": "Lunar Vibes",
+      "b": "Dark Rebellion",
+      "winner": "Lunar Vibes",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102687",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768002",
+        "9426115"
+      ]
+    },
+    {
       "finishedAt": "2026-05-27T13:19:42.432Z",
       "id": "cs-120885",
       "discipline": "cs2",
@@ -186208,6 +188925,158 @@
       ]
     },
     {
+      "finishedAt": "2026-05-27T11:56:36.000Z",
+      "id": "dota-8827464470",
+      "discipline": "dota",
+      "date": "2026-05-27T11:23:22.000Z",
+      "a": "Team Falcons",
+      "b": "Aurora Gaming",
+      "winner": "Team Falcons",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102700",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9247354",
+        "9467224"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T12:07:20.000Z",
+      "id": "dota-8827488738",
+      "discipline": "dota",
+      "date": "2026-05-27T11:45:34.000Z",
+      "a": "Cinqueblinks",
+      "b": "Ghost Sheep",
+      "winner": "Ghost Sheep",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102703",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10060977",
+        "9636142"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T12:35:56.000Z",
+      "id": "dota-8827492535",
+      "discipline": "dota",
+      "date": "2026-05-27T11:49:02.000Z",
+      "a": "Xtreme Gaming",
+      "b": "Team Yandex",
+      "winner": "Team Yandex",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102704",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "8261500",
+        "9823272"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T12:58:53.000Z",
+      "id": "dota-8827509955",
+      "discipline": "dota",
+      "date": "2026-05-27T12:04:29.000Z",
+      "a": "九州忠诚",
+      "b": "汤臣一品",
+      "winner": "九州忠诚",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1102707",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "10150388",
+        "10150644"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T12:43:16.000Z",
+      "id": "dota-8827513133",
+      "discipline": "dota",
+      "date": "2026-05-27T12:07:32.000Z",
+      "a": "毒爆虫孵化池",
+      "b": "法式可颂蛋挞",
+      "winner": "法式可颂蛋挞",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1102709",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "10144976",
+        "10151159"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T12:41:30.000Z",
+      "id": "dota-8827517669",
+      "discipline": "dota",
+      "date": "2026-05-27T12:11:45.000Z",
+      "a": "The Last Titan",
+      "b": "Riftwalkers",
+      "winner": "The Last Titan",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102712",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10145429",
+        "9814269"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T12:55:50.000Z",
+      "id": "dota-8827534616",
+      "discipline": "dota",
+      "date": "2026-05-27T12:25:11.000Z",
+      "a": "Team Spirit",
+      "b": "LGD Gaming",
+      "winner": "LGD Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102722",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "7119388",
+        "10150538"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T13:18:21.000Z",
+      "id": "dota-8827565309",
+      "discipline": "dota",
+      "date": "2026-05-27T12:49:56.000Z",
+      "a": "Riftwalkers",
+      "b": "The Last Titan",
+      "winner": "The Last Titan",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102712",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9814269",
+        "10145429"
+      ]
+    },
+    {
       "finishedAt": "2026-05-27T14:33:09.000Z",
       "id": "cs-119789",
       "discipline": "cs2",
@@ -186230,6 +189099,63 @@
       ]
     },
     {
+      "finishedAt": "2026-05-27T13:56:32.000Z",
+      "id": "dota-8827581036",
+      "discipline": "dota",
+      "date": "2026-05-27T13:03:26.000Z",
+      "a": "法式可颂蛋挞",
+      "b": "毒爆虫孵化池",
+      "winner": "法式可颂蛋挞",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1102740",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "10151159",
+        "10144976"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T13:41:35.000Z",
+      "id": "dota-8827587394",
+      "discipline": "dota",
+      "date": "2026-05-27T13:07:32.000Z",
+      "a": "Kiba Arms",
+      "b": "Nethercore",
+      "winner": "Kiba Arms",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102744",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10121883",
+        "9691942"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T13:41:58.000Z",
+      "id": "dota-8827591403",
+      "discipline": "dota",
+      "date": "2026-05-27T13:09:13.000Z",
+      "a": "OG",
+      "b": "Iron Wing",
+      "winner": "OG",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102748",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "2586976",
+        "10150413"
+      ]
+    },
+    {
       "finishedAt": "2026-05-27T15:14:38.549Z",
       "id": "cs-121345",
       "discipline": "cs2",
@@ -186249,6 +189175,44 @@
       "providerTeamIds": [
         "11042",
         "22032"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T14:56:19.000Z",
+      "id": "dota-8827613435",
+      "discipline": "dota",
+      "date": "2026-05-27T13:24:39.000Z",
+      "a": "BETBOOM TEAM",
+      "b": "PARIVISION",
+      "winner": "PARIVISION",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102759",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "8255888",
+        "9824702"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T14:10:40.000Z",
+      "id": "dota-8827620804",
+      "discipline": "dota",
+      "date": "2026-05-27T13:35:08.000Z",
+      "a": "LV United",
+      "b": "Night Force",
+      "winner": "LV United",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102761",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9878494",
+        "9768243"
       ]
     },
     {
@@ -186312,6 +189276,25 @@
       "providerTeamIds": [
         "20582",
         "23178"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T14:22:06.000Z",
+      "id": "dota-8827661841",
+      "discipline": "dota",
+      "date": "2026-05-27T13:58:01.000Z",
+      "a": "Nethercore",
+      "b": "Kiba Arms",
+      "winner": "Nethercore",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102744",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9691942",
+        "10121883"
       ]
     },
     {
@@ -186381,6 +189364,44 @@
       ]
     },
     {
+      "finishedAt": "2026-05-27T14:44:29.000Z",
+      "id": "dota-8827680462",
+      "discipline": "dota",
+      "date": "2026-05-27T14:10:28.000Z",
+      "a": "Team Liquid",
+      "b": "GLYPH",
+      "winner": "Team Liquid",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102776",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "2163",
+        "10081680"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T14:52:03.000Z",
+      "id": "dota-8827695739",
+      "discipline": "dota",
+      "date": "2026-05-27T14:21:19.000Z",
+      "a": "Night Force",
+      "b": "LV United",
+      "winner": "Night Force",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102761",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768243",
+        "9878494"
+      ]
+    },
+    {
       "finishedAt": "2026-05-27T15:27:59.000Z",
       "id": "cs-121354",
       "discipline": "cs2",
@@ -186425,6 +189446,25 @@
       ]
     },
     {
+      "finishedAt": "2026-05-27T15:00:13.000Z",
+      "id": "dota-8827718182",
+      "discipline": "dota",
+      "date": "2026-05-27T14:36:45.000Z",
+      "a": "Nethercore",
+      "b": "Kiba Arms",
+      "winner": "Nethercore",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102744",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9691942",
+        "10121883"
+      ]
+    },
+    {
       "finishedAt": "2026-05-27T16:32:02.000Z",
       "id": "cs-119790",
       "discipline": "cs2",
@@ -186447,6 +189487,101 @@
       ]
     },
     {
+      "finishedAt": "2026-05-27T15:30:33.000Z",
+      "id": "dota-8827755082",
+      "discipline": "dota",
+      "date": "2026-05-27T15:02:16.000Z",
+      "a": "LV United",
+      "b": "Night Force",
+      "winner": "LV United",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102761",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9878494",
+        "9768243"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T16:05:36.000Z",
+      "id": "dota-8827769920",
+      "discipline": "dota",
+      "date": "2026-05-27T15:12:22.000Z",
+      "a": "Aurora Gaming",
+      "b": "Team Spirit",
+      "winner": "Aurora Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102802",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9467224",
+        "7119388"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T16:10:34.000Z",
+      "id": "dota-8827784459",
+      "discipline": "dota",
+      "date": "2026-05-27T15:22:46.000Z",
+      "a": "Team Yandex",
+      "b": "Team Falcons",
+      "winner": "Team Falcons",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102807",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9823272",
+        "9247354"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T15:53:26.000Z",
+      "id": "dota-8827776115",
+      "discipline": "dota",
+      "date": "2026-05-27T15:24:50.000Z",
+      "a": "Cinqueblinks",
+      "b": "Kiba Arms",
+      "winner": "Kiba Arms",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102804",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10060977",
+        "10151331"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T16:08:33.000Z",
+      "id": "dota-8827809381",
+      "discipline": "dota",
+      "date": "2026-05-27T15:41:26.000Z",
+      "a": "LSG",
+      "b": "Dark Rebellion",
+      "winner": "Dark Rebellion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102814",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9425656",
+        "9426115"
+      ]
+    },
+    {
       "finishedAt": "2026-05-27T17:38:02.000Z",
       "id": "cs-121565",
       "discipline": "cs2",
@@ -186466,6 +189601,82 @@
       "providerTeamIds": [
         "20902",
         "2868"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T16:45:35.000Z",
+      "id": "dota-8827848286",
+      "discipline": "dota",
+      "date": "2026-05-27T16:10:11.000Z",
+      "a": "Kiba Arms",
+      "b": "Cinqueblinks",
+      "winner": "Kiba Arms",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102804",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10151331",
+        "10060977"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T16:41:58.000Z",
+      "id": "dota-8827856057",
+      "discipline": "dota",
+      "date": "2026-05-27T16:16:17.000Z",
+      "a": "Dark Rebellion",
+      "b": "LSG",
+      "winner": "Dark Rebellion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1102814",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9426115",
+        "9425656"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T17:10:45.000Z",
+      "id": "dota-8827875225",
+      "discipline": "dota",
+      "date": "2026-05-27T16:31:05.000Z",
+      "a": "LGD Gaming",
+      "b": "Team Liquid",
+      "winner": "Team Liquid",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102836",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10150538",
+        "2163"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T17:11:24.000Z",
+      "id": "dota-8827888041",
+      "discipline": "dota",
+      "date": "2026-05-27T16:41:00.000Z",
+      "a": "Xtreme Gaming",
+      "b": "Iron Wing",
+      "winner": "Iron Wing",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1102839",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "8261500",
+        "10150413"
       ]
     },
     {
@@ -186601,6 +189812,25 @@
       ]
     },
     {
+      "finishedAt": "2026-05-27T18:23:58.000Z",
+      "id": "dota-8827948881",
+      "discipline": "dota",
+      "date": "2026-05-27T17:34:49.000Z",
+      "a": "Dominion",
+      "b": "Shinigami Gaming",
+      "winner": "Dominion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102869",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9564280",
+        "9677506"
+      ]
+    },
+    {
       "finishedAt": "2026-05-27T22:06:23.000Z",
       "id": "cs-121566",
       "discipline": "cs2",
@@ -186623,6 +189853,63 @@
       ]
     },
     {
+      "finishedAt": "2026-05-27T19:24:37.000Z",
+      "id": "dota-8828043121",
+      "discipline": "dota",
+      "date": "2026-05-27T18:51:19.000Z",
+      "a": "Shinigami Gaming",
+      "b": "Dominion",
+      "winner": "Dominion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102900",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9684245",
+        "9564280"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T19:56:24.000Z",
+      "id": "dota-8828083056",
+      "discipline": "dota",
+      "date": "2026-05-27T19:24:56.000Z",
+      "a": "Bot 5 yout",
+      "b": "gway toe",
+      "winner": "Bot 5 yout",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Immigrant Night Club #1",
+      "leagueId": 19752,
+      "seriesId": "1102918",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10144212",
+        "9337762"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T20:28:30.000Z",
+      "id": "dota-8828123912",
+      "discipline": "dota",
+      "date": "2026-05-27T20:01:36.000Z",
+      "a": "DARKNESS GAMING",
+      "b": "HELLBEAR HEROES",
+      "winner": "HELLBEAR HEROES",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102932",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8850015",
+        "8849850"
+      ]
+    },
+    {
       "finishedAt": "2026-05-27T23:09:09.000Z",
       "id": "cs-121358",
       "discipline": "cs2",
@@ -186642,6 +189929,120 @@
       "providerTeamIds": [
         "6282",
         "16746"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T21:03:47.000Z",
+      "id": "dota-8828160635",
+      "discipline": "dota",
+      "date": "2026-05-27T20:38:44.000Z",
+      "a": "HELLBEAR HEROES",
+      "b": "DARKNESS GAMING",
+      "winner": "HELLBEAR HEROES",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102932",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8849850",
+        "8850015"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T21:45:51.000Z",
+      "id": "dota-8828196054",
+      "discipline": "dota",
+      "date": "2026-05-27T21:19:17.000Z",
+      "a": "Silent killer",
+      "b": "CrimsonSky",
+      "winner": "Silent killer",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102951",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8957156",
+        "9025669"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T22:27:04.000Z",
+      "id": "dota-8828222716",
+      "discipline": "dota",
+      "date": "2026-05-27T21:53:54.000Z",
+      "a": "CrimsonSky",
+      "b": "Silent killer",
+      "winner": "Silent killer",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102951",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9025669",
+        "8957156"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T23:04:57.000Z",
+      "id": "dota-8828250912",
+      "discipline": "dota",
+      "date": "2026-05-27T22:36:09.000Z",
+      "a": "Vitality Warriors",
+      "b": "FLYING FORTUNE",
+      "winner": "Vitality Warriors",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102967",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9048057",
+        "8850016"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-27T23:46:32.000Z",
+      "id": "dota-8828271762",
+      "discipline": "dota",
+      "date": "2026-05-27T23:14:02.000Z",
+      "a": "FLYING FORTUNE",
+      "b": "Vitality Warriors",
+      "winner": "FLYING FORTUNE",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102967",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8850016",
+        "9048057"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T00:31:30.000Z",
+      "id": "dota-8828293122",
+      "discipline": "dota",
+      "date": "2026-05-27T23:58:13.000Z",
+      "a": "Vitality Warriors",
+      "b": "FLYING FORTUNE",
+      "winner": "FLYING FORTUNE",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102967",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9048057",
+        "8850016"
       ]
     },
     {
@@ -186686,6 +190087,386 @@
       "providerTeamIds": [
         "18964",
         "21840"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T01:59:45.000Z",
+      "id": "dota-8828315151",
+      "discipline": "dota",
+      "date": "2026-05-28T01:29:04.000Z",
+      "a": "Night Vision",
+      "b": "FALL VICTIMS",
+      "winner": "FALL VICTIMS",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102989",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9005364",
+        "8849837"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T02:32:26.000Z",
+      "id": "dota-8828356571",
+      "discipline": "dota",
+      "date": "2026-05-28T02:07:52.000Z",
+      "a": "FALL VICTIMS",
+      "b": "Night Vision",
+      "winner": "Night Vision",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102989",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8849837",
+        "9005364"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T03:12:05.000Z",
+      "id": "dota-8828373200",
+      "discipline": "dota",
+      "date": "2026-05-28T02:40:28.000Z",
+      "a": "Night Vision",
+      "b": "FALL VICTIMS",
+      "winner": "FALL VICTIMS",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1102989",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9005364",
+        "8849837"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T03:55:35.000Z",
+      "id": "dota-8828391584",
+      "discipline": "dota",
+      "date": "2026-05-28T03:14:18.000Z",
+      "a": "Eye Gaming",
+      "b": "Elite Eclipse",
+      "winner": "Eye Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103044",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9718665",
+        "9563873"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T04:39:47.000Z",
+      "id": "dota-8828419695",
+      "discipline": "dota",
+      "date": "2026-05-28T04:09:14.000Z",
+      "a": "Nova Pulse",
+      "b": "Wiser Warriors",
+      "winner": "Wiser Warriors",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103050",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9767998",
+        "8629315"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T04:57:32.000Z",
+      "id": "dota-8828421879",
+      "discipline": "dota",
+      "date": "2026-05-28T04:10:44.000Z",
+      "a": "Elite Eclipse",
+      "b": "Eye Gaming",
+      "winner": "Eye Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103044",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9563873",
+        "9718665"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T04:41:44.000Z",
+      "id": "dota-8828421763",
+      "discipline": "dota",
+      "date": "2026-05-28T04:11:01.000Z",
+      "a": "Dark Rebellion",
+      "b": "Riftwalkers",
+      "winner": "Riftwalkers",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103051",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9426115",
+        "9814269"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T04:52:46.000Z",
+      "id": "dota-8828423196",
+      "discipline": "dota",
+      "date": "2026-05-28T04:13:10.000Z",
+      "a": "Velocity Viking",
+      "b": "Roar",
+      "winner": "Velocity Viking",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Lunar Trophy ",
+      "leagueId": 19545,
+      "seriesId": "1103052",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10144667",
+        "9885310"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T05:18:58.000Z",
+      "id": "dota-8828443304",
+      "discipline": "dota",
+      "date": "2026-05-28T04:49:29.000Z",
+      "a": "Wiser Warriors",
+      "b": "Nova Pulse",
+      "winner": "Wiser Warriors",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103050",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8629315",
+        "9767998"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T05:21:56.000Z",
+      "id": "dota-8828445818",
+      "discipline": "dota",
+      "date": "2026-05-28T04:54:12.000Z",
+      "a": "Riftwalkers",
+      "b": "Dark Rebellion",
+      "winner": "Riftwalkers",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103051",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9814269",
+        "9426115"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T06:02:25.000Z",
+      "id": "dota-8828461257",
+      "discipline": "dota",
+      "date": "2026-05-28T05:22:07.000Z",
+      "a": "Dominion",
+      "b": "Shinigami Gaming",
+      "winner": "Dominion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103058",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9622426",
+        "10020691"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T06:04:33.000Z",
+      "id": "dota-8828467383",
+      "discipline": "dota",
+      "date": "2026-05-28T05:33:53.000Z",
+      "a": "LSG",
+      "b": "Lunar Vibes",
+      "winner": "Lunar Vibes",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103060",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9425656",
+        "9768002"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T06:04:23.000Z",
+      "id": "dota-8828468742",
+      "discipline": "dota",
+      "date": "2026-05-28T05:35:49.000Z",
+      "a": "Foxy gaming",
+      "b": "Night Force",
+      "winner": "Foxy gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103063",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "2443375",
+        "9768243"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T06:44:33.000Z",
+      "id": "dota-8828491742",
+      "discipline": "dota",
+      "date": "2026-05-28T06:15:41.000Z",
+      "a": "Night Force",
+      "b": "Foxy gaming",
+      "winner": "Foxy gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103063",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768243",
+        "2443375"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T06:51:36.000Z",
+      "id": "dota-8828492750",
+      "discipline": "dota",
+      "date": "2026-05-28T06:17:11.000Z",
+      "a": "Lunar Vibes",
+      "b": "LSG",
+      "winner": "Lunar Vibes",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103060",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768002",
+        "9425656"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T06:55:59.000Z",
+      "id": "dota-8828494472",
+      "discipline": "dota",
+      "date": "2026-05-28T06:19:46.000Z",
+      "a": "Shinigami Gaming",
+      "b": "Dominion",
+      "winner": "Dominion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103058",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10020691",
+        "9622426"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T07:45:16.000Z",
+      "id": "dota-8828521196",
+      "discipline": "dota",
+      "date": "2026-05-28T07:03:36.000Z",
+      "a": "The Last Titan",
+      "b": "LV United",
+      "winner": "LV United",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103069",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10145429",
+        "9878494"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T08:19:29.000Z",
+      "id": "dota-8828538971",
+      "discipline": "dota",
+      "date": "2026-05-28T07:37:47.000Z",
+      "a": "Teiko",
+      "b": "Nethercore",
+      "winner": "Nethercore",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103071",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9729268",
+        "9593609"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T08:35:25.000Z",
+      "id": "dota-8828557643",
+      "discipline": "dota",
+      "date": "2026-05-28T07:56:00.000Z",
+      "a": "OG",
+      "b": "BETBOOM TEAM",
+      "winner": "BETBOOM TEAM",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103074",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "2586976",
+        "8255888"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T08:21:07.000Z",
+      "id": "dota-8828557401",
+      "discipline": "dota",
+      "date": "2026-05-28T07:56:06.000Z",
+      "a": "LV United",
+      "b": "The Last Titan",
+      "winner": "LV United",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103069",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9878494",
+        "10145429"
       ]
     },
     {
@@ -186752,6 +190533,25 @@
       "providerTeamIds": [
         "19204",
         "21639"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T08:25:48.000Z",
+      "id": "dota-8828562631",
+      "discipline": "dota",
+      "date": "2026-05-28T08:02:57.000Z",
+      "a": "PARIVISION",
+      "b": "GLYPH",
+      "winner": "PARIVISION",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103076",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9824702",
+        "10081680"
       ]
     },
     {
@@ -186843,6 +190643,101 @@
       ]
     },
     {
+      "finishedAt": "2026-05-28T09:11:22.000Z",
+      "id": "dota-8828590313",
+      "discipline": "dota",
+      "date": "2026-05-28T08:39:26.000Z",
+      "a": "Nethercore",
+      "b": "Teiko",
+      "winner": "Nethercore",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1102662",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9593609",
+        "9906210"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T09:14:23.000Z",
+      "id": "dota-8828592619",
+      "discipline": "dota",
+      "date": "2026-05-28T08:42:57.000Z",
+      "a": "Riftwalkers",
+      "b": "Dark Rebellion",
+      "winner": "Dark Rebellion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103078",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9814269",
+        "9426115"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T09:38:24.000Z",
+      "id": "dota-8828602222",
+      "discipline": "dota",
+      "date": "2026-05-28T08:54:48.000Z",
+      "a": "Team Falcons",
+      "b": "Team Spirit",
+      "winner": "Team Falcons",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103080",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9247354",
+        "7119388"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T09:56:33.000Z",
+      "id": "dota-8828608241",
+      "discipline": "dota",
+      "date": "2026-05-28T09:02:31.000Z",
+      "a": "Team Yandex",
+      "b": "Iron Wing",
+      "winner": "Team Yandex",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103082",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9823272",
+        "10150413"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T10:05:26.000Z",
+      "id": "dota-8828629747",
+      "discipline": "dota",
+      "date": "2026-05-28T09:29:56.000Z",
+      "a": "Dark Rebellion",
+      "b": "Riftwalkers",
+      "winner": "Riftwalkers",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103078",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9426115",
+        "9814269"
+      ]
+    },
+    {
       "finishedAt": "2026-05-28T13:30:21.000Z",
       "id": "cs-119792",
       "discipline": "cs2",
@@ -186862,6 +190757,101 @@
       "providerTeamIds": [
         "696",
         "8221"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T10:25:02.000Z",
+      "id": "dota-8828655448",
+      "discipline": "dota",
+      "date": "2026-05-28T10:05:57.000Z",
+      "a": "Cinqueblinks",
+      "b": "Nethercore",
+      "winner": "Nethercore",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103086",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10060977",
+        "9593609"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T10:45:02.000Z",
+      "id": "dota-8828662524",
+      "discipline": "dota",
+      "date": "2026-05-28T10:07:41.000Z",
+      "a": "Aurora Gaming",
+      "b": "Team Liquid",
+      "winner": "Aurora Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103091",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9467224",
+        "2163"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T10:53:14.000Z",
+      "id": "dota-8828673070",
+      "discipline": "dota",
+      "date": "2026-05-28T10:20:03.000Z",
+      "a": "Riftwalkers",
+      "b": "Dark Rebellion",
+      "winner": "Dark Rebellion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103078",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9814269",
+        "9426115"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T10:52:42.000Z",
+      "id": "dota-8828679235",
+      "discipline": "dota",
+      "date": "2026-05-28T10:26:03.000Z",
+      "a": "BETBOOM TEAM",
+      "b": "Xtreme Gaming",
+      "winner": "BETBOOM TEAM",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103094",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "8255888",
+        "8261500"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T11:06:14.000Z",
+      "id": "dota-8828694438",
+      "discipline": "dota",
+      "date": "2026-05-28T10:42:09.000Z",
+      "a": "Nethercore",
+      "b": "Cinqueblinks",
+      "winner": "Nethercore",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103097",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9813102",
+        "10060977"
       ]
     },
     {
@@ -187013,6 +191003,25 @@
       ]
     },
     {
+      "finishedAt": "2026-05-28T12:31:50.000Z",
+      "id": "dota-8828731237",
+      "discipline": "dota",
+      "date": "2026-05-28T11:18:55.000Z",
+      "a": "PARIVISION",
+      "b": "LGD Gaming",
+      "winner": "LGD Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103105",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9824702",
+        "10150538"
+      ]
+    },
+    {
       "finishedAt": "2026-05-28T13:24:01.000Z",
       "id": "cs-121329",
       "discipline": "cs2",
@@ -187032,6 +191041,25 @@
       "providerTeamIds": [
         "4045",
         "3829"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T11:58:33.000Z",
+      "id": "dota-8828733774",
+      "discipline": "dota",
+      "date": "2026-05-28T11:21:21.000Z",
+      "a": "GLYPH",
+      "b": "OG",
+      "winner": "OG",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103106",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10081680",
+        "2586976"
       ]
     },
     {
@@ -187057,6 +191085,139 @@
       ]
     },
     {
+      "finishedAt": "2026-05-28T12:34:53.000Z",
+      "id": "dota-8828777030",
+      "discipline": "dota",
+      "date": "2026-05-28T12:02:23.000Z",
+      "a": "汤臣一品",
+      "b": "软柿子人身意外饱险",
+      "winner": "软柿子人身意外饱险",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1103116",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "10150644",
+        "10144936"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T12:33:49.000Z",
+      "id": "dota-8828782343",
+      "discipline": "dota",
+      "date": "2026-05-28T12:06:22.000Z",
+      "a": "LSG",
+      "b": "Nova Pulse",
+      "winner": "LSG",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103118",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9425656",
+        "9767998"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T12:59:34.000Z",
+      "id": "dota-8828808281",
+      "discipline": "dota",
+      "date": "2026-05-28T12:27:15.000Z",
+      "a": "PSG.LGD",
+      "b": "你也想喝酒吗",
+      "winner": "PSG.LGD",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1103127",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "9580444",
+        "10151952"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T13:17:01.000Z",
+      "id": "dota-8828810013",
+      "discipline": "dota",
+      "date": "2026-05-28T12:28:43.000Z",
+      "a": "Xtreme Gaming",
+      "b": "Team Spirit",
+      "winner": "Xtreme Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103129",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "8261500",
+        "7119388"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T13:14:49.000Z",
+      "id": "dota-8828820164",
+      "discipline": "dota",
+      "date": "2026-05-28T12:37:14.000Z",
+      "a": "莲陈诀",
+      "b": "法式可颂蛋挞",
+      "winner": "法式可颂蛋挞",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1103135",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "9980793",
+        "10151159"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T13:06:15.000Z",
+      "id": "dota-8828823630",
+      "discipline": "dota",
+      "date": "2026-05-28T12:40:24.000Z",
+      "a": "海南水果大亨",
+      "b": "超耐磨",
+      "winner": "海南水果大亨",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1103137",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "10151030",
+        "10144738"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T13:15:39.000Z",
+      "id": "dota-8828829729",
+      "discipline": "dota",
+      "date": "2026-05-28T12:44:31.000Z",
+      "a": "Nova Pulse",
+      "b": "LSG",
+      "winner": "Nova Pulse",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103118",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9767998",
+        "9425656"
+      ]
+    },
+    {
       "finishedAt": "2026-05-28T14:28:58.000Z",
       "id": "cs-121568",
       "discipline": "cs2",
@@ -187079,6 +191240,63 @@
       ]
     },
     {
+      "finishedAt": "2026-05-28T13:13:59.000Z",
+      "id": "dota-8828841616",
+      "discipline": "dota",
+      "date": "2026-05-28T12:55:37.000Z",
+      "a": "软柿子人身意外饱险",
+      "b": "汤臣一品",
+      "winner": "软柿子人身意外饱险",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1103145",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "10144936",
+        "10150644"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T13:52:12.000Z",
+      "id": "dota-8828847743",
+      "discipline": "dota",
+      "date": "2026-05-28T12:58:43.000Z",
+      "a": "Team Yandex",
+      "b": "Aurora Gaming",
+      "winner": "Aurora Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103147",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9823272",
+        "9467224"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T13:33:30.000Z",
+      "id": "dota-8828853209",
+      "discipline": "dota",
+      "date": "2026-05-28T13:04:17.000Z",
+      "a": "Teiko",
+      "b": "Ghost Sheep",
+      "winner": "Ghost Sheep",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103152",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9729268",
+        "8831040"
+      ]
+    },
+    {
       "finishedAt": "2026-05-28T15:52:58.457Z",
       "id": "cs-121346",
       "discipline": "cs2",
@@ -187098,6 +191316,63 @@
       "providerTeamIds": [
         "11042",
         "757"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T13:46:54.000Z",
+      "id": "dota-8828876079",
+      "discipline": "dota",
+      "date": "2026-05-28T13:19:48.000Z",
+      "a": "你也想喝酒吗",
+      "b": "PSG.LGD",
+      "winner": "PSG.LGD",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1103160",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "10151952",
+        "9580444"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T13:59:33.000Z",
+      "id": "dota-8828883609",
+      "discipline": "dota",
+      "date": "2026-05-28T13:25:27.000Z",
+      "a": "LSG",
+      "b": "Nova Pulse",
+      "winner": "LSG",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103118",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9425656",
+        "9767998"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T14:02:26.000Z",
+      "id": "dota-8828884881",
+      "discipline": "dota",
+      "date": "2026-05-28T13:26:19.000Z",
+      "a": "不吃素",
+      "b": "海南水果大亨",
+      "winner": "不吃素",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "刀塔扭蛋杯",
+      "leagueId": 19682,
+      "seriesId": "1103162",
+      "seriesType": 3,
+      "providerTeamIds": [
+        "9366802",
+        "10151030"
       ]
     },
     {
@@ -187164,6 +191439,44 @@
       "providerTeamIds": [
         "10966",
         "5473"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T14:12:51.000Z",
+      "id": "dota-8828912690",
+      "discipline": "dota",
+      "date": "2026-05-28T13:45:47.000Z",
+      "a": "Iron Wing",
+      "b": "Team Falcons",
+      "winner": "Team Falcons",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103170",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10150413",
+        "9247354"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T14:34:01.000Z",
+      "id": "dota-8828919129",
+      "discipline": "dota",
+      "date": "2026-05-28T13:50:18.000Z",
+      "a": "Ghost Sheep",
+      "b": "Teiko",
+      "winner": "Ghost Sheep",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103152",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8831040",
+        "9729268"
       ]
     },
     {
@@ -187252,6 +191565,25 @@
       ]
     },
     {
+      "finishedAt": "2026-05-28T14:45:52.000Z",
+      "id": "dota-8828948423",
+      "discipline": "dota",
+      "date": "2026-05-28T14:10:33.000Z",
+      "a": "Foxy gaming",
+      "b": "Wiser Warriors",
+      "winner": "Wiser Warriors",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103179",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "2443375",
+        "8629315"
+      ]
+    },
+    {
       "finishedAt": "2026-05-28T15:44:37.000Z",
       "id": "cs-121356",
       "discipline": "cs2",
@@ -187274,6 +191606,63 @@
       ]
     },
     {
+      "finishedAt": "2026-05-28T15:08:24.000Z",
+      "id": "dota-8828964848",
+      "discipline": "dota",
+      "date": "2026-05-28T14:20:51.000Z",
+      "a": "LGD Gaming",
+      "b": "OG",
+      "winner": "OG",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103182",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10150538",
+        "2586976"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T15:22:09.000Z",
+      "id": "dota-8828993295",
+      "discipline": "dota",
+      "date": "2026-05-28T14:40:22.000Z",
+      "a": "Team Yandex",
+      "b": "BETBOOM TEAM",
+      "winner": "BETBOOM TEAM",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103187",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9823272",
+        "8255888"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T15:19:46.000Z",
+      "id": "dota-8829012262",
+      "discipline": "dota",
+      "date": "2026-05-28T14:56:12.000Z",
+      "a": "Wiser Warriors",
+      "b": "Foxy gaming",
+      "winner": "Foxy gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103179",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8629315",
+        "2443375"
+      ]
+    },
+    {
       "finishedAt": "2026-05-28T17:02:52.583Z",
       "id": "cs-120408",
       "discipline": "cs2",
@@ -187293,6 +191682,25 @@
       "providerTeamIds": [
         "238",
         "20534"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T15:27:47.000Z",
+      "id": "dota-8829022515",
+      "discipline": "dota",
+      "date": "2026-05-28T15:02:55.000Z",
+      "a": "Kiba Arms",
+      "b": "Cinqueblinks",
+      "winner": "Kiba Arms",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103195",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10121883",
+        "10060977"
       ]
     },
     {
@@ -187337,6 +191745,139 @@
       "providerTeamIds": [
         "2330",
         "9756"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T16:01:14.000Z",
+      "id": "dota-8829066746",
+      "discipline": "dota",
+      "date": "2026-05-28T15:32:08.000Z",
+      "a": "Foxy gaming",
+      "b": "Wiser Warriors",
+      "winner": "Wiser Warriors",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103179",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "2443375",
+        "8629315"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T16:08:59.000Z",
+      "id": "dota-8829074990",
+      "discipline": "dota",
+      "date": "2026-05-28T15:37:36.000Z",
+      "a": "PARIVISION",
+      "b": "Aurora Gaming",
+      "winner": "PARIVISION",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103208",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "9824702",
+        "9467224"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T16:31:47.000Z",
+      "id": "dota-8829081653",
+      "discipline": "dota",
+      "date": "2026-05-28T15:42:27.000Z",
+      "a": "Cinqueblinks",
+      "b": "Kiba Arms",
+      "winner": "Kiba Arms",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103210",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10060977",
+        "10143824"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T16:35:55.000Z",
+      "id": "dota-8829095250",
+      "discipline": "dota",
+      "date": "2026-05-28T15:52:26.000Z",
+      "a": "Team Spirit",
+      "b": "Team Liquid",
+      "winner": "Team Spirit",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103213",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "7119388",
+        "2163"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T16:39:57.000Z",
+      "id": "dota-8829120348",
+      "discipline": "dota",
+      "date": "2026-05-28T16:11:34.000Z",
+      "a": "Night Force",
+      "b": "Riftwalkers",
+      "winner": "Riftwalkers",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103220",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768243",
+        "9814269"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T17:28:58.000Z",
+      "id": "dota-8829158433",
+      "discipline": "dota",
+      "date": "2026-05-28T16:40:03.000Z",
+      "a": "GLYPH",
+      "b": "Xtreme Gaming",
+      "winner": "Xtreme Gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM VII",
+      "leagueId": 19101,
+      "seriesId": "1103229",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10081680",
+        "8261500"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T17:22:03.000Z",
+      "id": "dota-8829169510",
+      "discipline": "dota",
+      "date": "2026-05-28T16:49:02.000Z",
+      "a": "Riftwalkers",
+      "b": "Night Force",
+      "winner": "Riftwalkers",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103220",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9814269",
+        "9768243"
       ]
     },
     {
@@ -187450,6 +191991,25 @@
       ]
     },
     {
+      "finishedAt": "2026-05-28T17:25:42.000Z",
+      "id": "dota-8829185695",
+      "discipline": "dota",
+      "date": "2026-05-28T17:03:20.000Z",
+      "a": "Eye Gaming",
+      "b": "Dominion",
+      "winner": "Dominion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": null,
+      "seriesType": null,
+      "providerTeamIds": [
+        "9860197",
+        "9729351"
+      ]
+    },
+    {
       "finishedAt": "2026-05-28T18:47:50.000Z",
       "id": "cs-121327",
       "discipline": "cs2",
@@ -187538,6 +192098,25 @@
       ]
     },
     {
+      "finishedAt": "2026-05-28T18:21:55.000Z",
+      "id": "dota-8829238798",
+      "discipline": "dota",
+      "date": "2026-05-28T17:43:40.000Z",
+      "a": "Dominion",
+      "b": "Eye Gaming",
+      "winner": "Dominion",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103245",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9564888",
+        "9860197"
+      ]
+    },
+    {
       "finishedAt": "2026-05-28T20:06:10.000Z",
       "id": "cs-121570",
       "discipline": "cs2",
@@ -187604,6 +192183,25 @@
       ]
     },
     {
+      "finishedAt": "2026-05-28T20:36:53.000Z",
+      "id": "dota-8829405246",
+      "discipline": "dota",
+      "date": "2026-05-28T20:03:59.000Z",
+      "a": "HELLBEAR HEROES",
+      "b": "Silent killer",
+      "winner": "HELLBEAR HEROES",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1103280",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8849850",
+        "8957156"
+      ]
+    },
+    {
       "finishedAt": "2026-05-28T22:11:53.000Z",
       "id": "cs-119795",
       "discipline": "cs2",
@@ -187623,6 +192221,25 @@
       "providerTeamIds": [
         "785",
         "747"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T21:17:34.000Z",
+      "id": "dota-8829447703",
+      "discipline": "dota",
+      "date": "2026-05-28T20:47:01.000Z",
+      "a": "Silent killer",
+      "b": "HELLBEAR HEROES",
+      "winner": "HELLBEAR HEROES",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1103280",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8957156",
+        "8849850"
       ]
     },
     {
@@ -187670,6 +192287,82 @@
       ]
     },
     {
+      "finishedAt": "2026-05-28T22:11:06.000Z",
+      "id": "dota-8829494365",
+      "discipline": "dota",
+      "date": "2026-05-28T21:45:26.000Z",
+      "a": "FLYING FORTUNE",
+      "b": "FALL VICTIMS",
+      "winner": "FLYING FORTUNE",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1103307",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8850016",
+        "8849837"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T22:50:52.000Z",
+      "id": "dota-8829520756",
+      "discipline": "dota",
+      "date": "2026-05-28T22:20:10.000Z",
+      "a": "FALL VICTIMS",
+      "b": "FLYING FORTUNE",
+      "winner": "FALL VICTIMS",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1103307",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8849837",
+        "8850016"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-28T23:28:53.000Z",
+      "id": "dota-8829544093",
+      "discipline": "dota",
+      "date": "2026-05-28T22:59:41.000Z",
+      "a": "FLYING FORTUNE",
+      "b": "FALL VICTIMS",
+      "winner": "FLYING FORTUNE",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1103307",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8850016",
+        "8849837"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T00:07:09.000Z",
+      "id": "dota-8829564801",
+      "discipline": "dota",
+      "date": "2026-05-28T23:39:37.000Z",
+      "a": "FLYING FORTUNE",
+      "b": "HELLBEAR HEROES",
+      "winner": "HELLBEAR HEROES",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1103335",
+      "seriesType": 2,
+      "providerTeamIds": [
+        "8850016",
+        "8849850"
+      ]
+    },
+    {
       "finishedAt": "2026-05-29T01:59:30.000Z",
       "id": "cs-121361",
       "discipline": "cs2",
@@ -187692,6 +192385,44 @@
       ]
     },
     {
+      "finishedAt": "2026-05-29T00:46:39.000Z",
+      "id": "dota-8829584179",
+      "discipline": "dota",
+      "date": "2026-05-29T00:18:49.000Z",
+      "a": "HELLBEAR HEROES",
+      "b": "FLYING FORTUNE",
+      "winner": "HELLBEAR HEROES",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1103335",
+      "seriesType": 2,
+      "providerTeamIds": [
+        "8849850",
+        "8850016"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T01:25:45.000Z",
+      "id": "dota-8829602356",
+      "discipline": "dota",
+      "date": "2026-05-29T00:57:40.000Z",
+      "a": "FLYING FORTUNE",
+      "b": "HELLBEAR HEROES",
+      "winner": "FLYING FORTUNE",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1103335",
+      "seriesType": 2,
+      "providerTeamIds": [
+        "8850016",
+        "8849850"
+      ]
+    },
+    {
       "finishedAt": "2026-05-29T05:17:33.761Z",
       "id": "cs-121349",
       "discipline": "cs2",
@@ -187711,6 +192442,424 @@
       "providerTeamIds": [
         "7430",
         "21840"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T02:08:31.000Z",
+      "id": "dota-8829620040",
+      "discipline": "dota",
+      "date": "2026-05-29T01:34:23.000Z",
+      "a": "HELLBEAR HEROES",
+      "b": "FLYING FORTUNE",
+      "winner": "HELLBEAR HEROES",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Dota 2 Space League",
+      "leagueId": 19201,
+      "seriesId": "1103335",
+      "seriesType": 2,
+      "providerTeamIds": [
+        "8849850",
+        "8850016"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T04:08:53.000Z",
+      "id": "dota-8829681385",
+      "discipline": "dota",
+      "date": "2026-05-29T03:32:23.000Z",
+      "a": "Shinigami Gaming",
+      "b": "Teiko",
+      "winner": "Teiko",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103448",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9724428",
+        "9628678"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T04:33:33.000Z",
+      "id": "dota-8829698477",
+      "discipline": "dota",
+      "date": "2026-05-29T04:04:09.000Z",
+      "a": "5 silly mice",
+      "b": "ATC",
+      "winner": "5 silly mice",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Road To EWC 2026 Regional Qualifiers",
+      "leagueId": 19699,
+      "seriesId": "1103458",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10116138",
+        "9672414"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T04:47:02.000Z",
+      "id": "dota-8829696999",
+      "discipline": "dota",
+      "date": "2026-05-29T04:05:59.000Z",
+      "a": "Carstensz Esports",
+      "b": "Velocity Viking",
+      "winner": "Carstensz Esports",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Lunar Trophy ",
+      "leagueId": 19545,
+      "seriesId": "1103457",
+      "seriesType": 2,
+      "providerTeamIds": [
+        "9098294",
+        "10144667"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T04:38:29.000Z",
+      "id": "dota-8829700771",
+      "discipline": "dota",
+      "date": "2026-05-29T04:08:23.000Z",
+      "a": "Asia Spirit",
+      "b": "Satan666",
+      "winner": "Satan666",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Road To EWC 2026 Regional Qualifiers",
+      "leagueId": 19699,
+      "seriesId": "1103460",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10144217",
+        "10102110"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T04:41:56.000Z",
+      "id": "dota-8829701972",
+      "discipline": "dota",
+      "date": "2026-05-29T04:11:57.000Z",
+      "a": "Foxy gaming",
+      "b": "Lunar Vibes",
+      "winner": "Foxy gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103461",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "2443375",
+        "9768002"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T04:48:16.000Z",
+      "id": "dota-8829704605",
+      "discipline": "dota",
+      "date": "2026-05-29T04:16:14.000Z",
+      "a": "Nova Pulse",
+      "b": "Night Force",
+      "winner": "Night Force",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103463",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9767998",
+        "9768243"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T04:53:38.000Z",
+      "id": "dota-8829709493",
+      "discipline": "dota",
+      "date": "2026-05-29T04:24:13.000Z",
+      "a": "Teiko",
+      "b": "Shinigami Gaming",
+      "winner": "Teiko",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103448",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9628678",
+        "9724428"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T05:33:14.000Z",
+      "id": "dota-8829715727",
+      "discipline": "dota",
+      "date": "2026-05-29T04:35:17.000Z",
+      "a": "Ivory",
+      "b": "TNC Predator",
+      "winner": "Ivory",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Road To EWC 2026 Regional Qualifiers",
+      "leagueId": 19699,
+      "seriesId": "1103469",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10144697",
+        "2108395"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T05:26:52.000Z",
+      "id": "dota-8829725999",
+      "discipline": "dota",
+      "date": "2026-05-29T04:55:15.000Z",
+      "a": "Lunar Vibes",
+      "b": "Foxy gaming",
+      "winner": "Foxy gaming",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103461",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768002",
+        "2443375"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T05:36:53.000Z",
+      "id": "dota-8829729964",
+      "discipline": "dota",
+      "date": "2026-05-29T05:01:07.000Z",
+      "a": "Mentality Monsters",
+      "b": "Flame Junior",
+      "winner": "Mentality Monsters",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Road To EWC 2026 Regional Qualifiers",
+      "leagueId": 19699,
+      "seriesId": "1103477",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10144695",
+        "10137060"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T05:35:17.000Z",
+      "id": "dota-8829731836",
+      "discipline": "dota",
+      "date": "2026-05-29T05:04:55.000Z",
+      "a": "Night Force",
+      "b": "Nova Pulse",
+      "winner": "Night Force",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103463",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9768243",
+        "9767998"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T05:42:21.000Z",
+      "id": "dota-8829734715",
+      "discipline": "dota",
+      "date": "2026-05-29T05:09:38.000Z",
+      "a": "TEAM GRIND",
+      "b": "5 silly mice",
+      "winner": "TEAM GRIND",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Road To EWC 2026 Regional Qualifiers",
+      "leagueId": 19699,
+      "seriesId": "1103481",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10135834",
+        "10116138"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T05:51:23.000Z",
+      "id": "dota-8829736163",
+      "discipline": "dota",
+      "date": "2026-05-29T05:12:19.000Z",
+      "a": "Velocity Viking",
+      "b": "Carstensz Esports",
+      "winner": "Velocity Viking",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Lunar Trophy ",
+      "leagueId": 19545,
+      "seriesId": "1103457",
+      "seriesType": 2,
+      "providerTeamIds": [
+        "10144667",
+        "9098294"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T05:50:20.000Z",
+      "id": "dota-8829736937",
+      "discipline": "dota",
+      "date": "2026-05-29T05:14:25.000Z",
+      "a": "Nethercore",
+      "b": "Elite Eclipse",
+      "winner": "Elite Eclipse",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103483",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9813102",
+        "9563873"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T06:13:26.000Z",
+      "id": "dota-8829753062",
+      "discipline": "dota",
+      "date": "2026-05-29T05:42:52.000Z",
+      "a": "LV United",
+      "b": "The Last Titan",
+      "winner": "LV United",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103491",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9878494",
+        "10145429"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T06:21:48.000Z",
+      "id": "dota-8829757077",
+      "discipline": "dota",
+      "date": "2026-05-29T05:50:28.000Z",
+      "a": "LSG",
+      "b": "Wiser Warriors",
+      "winner": "LSG",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103493",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9425656",
+        "8629315"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T06:34:10.000Z",
+      "id": "dota-8829759476",
+      "discipline": "dota",
+      "date": "2026-05-29T05:53:19.000Z",
+      "a": "Ivory",
+      "b": "Six Cats",
+      "winner": "Ivory",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Road To EWC 2026 Regional Qualifiers",
+      "leagueId": 19699,
+      "seriesId": "1103496",
+      "seriesType": 0,
+      "providerTeamIds": [
+        "10144697",
+        "10150500"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T06:28:37.000Z",
+      "id": "dota-8829765850",
+      "discipline": "dota",
+      "date": "2026-05-29T06:04:35.000Z",
+      "a": "Elite Eclipse",
+      "b": "Nethercore",
+      "winner": "Nethercore",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Ultras Dota Pro League  2025-26",
+      "leagueId": 18867,
+      "seriesId": "1103483",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9563873",
+        "9813102"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T06:42:49.000Z",
+      "id": "dota-8829768590",
+      "discipline": "dota",
+      "date": "2026-05-29T06:10:50.000Z",
+      "a": "Velocity Viking",
+      "b": "Carstensz Esports",
+      "winner": "Velocity Viking",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Lunar Trophy ",
+      "leagueId": 19545,
+      "seriesId": "1103500",
+      "seriesType": 2,
+      "providerTeamIds": [
+        "10144667",
+        "9098294"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T06:53:54.000Z",
+      "id": "dota-8829777884",
+      "discipline": "dota",
+      "date": "2026-05-29T06:26:27.000Z",
+      "a": "The Last Titan",
+      "b": "LV United",
+      "winner": "The Last Titan",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103491",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10145429",
+        "9878494"
+      ]
+    },
+    {
+      "finishedAt": "2026-05-29T06:58:56.000Z",
+      "id": "dota-8829782485",
+      "discipline": "dota",
+      "date": "2026-05-29T06:32:54.000Z",
+      "a": "Wiser Warriors",
+      "b": "LSG",
+      "winner": "Wiser Warriors",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "Destiny League",
+      "leagueId": 18959,
+      "seriesId": "1103493",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "8629315",
+        "9425656"
       ]
     },
     {
@@ -381769,10 +386918,442 @@
         "10703",
         "25129"
       ]
+    },
+    {
+      "finishedAt": "2026-11-29T06:55:53.000Z",
+      "id": "cs-134415",
+      "discipline": "cs2",
+      "date": "2026-11-29T06:00:00.000Z",
+      "a": "Ninjas in Pyjamas",
+      "b": "MIBR",
+      "winner": "Ninjas in Pyjamas",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo1",
+      "wins": [
+        1,
+        0
+      ],
+      "tournament": "PGL Major Singapore 2026 Stage 2",
+      "tier": "s",
+      "providerTeamIds": [
+        "785",
+        "755"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T06:56:46.000Z",
+      "id": "cs-134416",
+      "discipline": "cs2",
+      "date": "2026-11-29T06:00:00.000Z",
+      "a": "100 Thieves",
+      "b": "Nemiga",
+      "winner": "Nemiga",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo1",
+      "wins": [
+        0,
+        1
+      ],
+      "tournament": "PGL Major Singapore 2026 Stage 2",
+      "tier": "s",
+      "providerTeamIds": [
+        "464",
+        "655"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T08:01:07.000Z",
+      "id": "cs-134417",
+      "discipline": "cs2",
+      "date": "2026-11-29T07:10:00.000Z",
+      "a": "The MongolZ",
+      "b": "FlyQuest",
+      "winner": "The MongolZ",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo1",
+      "wins": [
+        1,
+        0
+      ],
+      "tournament": "PGL Major Singapore 2026 Stage 2",
+      "tier": "s",
+      "providerTeamIds": [
+        "736",
+        "10398"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T07:46:05.000Z",
+      "id": "cs-134418",
+      "discipline": "cs2",
+      "date": "2026-11-29T07:15:00.000Z",
+      "a": "Natus Vincere",
+      "b": "Liquid",
+      "winner": "Natus Vincere",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo1",
+      "wins": [
+        1,
+        0
+      ],
+      "tournament": "PGL Major Singapore 2026 Stage 2",
+      "tier": "s",
+      "providerTeamIds": [
+        "787",
+        "790"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T10:00:55.000Z",
+      "id": "cs-134420",
+      "discipline": "cs2",
+      "date": "2026-11-29T08:00:00.000Z",
+      "a": "G2",
+      "b": "1win",
+      "winner": "G2",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "PGL Major Singapore 2026 Stage 2",
+      "tier": "s",
+      "providerTeamIds": [
+        "793",
+        "238"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T09:46:47.000Z",
+      "id": "cs-134419",
+      "discipline": "cs2",
+      "date": "2026-11-29T08:20:00.000Z",
+      "a": "Eternal Fire",
+      "b": "Lynn Vision",
+      "winner": "Eternal Fire",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "PGL Major Singapore 2026 Stage 2",
+      "tier": "s",
+      "providerTeamIds": [
+        "1527",
+        "476"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T09:00:01.000Z",
+      "id": "cs-134863",
+      "discipline": "cs2",
+      "date": "2026-11-29T09:00:00.000Z",
+      "a": "MAYBE",
+      "b": "LVLT",
+      "winner": "MAYBE",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo1",
+      "resultKind": "technical",
+      "tournament": "European Pro League Series 11 Play-In",
+      "tier": "c",
+      "providerTeamIds": [
+        "24681",
+        "25763"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T09:00:01.000Z",
+      "id": "cs-134892",
+      "discipline": "cs2",
+      "date": "2026-11-29T09:00:00.000Z",
+      "a": "Prodigies",
+      "b": "Fire Flux",
+      "winner": "Fire Flux",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo1",
+      "resultKind": "technical",
+      "tournament": "United21 Season 59",
+      "tier": "c",
+      "providerTeamIds": [
+        "25882",
+        "16724"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T12:04:11.000Z",
+      "id": "cs-135034",
+      "discipline": "cs2",
+      "date": "2026-11-29T09:15:00.000Z",
+      "a": "SAW Youngsters",
+      "b": "Noir Verse",
+      "winner": "SAW Youngsters",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "CCT Europe 2026 Series 16 Play-In",
+      "tier": "c",
+      "providerTeamIds": [
+        "1582",
+        "24506"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T10:44:53.000Z",
+      "id": "dota-9110288553",
+      "discipline": "dota",
+      "date": "2026-11-29T09:55:50.000Z",
+      "a": "1win",
+      "b": "Team Yandex",
+      "winner": "1win",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM IX",
+      "leagueId": 20208,
+      "seriesId": "1174034",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "10182357",
+        "9823272"
+      ],
+      "patch": "OpenDota #61",
+      "lineups": [
+        [
+          "86698277",
+          "346412363",
+          "136829091",
+          "93618577",
+          "331855530"
+        ],
+        [
+          "171262902",
+          "312436974",
+          "183719386",
+          "93817671",
+          "103735745"
+        ]
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T13:31:24.000Z",
+      "id": "cs-134421",
+      "discipline": "cs2",
+      "date": "2026-11-29T10:05:00.000Z",
+      "a": "Imperial",
+      "b": "PARIVISION",
+      "winner": "PARIVISION",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "PGL Major Singapore 2026 Stage 2",
+      "tier": "s",
+      "providerTeamIds": [
+        "1430",
+        "8171"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T12:19:47.000Z",
+      "id": "cs-134422",
+      "discipline": "cs2",
+      "date": "2026-11-29T10:25:00.000Z",
+      "a": "FUT",
+      "b": "Astralis",
+      "winner": "FUT",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "PGL Major Singapore 2026 Stage 2",
+      "tier": "s",
+      "providerTeamIds": [
+        "20832",
+        "794"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T13:35:02.000Z",
+      "id": "cs-134864",
+      "discipline": "cs2",
+      "date": "2026-11-29T11:30:00.000Z",
+      "a": "Glitch",
+      "b": "Ryvex",
+      "winner": "Glitch",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "European Pro League Series 11 Play-In",
+      "tier": "c",
+      "providerTeamIds": [
+        "25394",
+        "25028"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T13:30:49.000Z",
+      "id": "cs-134893",
+      "discipline": "cs2",
+      "date": "2026-11-29T11:30:00.000Z",
+      "a": "EAC",
+      "b": "Fortress",
+      "winner": "EAC",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "United21 Season 59",
+      "tier": "c",
+      "providerTeamIds": [
+        "23942",
+        "22418"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T13:11:29.000Z",
+      "id": "dota-9110425693",
+      "discipline": "dota",
+      "date": "2026-11-29T11:52:24.000Z",
+      "a": "Team Yandex",
+      "b": "1win",
+      "winner": "Team Yandex",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM IX",
+      "leagueId": 20208,
+      "seriesId": "1174034",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9823272",
+        "10182357"
+      ],
+      "patch": "OpenDota #61",
+      "lineups": [
+        [
+          "171262902",
+          "312436974",
+          "183719386",
+          "93817671",
+          "103735745"
+        ],
+        [
+          "86698277",
+          "346412363",
+          "136829091",
+          "93618577",
+          "331855530"
+        ]
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T15:10:22.000Z",
+      "id": "cs-134531",
+      "discipline": "cs2",
+      "date": "2026-11-29T12:00:00.000Z",
+      "a": "Butterfly",
+      "b": "BAKS",
+      "winner": "Butterfly",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": " CCT Europe 2026 Series 15",
+      "tier": "b",
+      "providerTeamIds": [
+        "24855",
+        "2924"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T13:42:00.000Z",
+      "id": "cs-135039",
+      "discipline": "cs2",
+      "date": "2026-11-29T12:15:00.000Z",
+      "a": "Drama",
+      "b": "Sökerorg",
+      "winner": "Sökerorg",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "CCT Europe 2026 Series 16 Play-In",
+      "tier": "c",
+      "providerTeamIds": [
+        "22812",
+        "25400"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-29T14:11:22.000Z",
+      "id": "dota-9110595705",
+      "discipline": "dota",
+      "date": "2026-11-29T13:42:58.000Z",
+      "a": "Team Yandex",
+      "b": "1win",
+      "winner": "Team Yandex",
+      "source": "OpenDota",
+      "kind": "map",
+      "tournament": "BLAST SLAM IX",
+      "leagueId": 20208,
+      "seriesId": "1174034",
+      "seriesType": 1,
+      "providerTeamIds": [
+        "9823272",
+        "10182357"
+      ],
+      "patch": "OpenDota #61",
+      "lineups": [
+        [
+          "171262902",
+          "312436974",
+          "183719386",
+          "93817671",
+          "103735745"
+        ],
+        [
+          "86698277",
+          "346412363",
+          "136829091",
+          "93618577",
+          "331855530"
+        ]
+      ]
     }
   ],
   "scan": {
     "cs2OlderThrough": "2025-11-28",
-    "dotaOlderCursor": 8829803797
+    "dotaOlderCursor": 8825146210
   }
 }
