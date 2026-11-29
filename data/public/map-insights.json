@@ -1,49 +1,49 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T23:46:32.618411+00:00",
+  "generatedAt": "2026-11-29T07:42:17.583451+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
-  "historicalMaps": 22419,
+  "historicalMaps": 23933,
   "insights": {
     "bo3-134415": {
       "status": "map-analysis",
-      "teamAMaps": 154,
-      "teamBMaps": 106,
+      "teamAMaps": 163,
+      "teamBMaps": 117,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.6341277854411473,
-          "mapsA": 37,
-          "mapsB": 25
+          "probA": 0.6247425806554746,
+          "mapsA": 40,
+          "mapsB": 26
         },
         {
           "map": "Anubis",
-          "probA": 0.4490279936223053,
-          "mapsA": 12,
-          "mapsB": 8
+          "probA": 0.4211214681623906,
+          "mapsA": 14,
+          "mapsB": 11
         },
         {
           "map": "Dust2",
-          "probA": 0.4807159520826867,
-          "mapsA": 19,
+          "probA": 0.48481190134244206,
+          "mapsA": 20,
           "mapsB": 0
         },
         {
           "map": "Inferno",
-          "probA": 0.47821284360380584,
+          "probA": 0.4681373309776557,
           "mapsA": 16,
-          "mapsB": 23
+          "mapsB": 25
         },
         {
           "map": "Mirage",
-          "probA": 0.5242246417147308,
-          "mapsA": 32,
-          "mapsB": 27
+          "probA": 0.539764211713749,
+          "mapsA": 34,
+          "mapsB": 30
         },
         {
           "map": "Nuke",
-          "probA": 0.6766754904922458,
-          "mapsA": 38,
-          "mapsB": 23
+          "probA": 0.686842850884668,
+          "mapsA": 39,
+          "mapsB": 25
         },
         {
           "map": "Train",
@@ -57,53 +57,53 @@
         "755"
       ],
       "format": "Bo1",
-      "availableAt": "2026-11-28T23:46:30.072693+00:00",
+      "availableAt": "2026-11-29T06:00:00+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
         "Inferno"
       ],
-      "seriesProbabilityA": 0.47821284360380584
+      "seriesProbabilityA": 0.4681373309776557
     },
     "bo3-134416": {
       "status": "map-analysis",
-      "teamAMaps": 175,
-      "teamBMaps": 188,
+      "teamAMaps": 197,
+      "teamBMaps": 201,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.33045603063544843,
-          "mapsA": 35,
-          "mapsB": 44
+          "probA": 0.3414191055707504,
+          "mapsA": 42,
+          "mapsB": 48
         },
         {
           "map": "Anubis",
-          "probA": 0.3336860554695048,
-          "mapsA": 14,
-          "mapsB": 31
+          "probA": 0.33854125748684577,
+          "mapsA": 16,
+          "mapsB": 33
         },
         {
           "map": "Dust2",
-          "probA": 0.7176880934174774,
-          "mapsA": 41,
-          "mapsB": 41
+          "probA": 0.7103537402207295,
+          "mapsA": 46,
+          "mapsB": 45
         },
         {
           "map": "Inferno",
-          "probA": 0.5394078904781205,
-          "mapsA": 29,
+          "probA": 0.5531529508104718,
+          "mapsA": 33,
           "mapsB": 2
         },
         {
           "map": "Mirage",
-          "probA": 0.48389797828241427,
+          "probA": 0.4970867387928656,
           "mapsA": 27,
-          "mapsB": 39
+          "mapsB": 42
         },
         {
           "map": "Nuke",
-          "probA": 0.4371518517058213,
-          "mapsA": 29,
+          "probA": 0.45378900009675244,
+          "mapsA": 33,
           "mapsB": 31
         },
         {
@@ -118,54 +118,54 @@
         "655"
       ],
       "format": "Bo1",
-      "availableAt": "2026-11-28T23:46:30.124991+00:00",
+      "availableAt": "2026-11-29T06:00:00+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
         "Ancient"
       ],
-      "seriesProbabilityA": 0.33045603063544843
+      "seriesProbabilityA": 0.3414191055707504
     },
     "bo3-134417": {
       "status": "map-analysis",
-      "teamAMaps": 117,
-      "teamBMaps": 102,
+      "teamAMaps": 122,
+      "teamBMaps": 112,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5263267838681087,
+          "probA": 0.527188440248032,
           "mapsA": 20,
           "mapsB": 12
         },
         {
           "map": "Anubis",
-          "probA": 0.3190194895443234,
+          "probA": 0.3054881213346598,
           "mapsA": 0,
-          "mapsB": 23
+          "mapsB": 26
         },
         {
           "map": "Dust2",
-          "probA": 0.3642331237514153,
-          "mapsA": 21,
-          "mapsB": 29
+          "probA": 0.37026046843904,
+          "mapsA": 22,
+          "mapsB": 31
         },
         {
           "map": "Inferno",
-          "probA": 0.3568417879447058,
-          "mapsA": 27,
+          "probA": 0.3783685808805657,
+          "mapsA": 29,
           "mapsB": 25
         },
         {
           "map": "Mirage",
-          "probA": 0.5197914825724804,
-          "mapsA": 32,
-          "mapsB": 3
+          "probA": 0.5382591703534253,
+          "mapsA": 34,
+          "mapsB": 6
         },
         {
           "map": "Nuke",
-          "probA": 0.43950292437803323,
+          "probA": 0.4452004876633808,
           "mapsA": 17,
-          "mapsB": 10
+          "mapsB": 12
         },
         {
           "map": "Train",
@@ -179,54 +179,54 @@
         "10398"
       ],
       "format": "Bo1",
-      "availableAt": "2026-11-28T23:46:30.181196+00:00",
+      "availableAt": "2026-11-29T07:00:00+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
         "Dust2"
       ],
-      "seriesProbabilityA": 0.3642331237514153
+      "seriesProbabilityA": 0.37026046843904
     },
     "bo3-134418": {
       "status": "map-analysis",
       "teamAMaps": 143,
-      "teamBMaps": 133,
+      "teamBMaps": 142,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.7137187806864367,
+          "probA": 0.7214466849053444,
           "mapsA": 26,
-          "mapsB": 18
+          "mapsB": 19
         },
         {
           "map": "Anubis",
-          "probA": 0.46123839069045414,
+          "probA": 0.45921928741916945,
           "mapsA": 14,
           "mapsB": 21
         },
         {
           "map": "Dust2",
-          "probA": 0.6424755261450705,
+          "probA": 0.637326766367001,
           "mapsA": 29,
-          "mapsB": 19
-        },
-        {
-          "map": "Inferno",
-          "probA": 0.4091327635325105,
-          "mapsA": 26,
-          "mapsB": 25
-        },
-        {
-          "map": "Mirage",
-          "probA": 0.4186300809785419,
-          "mapsA": 33,
           "mapsB": 22
         },
         {
+          "map": "Inferno",
+          "probA": 0.4099948057970827,
+          "mapsA": 26,
+          "mapsB": 26
+        },
+        {
+          "map": "Mirage",
+          "probA": 0.43817083996772976,
+          "mapsA": 33,
+          "mapsB": 24
+        },
+        {
           "map": "Nuke",
-          "probA": 0.5525384168331252,
+          "probA": 0.5556386231918583,
           "mapsA": 15,
-          "mapsB": 28
+          "mapsB": 30
         },
         {
           "map": "Train",
@@ -240,52 +240,55 @@
         "790"
       ],
       "format": "Bo1",
-      "availableAt": "2026-11-28T23:46:30.233673+00:00",
+      "availableAt": "2026-11-29T07:00:00+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
         "Mirage"
       ],
-      "seriesProbabilityA": 0.4186300809785419
+      "seriesProbabilityA": 0.43817083996772976
+    },
+    "agenda-cs2-1817118": {
+      "status": "missing-team-identifiers"
     },
     "bo3-134419": {
       "status": "map-analysis",
-      "teamAMaps": 188,
-      "teamBMaps": 107,
+      "teamAMaps": 204,
+      "teamBMaps": 113,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.6486513791713242,
-          "mapsA": 43,
-          "mapsB": 25
+          "probA": 0.6324687189215237,
+          "mapsA": 46,
+          "mapsB": 27
         },
         {
           "map": "Anubis",
-          "probA": 0.5879574628730247,
+          "probA": 0.5879824597264968,
           "mapsA": 30,
           "mapsB": 7
         },
         {
           "map": "Dust2",
-          "probA": 0.3936716404638748,
-          "mapsA": 45,
-          "mapsB": 38
+          "probA": 0.3918354326045119,
+          "mapsA": 51,
+          "mapsB": 40
         },
         {
           "map": "Inferno",
-          "probA": 0.4693791866566077,
-          "mapsA": 24,
-          "mapsB": 22
+          "probA": 0.4740970165606071,
+          "mapsA": 26,
+          "mapsB": 24
         },
         {
           "map": "Mirage",
-          "probA": 0.5131132768159982,
-          "mapsA": 41,
+          "probA": 0.5287095631950904,
+          "mapsA": 46,
           "mapsB": 0
         },
         {
           "map": "Nuke",
-          "probA": 0.40970545156394605,
+          "probA": 0.40685078611127357,
           "mapsA": 5,
           "mapsB": 15
         },
@@ -301,7 +304,7 @@
         "476"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:30.285532+00:00",
+      "availableAt": "2026-11-29T07:42:14.256584+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -309,46 +312,46 @@
         "Dust2",
         "Inferno"
       ],
-      "seriesProbabilityA": 0.5048831267342804
+      "seriesProbabilityA": 0.4984582863045709
     },
     "bo3-134420": {
       "status": "map-analysis",
-      "teamAMaps": 147,
-      "teamBMaps": 140,
+      "teamAMaps": 154,
+      "teamBMaps": 142,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5683640267102397,
+          "probA": 0.5674798936961027,
           "mapsA": 37,
           "mapsB": 32
         },
         {
           "map": "Anubis",
-          "probA": 0.5285851761401006,
+          "probA": 0.526996713463161,
           "mapsA": 14,
           "mapsB": 21
         },
         {
           "map": "Dust2",
-          "probA": 0.3393220993866918,
-          "mapsA": 35,
-          "mapsB": 48
+          "probA": 0.34084308845871825,
+          "mapsA": 37,
+          "mapsB": 49
         },
         {
           "map": "Inferno",
-          "probA": 0.49593524571504183,
-          "mapsA": 25,
+          "probA": 0.48714367252777824,
+          "mapsA": 28,
           "mapsB": 9
         },
         {
           "map": "Mirage",
-          "probA": 0.5428199407126637,
-          "mapsA": 31,
-          "mapsB": 30
+          "probA": 0.5608917411584061,
+          "mapsA": 33,
+          "mapsB": 31
         },
         {
           "map": "Nuke",
-          "probA": 0.465135084321363,
+          "probA": 0.4652967994271229,
           "mapsA": 5,
           "mapsB": 0
         },
@@ -364,15 +367,81 @@
         "238"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:30.345212+00:00",
+      "availableAt": "2026-11-29T07:42:14.325258+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
         "Ancient",
-        "Inferno",
-        "Mirage"
+        "Dust2",
+        "Inferno"
       ],
-      "seriesProbabilityA": 0.553583404433617
+      "seriesProbabilityA": 0.4474571762177443
+    },
+    "agenda-cs2-1818295": {
+      "status": "missing-team-identifiers"
+    },
+    "bo3-134535": {
+      "status": "map-analysis",
+      "teamAMaps": 47,
+      "teamBMaps": 171,
+      "maps": [
+        {
+          "map": "Ancient",
+          "probA": 0.5052867440251557,
+          "mapsA": 0,
+          "mapsB": 35
+        },
+        {
+          "map": "Anubis",
+          "probA": 0.4914049031520173,
+          "mapsA": 3,
+          "mapsB": 33
+        },
+        {
+          "map": "Dust2",
+          "probA": 0.7320135475151289,
+          "mapsA": 23,
+          "mapsB": 37
+        },
+        {
+          "map": "Inferno",
+          "probA": 0.533471457869302,
+          "mapsA": 5,
+          "mapsB": 2
+        },
+        {
+          "map": "Mirage",
+          "probA": 0.5629476296348417,
+          "mapsA": 13,
+          "mapsB": 38
+        },
+        {
+          "map": "Nuke",
+          "probA": 0.5397180935581305,
+          "mapsA": 3,
+          "mapsB": 26
+        },
+        {
+          "map": "Train",
+          "probA": 0.5,
+          "mapsA": 0,
+          "mapsB": 0
+        }
+      ],
+      "teamIds": [
+        "25564",
+        "24506"
+      ],
+      "format": "Bo3",
+      "availableAt": "2026-11-29T07:42:14.385146+00:00",
+      "model": "Aokua/csgopred MapModel · MIT",
+      "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
+      "vetoEstimate": [
+        "Mirage",
+        "Anubis",
+        "Ancient"
+      ],
+      "seriesProbabilityA": 0.5298253590962707
     },
     "bo3-134863": {
       "status": "map-analysis",
@@ -381,37 +450,37 @@
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5186116789051715,
+          "probA": 0.5190038445959007,
           "mapsA": 30,
           "mapsB": 4
         },
         {
           "map": "Anubis",
-          "probA": 0.5631205967613726,
+          "probA": 0.5631830776996966,
           "mapsA": 13,
           "mapsB": 0
         },
         {
           "map": "Dust2",
-          "probA": 0.3824108655662143,
+          "probA": 0.38160294062723815,
           "mapsA": 22,
           "mapsB": 2
         },
         {
           "map": "Inferno",
-          "probA": 0.4576757523476922,
+          "probA": 0.4577849186381265,
           "mapsA": 5,
           "mapsB": 0
         },
         {
           "map": "Mirage",
-          "probA": 0.5499136106279293,
+          "probA": 0.5487999062645013,
           "mapsA": 45,
           "mapsB": 2
         },
         {
           "map": "Nuke",
-          "probA": 0.4415057669481824,
+          "probA": 0.4407254183818241,
           "mapsA": 17,
           "mapsB": 2
         },
@@ -427,7 +496,7 @@
         "25763"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:30.396532+00:00",
+      "availableAt": "2026-11-29T07:42:14.444862+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -435,7 +504,7 @@
         "Inferno",
         "Mirage"
       ],
-      "seriesProbabilityA": 0.5356216714615221
+      "seriesProbabilityA": 0.5351442772086654
     },
     "bo3-135034": {
       "status": "map-analysis",
@@ -444,37 +513,37 @@
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.48865674253199326,
+          "probA": 0.4887260752745146,
           "mapsA": 12,
           "mapsB": 35
         },
         {
           "map": "Anubis",
-          "probA": 0.599517397640668,
+          "probA": 0.5996521454529226,
           "mapsA": 16,
           "mapsB": 33
         },
         {
           "map": "Dust2",
-          "probA": 0.5172544577671748,
+          "probA": 0.5172171850304951,
           "mapsA": 24,
           "mapsB": 37
         },
         {
           "map": "Inferno",
-          "probA": 0.5898912493762604,
+          "probA": 0.5912239027704616,
           "mapsA": 23,
           "mapsB": 2
         },
         {
           "map": "Mirage",
-          "probA": 0.34409937537509766,
+          "probA": 0.34378689893520137,
           "mapsA": 24,
           "mapsB": 38
         },
         {
           "map": "Nuke",
-          "probA": 0.49214466792672085,
+          "probA": 0.49254829247642384,
           "mapsA": 10,
           "mapsB": 26
         },
@@ -490,7 +559,7 @@
         "24506"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:30.448195+00:00",
+      "availableAt": "2026-11-29T07:42:14.511052+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -498,47 +567,50 @@
         "Train",
         "Ancient"
       ],
-      "seriesProbabilityA": 0.5440870700863306
+      "seriesProbabilityA": 0.5441891103637186
+    },
+    "agenda-cs2-1817120": {
+      "status": "missing-team-identifiers"
     },
     "bo3-134421": {
       "status": "map-analysis",
-      "teamAMaps": 181,
-      "teamBMaps": 124,
+      "teamAMaps": 195,
+      "teamBMaps": 138,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.3913514904887712,
+          "probA": 0.40477076882133317,
           "mapsA": 0,
-          "mapsB": 33
+          "mapsB": 34
         },
         {
           "map": "Anubis",
-          "probA": 0.5235390351109703,
-          "mapsA": 19,
+          "probA": 0.5297568651116595,
+          "mapsA": 20,
           "mapsB": 10
         },
         {
           "map": "Dust2",
-          "probA": 0.6166910778631728,
-          "mapsA": 38,
-          "mapsB": 32
+          "probA": 0.6225527610584186,
+          "mapsA": 41,
+          "mapsB": 38
         },
         {
           "map": "Inferno",
-          "probA": 0.6308492319147947,
-          "mapsA": 44,
-          "mapsB": 24
+          "probA": 0.6281550268060598,
+          "mapsA": 46,
+          "mapsB": 28
         },
         {
           "map": "Mirage",
-          "probA": 0.6685733664450233,
-          "mapsA": 45,
-          "mapsB": 25
+          "probA": 0.6815402507611195,
+          "mapsA": 49,
+          "mapsB": 28
         },
         {
           "map": "Nuke",
-          "probA": 0.6964126926914145,
-          "mapsA": 35,
+          "probA": 0.7089949693018223,
+          "mapsA": 39,
           "mapsB": 0
         },
         {
@@ -553,7 +625,7 @@
         "8171"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:30.504102+00:00",
+      "availableAt": "2026-11-29T07:42:14.581057+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -561,48 +633,48 @@
         "Dust2",
         "Anubis"
       ],
-      "seriesProbabilityA": 0.6672423918794718
+      "seriesProbabilityA": 0.6791279778881208
     },
     "bo3-134422": {
       "status": "map-analysis",
-      "teamAMaps": 97,
-      "teamBMaps": 115,
+      "teamAMaps": 104,
+      "teamBMaps": 122,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.4690014634200754,
-          "mapsA": 27,
-          "mapsB": 36
+          "probA": 0.46312158004375537,
+          "mapsA": 28,
+          "mapsB": 37
         },
         {
           "map": "Anubis",
-          "probA": 0.5293891972624445,
-          "mapsA": 8,
+          "probA": 0.5560579056293696,
+          "mapsA": 10,
           "mapsB": 2
         },
         {
           "map": "Dust2",
-          "probA": 0.5285923889296632,
-          "mapsA": 23,
-          "mapsB": 21
+          "probA": 0.5452569362011037,
+          "mapsA": 24,
+          "mapsB": 24
         },
         {
           "map": "Inferno",
-          "probA": 0.5062309325114335,
+          "probA": 0.4849974671584093,
           "mapsA": 0,
-          "mapsB": 16
+          "mapsB": 17
         },
         {
           "map": "Mirage",
-          "probA": 0.5538898423507929,
-          "mapsA": 22,
-          "mapsB": 18
+          "probA": 0.5485625158760125,
+          "mapsA": 25,
+          "mapsB": 19
         },
         {
           "map": "Nuke",
-          "probA": 0.4353513165525711,
+          "probA": 0.43092025489117364,
           "mapsA": 17,
-          "mapsB": 22
+          "mapsB": 23
         },
         {
           "map": "Train",
@@ -616,7 +688,7 @@
         "794"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:30.557648+00:00",
+      "availableAt": "2026-11-29T07:42:14.640727+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -624,7 +696,10 @@
         "Mirage",
         "Anubis"
       ],
-      "seriesProbabilityA": 0.5262384411920398
+      "seriesProbabilityA": 0.5340717899736935
+    },
+    "agenda-cs2-1830403": {
+      "status": "missing-team-identifiers"
     },
     "bo3-134864": {
       "status": "insufficient-maps",
@@ -635,43 +710,43 @@
     "bo3-134893": {
       "status": "map-analysis",
       "teamAMaps": 146,
-      "teamBMaps": 85,
+      "teamBMaps": 87,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.6026635770409174,
+          "probA": 0.6027824185445951,
           "mapsA": 31,
-          "mapsB": 26
+          "mapsB": 27
         },
         {
           "map": "Anubis",
-          "probA": 0.48804011167231687,
+          "probA": 0.48939986971324784,
           "mapsA": 23,
           "mapsB": 13
         },
         {
           "map": "Dust2",
-          "probA": 0.5020924366120467,
+          "probA": 0.5021388203352655,
           "mapsA": 1,
           "mapsB": 2
         },
         {
           "map": "Inferno",
-          "probA": 0.5227309174777169,
+          "probA": 0.5216684767672115,
           "mapsA": 21,
           "mapsB": 15
         },
         {
           "map": "Mirage",
-          "probA": 0.5799957684023794,
+          "probA": 0.5801214362692988,
           "mapsA": 41,
           "mapsB": 14
         },
         {
           "map": "Nuke",
-          "probA": 0.560980861168227,
+          "probA": 0.5732842911810626,
           "mapsA": 29,
-          "mapsB": 15
+          "mapsB": 16
         },
         {
           "map": "Train",
@@ -685,7 +760,7 @@
         "22418"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:30.668249+00:00",
+      "availableAt": "2026-11-29T07:42:14.763294+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -693,7 +768,76 @@
         "Train",
         "Dust2"
       ],
-      "seriesProbabilityA": 0.5523780068264821
+      "seriesProbabilityA": 0.5524606194399303
+    },
+    "agenda-cs2-1818289": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1819332": {
+      "status": "missing-team-identifiers"
+    },
+    "bo3-134531": {
+      "status": "map-analysis",
+      "teamAMaps": 135,
+      "teamBMaps": 109,
+      "maps": [
+        {
+          "map": "Ancient",
+          "probA": 0.4471509916970184,
+          "mapsA": 25,
+          "mapsB": 16
+        },
+        {
+          "map": "Anubis",
+          "probA": 0.5000557915633338,
+          "mapsA": 1,
+          "mapsB": 1
+        },
+        {
+          "map": "Dust2",
+          "probA": 0.566172855427201,
+          "mapsA": 31,
+          "mapsB": 28
+        },
+        {
+          "map": "Inferno",
+          "probA": 0.5504680182264313,
+          "mapsA": 27,
+          "mapsB": 18
+        },
+        {
+          "map": "Mirage",
+          "probA": 0.5370895147732672,
+          "mapsA": 16,
+          "mapsB": 21
+        },
+        {
+          "map": "Nuke",
+          "probA": 0.5144710369765514,
+          "mapsA": 35,
+          "mapsB": 25
+        },
+        {
+          "map": "Train",
+          "probA": 0.5,
+          "mapsA": 0,
+          "mapsB": 0
+        }
+      ],
+      "teamIds": [
+        "24855",
+        "2924"
+      ],
+      "format": "Bo3",
+      "availableAt": "2026-11-29T07:42:14.825077+00:00",
+      "model": "Aokua/csgopred MapModel · MIT",
+      "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
+      "vetoEstimate": [
+        "Nuke",
+        "Mirage",
+        "Anubis"
+      ],
+      "seriesProbabilityA": 0.5258081117672632
     },
     "bo3-134656": {
       "status": "map-analysis",
@@ -702,37 +846,37 @@
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.47125689307810453,
+          "probA": 0.47094840894457857,
           "mapsA": 0,
           "mapsB": 8
         },
         {
           "map": "Anubis",
-          "probA": 0.5293846216872324,
+          "probA": 0.5306688896759482,
           "mapsA": 28,
           "mapsB": 1
         },
         {
           "map": "Dust2",
-          "probA": 0.5947479372370175,
+          "probA": 0.5968266505955819,
           "mapsA": 62,
           "mapsB": 12
         },
         {
           "map": "Inferno",
-          "probA": 0.5506822170134028,
+          "probA": 0.5498684665741381,
           "mapsA": 33,
           "mapsB": 6
         },
         {
           "map": "Mirage",
-          "probA": 0.46478782013464937,
+          "probA": 0.4661637622374573,
           "mapsA": 29,
           "mapsB": 1
         },
         {
           "map": "Nuke",
-          "probA": 0.5494326814356686,
+          "probA": 0.5493970839089933,
           "mapsA": 31,
           "mapsB": 1
         },
@@ -748,7 +892,7 @@
         "25609"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:30.720406+00:00",
+      "availableAt": "2026-11-29T07:42:14.890616+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -756,46 +900,46 @@
         "Ancient",
         "Inferno"
       ],
-      "seriesProbabilityA": 0.5586195745048562
+      "seriesProbabilityA": 0.559102319884083
     },
     "bo3-135039": {
       "status": "map-analysis",
-      "teamAMaps": 122,
+      "teamAMaps": 127,
       "teamBMaps": 61,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5730317809274547,
-          "mapsA": 32,
+          "probA": 0.5695443032459382,
+          "mapsA": 33,
           "mapsB": 13
         },
         {
           "map": "Anubis",
-          "probA": 0.5454638608048886,
+          "probA": 0.5451746918909333,
           "mapsA": 2,
           "mapsB": 8
         },
         {
           "map": "Dust2",
-          "probA": 0.4293471557998546,
-          "mapsA": 18,
+          "probA": 0.4260402494109614,
+          "mapsA": 20,
           "mapsB": 12
         },
         {
           "map": "Inferno",
-          "probA": 0.4135353158565341,
-          "mapsA": 20,
+          "probA": 0.410933313151518,
+          "mapsA": 21,
           "mapsB": 3
         },
         {
           "map": "Mirage",
-          "probA": 0.4673148730760275,
-          "mapsA": 30,
+          "probA": 0.46974590286075435,
+          "mapsA": 31,
           "mapsB": 23
         },
         {
           "map": "Nuke",
-          "probA": 0.48206995762022953,
+          "probA": 0.4823307580952608,
           "mapsA": 20,
           "mapsB": 2
         },
@@ -811,7 +955,7 @@
         "25400"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:30.772336+00:00",
+      "availableAt": "2026-11-29T07:42:14.951916+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -819,47 +963,110 @@
         "Mirage",
         "Dust2"
       ],
-      "seriesProbabilityA": 0.4845096007301437
+      "seriesProbabilityA": 0.482354005112686
+    },
+    "bo3-134532": {
+      "status": "map-analysis",
+      "teamAMaps": 39,
+      "teamBMaps": 127,
+      "maps": [
+        {
+          "map": "Ancient",
+          "probA": 0.45166641816656217,
+          "mapsA": 4,
+          "mapsB": 33
+        },
+        {
+          "map": "Anubis",
+          "probA": 0.506203445043456,
+          "mapsA": 12,
+          "mapsB": 2
+        },
+        {
+          "map": "Dust2",
+          "probA": 0.5631930368539735,
+          "mapsA": 4,
+          "mapsB": 20
+        },
+        {
+          "map": "Inferno",
+          "probA": 0.5607593544561937,
+          "mapsA": 3,
+          "mapsB": 21
+        },
+        {
+          "map": "Mirage",
+          "probA": 0.41735392108133335,
+          "mapsA": 9,
+          "mapsB": 31
+        },
+        {
+          "map": "Nuke",
+          "probA": 0.46304661296417854,
+          "mapsA": 7,
+          "mapsB": 20
+        },
+        {
+          "map": "Train",
+          "probA": 0.5,
+          "mapsA": 0,
+          "mapsB": 0
+        }
+      ],
+      "teamIds": [
+        "25002",
+        "22812"
+      ],
+      "format": "Bo3",
+      "availableAt": "2026-11-29T07:42:15.013370+00:00",
+      "model": "Aokua/csgopred MapModel · MIT",
+      "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
+      "vetoEstimate": [
+        "Dust2",
+        "Ancient",
+        "Anubis"
+      ],
+      "seriesProbabilityA": 0.5105693449648483
     },
     "bo3-134657": {
       "status": "map-analysis",
-      "teamAMaps": 97,
+      "teamAMaps": 104,
       "teamBMaps": 63,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.47555621595849484,
+          "probA": 0.4739954069071155,
           "mapsA": 0,
           "mapsB": 20
         },
         {
           "map": "Anubis",
-          "probA": 0.5749525061085994,
-          "mapsA": 21,
+          "probA": 0.5769669004353012,
+          "mapsA": 23,
           "mapsB": 4
         },
         {
           "map": "Dust2",
-          "probA": 0.562299267363803,
-          "mapsA": 16,
+          "probA": 0.5539807288056829,
+          "mapsA": 17,
           "mapsB": 13
         },
         {
           "map": "Inferno",
-          "probA": 0.5208453577053545,
-          "mapsA": 10,
+          "probA": 0.5129694738461299,
+          "mapsA": 11,
           "mapsB": 7
         },
         {
           "map": "Mirage",
-          "probA": 0.6067813709024908,
-          "mapsA": 26,
+          "probA": 0.6082088179262174,
+          "mapsA": 27,
           "mapsB": 19
         },
         {
           "map": "Nuke",
-          "probA": 0.5880710241049386,
-          "mapsA": 24,
+          "probA": 0.5860580348721072,
+          "mapsA": 26,
           "mapsB": 0
         },
         {
@@ -874,7 +1081,7 @@
         "25129"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:30.825856+00:00",
+      "availableAt": "2026-11-29T07:42:15.078200+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -882,7 +1089,7 @@
         "Inferno",
         "Anubis"
       ],
-      "seriesProbabilityA": 0.6009559444102265
+      "seriesProbabilityA": 0.5988565636476011
     },
     "bo3-135044": {
       "status": "map-analysis",
@@ -891,37 +1098,37 @@
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.45469417971390624,
+          "probA": 0.4544038817979946,
           "mapsA": 16,
           "mapsB": 20
         },
         {
           "map": "Anubis",
-          "probA": 0.5261135480519592,
+          "probA": 0.5260177672427874,
           "mapsA": 7,
           "mapsB": 11
         },
         {
           "map": "Dust2",
-          "probA": 0.5268864728190241,
+          "probA": 0.5263840756437349,
           "mapsA": 6,
           "mapsB": 54
         },
         {
           "map": "Inferno",
-          "probA": 0.5702129258017382,
+          "probA": 0.5707851681917484,
           "mapsA": 8,
           "mapsB": 22
         },
         {
           "map": "Mirage",
-          "probA": 0.3753955580236128,
+          "probA": 0.37455792475615146,
           "mapsA": 25,
           "mapsB": 51
         },
         {
           "map": "Nuke",
-          "probA": 0.39810389532737095,
+          "probA": 0.39811595803847,
           "mapsA": 19,
           "mapsB": 5
         },
@@ -937,7 +1144,7 @@
         "1279"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:30.877436+00:00",
+      "availableAt": "2026-11-29T07:42:15.140179+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -945,48 +1152,48 @@
         "Train",
         "Ancient"
       ],
-      "seriesProbabilityA": 0.4904038638829327
+      "seriesProbabilityA": 0.490210824520391
     },
     "bo3-132995": {
       "status": "map-analysis",
-      "teamAMaps": 157,
-      "teamBMaps": 84,
+      "teamAMaps": 172,
+      "teamBMaps": 89,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.46246023130119074,
+          "probA": 0.46395882345589073,
           "mapsA": 12,
-          "mapsB": 16
+          "mapsB": 17
         },
         {
           "map": "Anubis",
-          "probA": 0.5016055724321893,
-          "mapsA": 3,
+          "probA": 0.5151544551180112,
+          "mapsA": 6,
           "mapsB": 2
         },
         {
           "map": "Dust2",
-          "probA": 0.35075973234485597,
-          "mapsA": 38,
+          "probA": 0.34772138973803796,
+          "mapsA": 40,
           "mapsB": 2
         },
         {
           "map": "Inferno",
-          "probA": 0.507830404615547,
-          "mapsA": 15,
-          "mapsB": 10
+          "probA": 0.5089268540778797,
+          "mapsA": 17,
+          "mapsB": 11
         },
         {
           "map": "Mirage",
-          "probA": 0.5758883294138987,
-          "mapsA": 38,
-          "mapsB": 28
+          "probA": 0.5701579181989073,
+          "mapsA": 41,
+          "mapsB": 29
         },
         {
           "map": "Nuke",
-          "probA": 0.6578245785942384,
-          "mapsA": 51,
-          "mapsB": 26
+          "probA": 0.657429417564617,
+          "mapsA": 56,
+          "mapsB": 28
         },
         {
           "map": "Train",
@@ -1000,7 +1207,7 @@
         "22898"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:30.930117+00:00",
+      "availableAt": "2026-11-29T07:42:15.211042+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1008,46 +1215,52 @@
         "Ancient",
         "Anubis"
       ],
-      "seriesProbabilityA": 0.5609642162279282
+      "seriesProbabilityA": 0.5684433190507967
+    },
+    "bo3-134533": {
+      "status": "insufficient-maps",
+      "teamAMaps": 119,
+      "teamBMaps": 5,
+      "required": 10
     },
     "bo3-135049": {
       "status": "map-analysis",
-      "teamAMaps": 141,
+      "teamAMaps": 152,
       "teamBMaps": 21,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5410464384415524,
-          "mapsA": 37,
+          "probA": 0.5420176595741076,
+          "mapsA": 41,
           "mapsB": 4
         },
         {
           "map": "Anubis",
-          "probA": 0.49822169767778035,
-          "mapsA": 11,
+          "probA": 0.49831732055192707,
+          "mapsA": 12,
           "mapsB": 0
         },
         {
           "map": "Dust2",
-          "probA": 0.3408041334521868,
-          "mapsA": 33,
+          "probA": 0.34096882902661185,
+          "mapsA": 35,
           "mapsB": 7
         },
         {
           "map": "Inferno",
-          "probA": 0.37775050846813735,
-          "mapsA": 21,
+          "probA": 0.38671965204212627,
+          "mapsA": 23,
           "mapsB": 3
         },
         {
           "map": "Mirage",
-          "probA": 0.4299354729779153,
-          "mapsA": 39,
+          "probA": 0.4306623217120775,
+          "mapsA": 41,
           "mapsB": 5
         },
         {
           "map": "Nuke",
-          "probA": 0.5070207118297597,
+          "probA": 0.5070110590385776,
           "mapsA": 0,
           "mapsB": 2
         },
@@ -1063,7 +1276,7 @@
         "25636"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:30.984281+00:00",
+      "availableAt": "2026-11-29T07:42:15.383293+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1071,46 +1284,46 @@
         "Inferno",
         "Anubis"
       ],
-      "seriesProbabilityA": 0.4584914755851368
+      "seriesProbabilityA": 0.46351129773261435
     },
     "bo3-135091": {
       "status": "map-analysis",
       "teamAMaps": 89,
-      "teamBMaps": 67,
+      "teamBMaps": 69,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5100527898167696,
+          "probA": 0.5109493862624499,
           "mapsA": 18,
           "mapsB": 20
         },
         {
           "map": "Anubis",
-          "probA": 0.3776246231670488,
+          "probA": 0.37764016644124726,
           "mapsA": 9,
           "mapsB": 8
         },
         {
           "map": "Dust2",
-          "probA": 0.5630651927079882,
+          "probA": 0.557654844733072,
           "mapsA": 25,
-          "mapsB": 20
+          "mapsB": 21
         },
         {
           "map": "Inferno",
-          "probA": 0.48534657964514,
+          "probA": 0.4875812962865916,
           "mapsA": 18,
-          "mapsB": 8
+          "mapsB": 9
         },
         {
           "map": "Mirage",
-          "probA": 0.532786172478089,
+          "probA": 0.5328203396062006,
           "mapsA": 0,
           "mapsB": 8
         },
         {
           "map": "Nuke",
-          "probA": 0.4658886584215668,
+          "probA": 0.4659628038219889,
           "mapsA": 19,
           "mapsB": 3
         },
@@ -1126,7 +1339,7 @@
         "6277"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.037748+00:00",
+      "availableAt": "2026-11-29T07:42:15.446548+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1134,48 +1347,60 @@
         "Train",
         "Dust2"
       ],
-      "seriesProbabilityA": 0.5365589912623789
+      "seriesProbabilityA": 0.534302115497761
+    },
+    "agenda-cs2-1777613": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1838247": {
+      "status": "missing-team-identifiers"
+    },
+    "bo3-134534": {
+      "status": "insufficient-maps",
+      "teamAMaps": 148,
+      "teamBMaps": 4,
+      "required": 10
     },
     "bo3-134868": {
       "status": "map-analysis",
       "teamAMaps": 29,
-      "teamBMaps": 64,
+      "teamBMaps": 72,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.585845505066262,
+          "probA": 0.5946638477899184,
           "mapsA": 6,
-          "mapsB": 14
+          "mapsB": 16
         },
         {
           "map": "Anubis",
-          "probA": 0.48390103083773206,
+          "probA": 0.4851400729312289,
           "mapsA": 1,
-          "mapsB": 7
+          "mapsB": 8
         },
         {
           "map": "Dust2",
-          "probA": 0.5140834711768099,
+          "probA": 0.49707765743082216,
           "mapsA": 6,
-          "mapsB": 17
+          "mapsB": 20
         },
         {
           "map": "Inferno",
-          "probA": 0.4950752640614788,
+          "probA": 0.49519772763941533,
           "mapsA": 6,
           "mapsB": 1
         },
         {
           "map": "Mirage",
-          "probA": 0.5731300701858835,
+          "probA": 0.5791582971893728,
           "mapsA": 9,
-          "mapsB": 12
+          "mapsB": 13
         },
         {
           "map": "Nuke",
-          "probA": 0.4391859589371725,
+          "probA": 0.43462710473726585,
           "mapsA": 1,
-          "mapsB": 13
+          "mapsB": 14
         },
         {
           "map": "Train",
@@ -1189,7 +1414,7 @@
         "21990"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.091252+00:00",
+      "availableAt": "2026-11-29T07:42:15.574156+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1197,48 +1422,48 @@
         "Dust2",
         "Anubis"
       ],
-      "seriesProbabilityA": 0.5355904475694281
+      "seriesProbabilityA": 0.5306811387513518
     },
     "bo3-134887": {
       "status": "map-analysis",
       "teamAMaps": 183,
-      "teamBMaps": 225,
+      "teamBMaps": 240,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.4228352500408651,
+          "probA": 0.4253743271248882,
           "mapsA": 0,
-          "mapsB": 49
+          "mapsB": 51
         },
         {
           "map": "Anubis",
-          "probA": 0.36020068882047623,
+          "probA": 0.36037444168695126,
           "mapsA": 28,
           "mapsB": 34
         },
         {
           "map": "Dust2",
-          "probA": 0.6632352144656731,
+          "probA": 0.663885059450078,
           "mapsA": 62,
           "mapsB": 0
         },
         {
           "map": "Inferno",
-          "probA": 0.4722684927032387,
+          "probA": 0.473503714670581,
           "mapsA": 33,
-          "mapsB": 47
+          "mapsB": 54
         },
         {
           "map": "Mirage",
-          "probA": 0.44137640545538387,
+          "probA": 0.4534942184556083,
           "mapsA": 29,
-          "mapsB": 43
+          "mapsB": 47
         },
         {
           "map": "Nuke",
-          "probA": 0.4610947300854532,
+          "probA": 0.460183167669115,
           "mapsA": 31,
-          "mapsB": 52
+          "mapsB": 54
         },
         {
           "map": "Train",
@@ -1252,7 +1477,7 @@
         "10493"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.146031+00:00",
+      "availableAt": "2026-11-29T07:42:15.634450+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1260,47 +1485,47 @@
         "Anubis",
         "Ancient"
       ],
-      "seriesProbabilityA": 0.3782505274277851
+      "seriesProbabilityA": 0.3801784058457691
     },
     "bo3-134590": {
       "status": "map-analysis",
-      "teamAMaps": 157,
-      "teamBMaps": 161,
+      "teamAMaps": 166,
+      "teamBMaps": 172,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.4845908909381462,
-          "mapsA": 29,
-          "mapsB": 29
+          "probA": 0.47592294099783256,
+          "mapsA": 31,
+          "mapsB": 31
         },
         {
           "map": "Anubis",
-          "probA": 0.48984833553821333,
-          "mapsA": 38,
-          "mapsB": 27
+          "probA": 0.5042397860404416,
+          "mapsA": 40,
+          "mapsB": 30
         },
         {
           "map": "Dust2",
-          "probA": 0.6305343247138894,
-          "mapsA": 19,
-          "mapsB": 24
+          "probA": 0.6213793644308655,
+          "mapsA": 21,
+          "mapsB": 26
         },
         {
           "map": "Inferno",
-          "probA": 0.2875195237829696,
+          "probA": 0.29905689549078396,
           "mapsA": 4,
-          "mapsB": 42
+          "mapsB": 46
         },
         {
           "map": "Mirage",
-          "probA": 0.4317372859533506,
-          "mapsA": 25,
+          "probA": 0.4273858684450788,
+          "mapsA": 26,
           "mapsB": 11
         },
         {
           "map": "Nuke",
-          "probA": 0.48667965187807893,
-          "mapsA": 42,
+          "probA": 0.49274639076621796,
+          "mapsA": 44,
           "mapsB": 28
         },
         {
@@ -1315,7 +1540,7 @@
         "8221"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.200048+00:00",
+      "availableAt": "2026-11-29T07:42:15.698042+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1323,7 +1548,7 @@
         "Mirage",
         "Anubis"
       ],
-      "seriesProbabilityA": 0.4531096126288357
+      "seriesProbabilityA": 0.45375947261131333
     },
     "bo3-134869": {
       "status": "insufficient-maps",
@@ -1334,47 +1559,173 @@
     "bo3-134888": {
       "status": "insufficient-maps",
       "teamAMaps": 1,
-      "teamBMaps": 170,
+      "teamBMaps": 178,
       "required": 10
     },
-    "bo3-135177": {
+    "bo3-134530": {
       "status": "map-analysis",
-      "teamAMaps": 83,
-      "teamBMaps": 56,
+      "teamAMaps": 13,
+      "teamBMaps": 132,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.4186054791131739,
-          "mapsA": 15,
+          "probA": 0.5004777666112864,
+          "mapsA": 0,
+          "mapsB": 30
+        },
+        {
+          "map": "Anubis",
+          "probA": 0.43070398512775554,
+          "mapsA": 3,
+          "mapsB": 13
+        },
+        {
+          "map": "Dust2",
+          "probA": 0.5937738681953728,
+          "mapsA": 4,
+          "mapsB": 22
+        },
+        {
+          "map": "Inferno",
+          "probA": 0.5385680492561705,
+          "mapsA": 1,
+          "mapsB": 5
+        },
+        {
+          "map": "Mirage",
+          "probA": 0.4511785086666634,
+          "mapsA": 2,
+          "mapsB": 45
+        },
+        {
+          "map": "Nuke",
+          "probA": 0.5809746942248236,
+          "mapsA": 3,
+          "mapsB": 17
+        },
+        {
+          "map": "Train",
+          "probA": 0.5,
+          "mapsA": 0,
+          "mapsB": 0
+        }
+      ],
+      "teamIds": [
+        "23119",
+        "24681"
+      ],
+      "format": "Bo3",
+      "availableAt": "2026-11-29T07:42:15.879135+00:00",
+      "model": "Aokua/csgopred MapModel · MIT",
+      "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
+      "vetoEstimate": [
+        "Ancient",
+        "Anubis",
+        "Inferno"
+      ],
+      "seriesProbabilityA": 0.484877454267273
+    },
+    "bo3-134536": {
+      "status": "map-analysis",
+      "teamAMaps": 264,
+      "teamBMaps": 143,
+      "maps": [
+        {
+          "map": "Ancient",
+          "probA": 0.4580494732018044,
+          "mapsA": 50,
+          "mapsB": 32
+        },
+        {
+          "map": "Anubis",
+          "probA": 0.33824942440233796,
+          "mapsA": 37,
+          "mapsB": 13
+        },
+        {
+          "map": "Dust2",
+          "probA": 0.28489635002622576,
+          "mapsA": 83,
+          "mapsB": 30
+        },
+        {
+          "map": "Inferno",
+          "probA": 0.5458490299940973,
+          "mapsA": 12,
+          "mapsB": 1
+        },
+        {
+          "map": "Mirage",
+          "probA": 0.4367816606813444,
+          "mapsA": 22,
+          "mapsB": 36
+        },
+        {
+          "map": "Nuke",
+          "probA": 0.6145148075519522,
+          "mapsA": 60,
+          "mapsB": 31
+        },
+        {
+          "map": "Train",
+          "probA": 0.5,
+          "mapsA": 0,
+          "mapsB": 0
+        }
+      ],
+      "teamIds": [
+        "5933",
+        "1309"
+      ],
+      "format": "Bo3",
+      "availableAt": "2026-11-29T07:42:15.940167+00:00",
+      "model": "Aokua/csgopred MapModel · MIT",
+      "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
+      "vetoEstimate": [
+        "Nuke",
+        "Dust2",
+        "Ancient"
+      ],
+      "seriesProbabilityA": 0.42666361823377075
+    },
+    "bo3-135177": {
+      "status": "map-analysis",
+      "teamAMaps": 87,
+      "teamBMaps": 59,
+      "maps": [
+        {
+          "map": "Ancient",
+          "probA": 0.41546194677987364,
+          "mapsA": 16,
           "mapsB": 6
         },
         {
           "map": "Anubis",
-          "probA": 0.5212798104041961,
+          "probA": 0.5220325114435828,
           "mapsA": 11,
           "mapsB": 4
         },
         {
           "map": "Dust2",
-          "probA": 0.46514207487297277,
-          "mapsA": 17,
-          "mapsB": 13
+          "probA": 0.4782086115363953,
+          "mapsA": 19,
+          "mapsB": 14
         },
         {
           "map": "Inferno",
-          "probA": 0.48254467878507196,
+          "probA": 0.4782246350532875,
           "mapsA": 5,
-          "mapsB": 9
+          "mapsB": 10
         },
         {
           "map": "Mirage",
-          "probA": 0.6566326180496737,
-          "mapsA": 20,
-          "mapsB": 18
+          "probA": 0.6584393140803461,
+          "mapsA": 21,
+          "mapsB": 19
         },
         {
           "map": "Nuke",
-          "probA": 0.6088654141490365,
+          "probA": 0.6071489660224122,
           "mapsA": 15,
           "mapsB": 6
         },
@@ -1390,7 +1741,7 @@
         "20702"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.366429+00:00",
+      "availableAt": "2026-11-29T07:42:16.000207+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1398,48 +1749,111 @@
         "Dust2",
         "Anubis"
       ],
-      "seriesProbabilityA": 0.5478051559178367
+      "seriesProbabilityA": 0.5537979330133942
     },
-    "bo3-135174": {
+    "bo3-134537": {
       "status": "map-analysis",
-      "teamAMaps": 146,
-      "teamBMaps": 77,
+      "teamAMaps": 23,
+      "teamBMaps": 21,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.4641253268952451,
-          "mapsA": 25,
-          "mapsB": 18
+          "probA": 0.49835744838597307,
+          "mapsA": 1,
+          "mapsB": 4
         },
         {
           "map": "Anubis",
-          "probA": 0.44917022849039334,
+          "probA": 0.49433813198999116,
+          "mapsA": 2,
+          "mapsB": 0
+        },
+        {
+          "map": "Dust2",
+          "probA": 0.47277100674074074,
+          "mapsA": 7,
+          "mapsB": 7
+        },
+        {
+          "map": "Inferno",
+          "probA": 0.47766552503730536,
+          "mapsA": 6,
+          "mapsB": 3
+        },
+        {
+          "map": "Mirage",
+          "probA": 0.5023448655269965,
+          "mapsA": 2,
+          "mapsB": 5
+        },
+        {
+          "map": "Nuke",
+          "probA": 0.5232024894686128,
+          "mapsA": 5,
+          "mapsB": 2
+        },
+        {
+          "map": "Train",
+          "probA": 0.5,
+          "mapsA": 0,
+          "mapsB": 0
+        }
+      ],
+      "teamIds": [
+        "25790",
+        "25636"
+      ],
+      "format": "Bo3",
+      "availableAt": "2026-11-29T07:42:16.061958+00:00",
+      "model": "Aokua/csgopred MapModel · MIT",
+      "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
+      "vetoEstimate": [
+        "Nuke",
+        "Dust2",
+        "Ancient"
+      ],
+      "seriesProbabilityA": 0.49716339683373545
+    },
+    "bo3-135174": {
+      "status": "map-analysis",
+      "teamAMaps": 154,
+      "teamBMaps": 84,
+      "maps": [
+        {
+          "map": "Ancient",
+          "probA": 0.4600881039606113,
+          "mapsA": 27,
+          "mapsB": 20
+        },
+        {
+          "map": "Anubis",
+          "probA": 0.4503692065410324,
           "mapsA": 17,
           "mapsB": 11
         },
         {
           "map": "Dust2",
-          "probA": 0.512626720880133,
-          "mapsA": 15,
-          "mapsB": 9
+          "probA": 0.5106723825449992,
+          "mapsA": 16,
+          "mapsB": 10
         },
         {
           "map": "Inferno",
-          "probA": 0.4976201078836637,
-          "mapsA": 32,
+          "probA": 0.4945943734119635,
+          "mapsA": 36,
           "mapsB": 1
         },
         {
           "map": "Mirage",
-          "probA": 0.5526305278966425,
-          "mapsA": 36,
-          "mapsB": 21
+          "probA": 0.5366031974234785,
+          "mapsA": 37,
+          "mapsB": 23
         },
         {
           "map": "Nuke",
-          "probA": 0.2919500734919549,
+          "probA": 0.27933104942873577,
           "mapsA": 21,
-          "mapsB": 17
+          "mapsB": 19
         },
         {
           "map": "Train",
@@ -1453,7 +1867,7 @@
         "21697"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.419255+00:00",
+      "availableAt": "2026-11-29T07:42:16.119534+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1461,48 +1875,48 @@
         "Anubis",
         "Inferno"
       ],
-      "seriesProbabilityA": 0.45546651110803865
+      "seriesProbabilityA": 0.45254725752570346
     },
     "bo3-135175": {
       "status": "map-analysis",
       "teamAMaps": 24,
-      "teamBMaps": 36,
+      "teamBMaps": 40,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5571027689856741,
+          "probA": 0.5591970030119808,
           "mapsA": 6,
-          "mapsB": 1
+          "mapsB": 2
         },
         {
           "map": "Anubis",
-          "probA": 0.5429262102837047,
+          "probA": 0.5427132516997731,
           "mapsA": 4,
           "mapsB": 10
         },
         {
           "map": "Dust2",
-          "probA": 0.4304714508324292,
+          "probA": 0.43068523379107565,
           "mapsA": 8,
-          "mapsB": 12
+          "mapsB": 13
         },
         {
           "map": "Inferno",
-          "probA": 0.47038543605421623,
+          "probA": 0.4664851814364168,
           "mapsA": 0,
-          "mapsB": 6
+          "mapsB": 7
         },
         {
           "map": "Mirage",
-          "probA": 0.4848080860109449,
+          "probA": 0.4842096584289329,
           "mapsA": 2,
           "mapsB": 5
         },
         {
           "map": "Nuke",
-          "probA": 0.4904341013793385,
+          "probA": 0.490073433713463,
           "mapsA": 4,
-          "mapsB": 2
+          "mapsB": 3
         },
         {
           "map": "Train",
@@ -1516,7 +1930,7 @@
         "21698"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.475666+00:00",
+      "availableAt": "2026-11-29T07:42:16.179767+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1524,48 +1938,48 @@
         "Dust2",
         "Inferno"
       ],
-      "seriesProbabilityA": 0.478744672147771
+      "seriesProbabilityA": 0.4779086713414824
     },
     "bo3-135178": {
       "status": "map-analysis",
-      "teamAMaps": 121,
-      "teamBMaps": 83,
+      "teamAMaps": 127,
+      "teamBMaps": 87,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.6076592019999365,
-          "mapsA": 26,
-          "mapsB": 16
+          "probA": 0.6066590521190802,
+          "mapsA": 28,
+          "mapsB": 17
         },
         {
           "map": "Anubis",
-          "probA": 0.46621341571685915,
+          "probA": 0.4656263271550743,
           "mapsA": 9,
           "mapsB": 11
         },
         {
           "map": "Dust2",
-          "probA": 0.4487874622218682,
-          "mapsA": 16,
-          "mapsB": 7
+          "probA": 0.4392062267218109,
+          "mapsA": 17,
+          "mapsB": 8
         },
         {
           "map": "Inferno",
-          "probA": 0.5271559982353745,
+          "probA": 0.5397558016624284,
           "mapsA": 13,
-          "mapsB": 9
+          "mapsB": 10
         },
         {
           "map": "Mirage",
-          "probA": 0.5737593791019132,
-          "mapsA": 34,
+          "probA": 0.5697961708198603,
+          "mapsA": 36,
           "mapsB": 11
         },
         {
           "map": "Nuke",
-          "probA": 0.4717918899820095,
-          "mapsA": 23,
-          "mapsB": 29
+          "probA": 0.4824076734236034,
+          "mapsA": 24,
+          "mapsB": 30
         },
         {
           "map": "Train",
@@ -1579,7 +1993,7 @@
         "22190"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.528934+00:00",
+      "availableAt": "2026-11-29T07:42:16.245248+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1587,7 +2001,7 @@
         "Dust2",
         "Anubis"
       ],
-      "seriesProbabilityA": 0.4941248772962725
+      "seriesProbabilityA": 0.4870226554958839
     },
     "bo3-135179": {
       "status": "map-analysis",
@@ -1596,37 +2010,37 @@
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.4399614629857253,
+          "probA": 0.4381357464802413,
           "mapsA": 14,
           "mapsB": 2
         },
         {
           "map": "Anubis",
-          "probA": 0.6382524122608233,
+          "probA": 0.6384203383095188,
           "mapsA": 45,
           "mapsB": 0
         },
         {
           "map": "Dust2",
-          "probA": 0.5737699756492535,
+          "probA": 0.5742708726182468,
           "mapsA": 60,
           "mapsB": 4
         },
         {
           "map": "Inferno",
-          "probA": 0.6663136836214135,
+          "probA": 0.6654602356601154,
           "mapsA": 45,
           "mapsB": 3
         },
         {
           "map": "Mirage",
-          "probA": 0.46113327691153916,
+          "probA": 0.46483416975279107,
           "mapsA": 33,
           "mapsB": 8
         },
         {
           "map": "Nuke",
-          "probA": 0.4606727505680257,
+          "probA": 0.4609467482219667,
           "mapsA": 26,
           "mapsB": 0
         },
@@ -1642,7 +2056,7 @@
         "25135"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.581216+00:00",
+      "availableAt": "2026-11-29T07:42:16.305461+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1650,46 +2064,46 @@
         "Mirage",
         "Dust2"
       ],
-      "seriesProbabilityA": 0.6015621763523613
+      "seriesProbabilityA": 0.603146936076322
     },
     "bo3-135181": {
       "status": "map-analysis",
       "teamAMaps": 42,
-      "teamBMaps": 59,
+      "teamBMaps": 63,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5061343292980355,
+          "probA": 0.509409712382801,
           "mapsA": 4,
-          "mapsB": 19
+          "mapsB": 20
         },
         {
           "map": "Anubis",
-          "probA": 0.5519130185403416,
+          "probA": 0.5425471789317724,
           "mapsA": 7,
-          "mapsB": 9
+          "mapsB": 11
         },
         {
           "map": "Dust2",
-          "probA": 0.44055808391450424,
+          "probA": 0.44123898931129174,
           "mapsA": 11,
           "mapsB": 12
         },
         {
           "map": "Inferno",
-          "probA": 0.4938980484896376,
+          "probA": 0.4939021169310498,
           "mapsA": 0,
           "mapsB": 3
         },
         {
           "map": "Mirage",
-          "probA": 0.5472099673904153,
+          "probA": 0.5530848239788879,
           "mapsA": 9,
-          "mapsB": 14
+          "mapsB": 15
         },
         {
           "map": "Nuke",
-          "probA": 0.5325568685264765,
+          "probA": 0.5328002994243645,
           "mapsA": 11,
           "mapsB": 2
         },
@@ -1705,15 +2119,15 @@
         "9756"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.634240+00:00",
+      "availableAt": "2026-11-29T07:42:16.365618+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
         "Dust2",
         "Inferno",
-        "Ancient"
+        "Anubis"
       ],
-      "seriesProbabilityA": 0.4702907808651997
+      "seriesProbabilityA": 0.4888136517663211
     },
     "bo3-135182": {
       "status": "map-analysis",
@@ -1722,37 +2136,37 @@
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5157086953047222,
+          "probA": 0.5160277509516816,
           "mapsA": 3,
           "mapsB": 17
         },
         {
           "map": "Anubis",
-          "probA": 0.5029168851533333,
+          "probA": 0.502674506550219,
           "mapsA": 2,
           "mapsB": 10
         },
         {
           "map": "Dust2",
-          "probA": 0.5262102849802206,
+          "probA": 0.5267667347027942,
           "mapsA": 2,
           "mapsB": 9
         },
         {
           "map": "Inferno",
-          "probA": 0.5032075014981958,
+          "probA": 0.5032297632059419,
           "mapsA": 0,
           "mapsB": 1
         },
         {
           "map": "Mirage",
-          "probA": 0.5554763957134697,
+          "probA": 0.5555783151238981,
           "mapsA": 3,
           "mapsB": 11
         },
         {
           "map": "Nuke",
-          "probA": 0.4527501784543223,
+          "probA": 0.45275440583447124,
           "mapsA": 1,
           "mapsB": 10
         },
@@ -1768,7 +2182,7 @@
         "23279"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.687002+00:00",
+      "availableAt": "2026-11-29T07:42:16.430983+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1776,48 +2190,48 @@
         "Nuke",
         "Ancient"
       ],
-      "seriesProbabilityA": 0.4858379490558591
+      "seriesProbabilityA": 0.4860108514118121
     },
     "bo3-135183": {
       "status": "map-analysis",
       "teamAMaps": 21,
-      "teamBMaps": 145,
+      "teamBMaps": 149,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.551972395094742,
+          "probA": 0.5510441263917574,
           "mapsA": 3,
-          "mapsB": 42
+          "mapsB": 44
         },
         {
           "map": "Anubis",
-          "probA": 0.5711980783876043,
+          "probA": 0.5710480559616044,
           "mapsA": 1,
           "mapsB": 21
         },
         {
           "map": "Dust2",
-          "probA": 0.60840596283441,
+          "probA": 0.6171664049824795,
           "mapsA": 4,
-          "mapsB": 21
+          "mapsB": 22
         },
         {
           "map": "Inferno",
-          "probA": 0.5245729630678045,
+          "probA": 0.5243259809542794,
           "mapsA": 5,
           "mapsB": 10
         },
         {
           "map": "Mirage",
-          "probA": 0.5073231469841334,
+          "probA": 0.507224301367573,
           "mapsA": 0,
           "mapsB": 3
         },
         {
           "map": "Nuke",
-          "probA": 0.3772772184230092,
+          "probA": 0.37780063780061324,
           "mapsA": 8,
-          "mapsB": 48
+          "mapsB": 49
         },
         {
           "map": "Train",
@@ -1831,7 +2245,7 @@
         "3708"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.738719+00:00",
+      "availableAt": "2026-11-29T07:42:16.494107+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1839,7 +2253,7 @@
         "Train",
         "Anubis"
       ],
-      "seriesProbabilityA": 0.5615852367411731
+      "seriesProbabilityA": 0.5610460911766808
     },
     "bo3-135184": {
       "status": "map-analysis",
@@ -1848,37 +2262,37 @@
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5561259965190642,
+          "probA": 0.5551535136994465,
           "mapsA": 14,
           "mapsB": 2
         },
         {
           "map": "Anubis",
-          "probA": 0.45341010992015335,
+          "probA": 0.45344893730997776,
           "mapsA": 12,
           "mapsB": 8
         },
         {
           "map": "Dust2",
-          "probA": 0.49342351733193085,
+          "probA": 0.49351172155900963,
           "mapsA": 6,
           "mapsB": 19
         },
         {
           "map": "Inferno",
-          "probA": 0.5106255531693182,
+          "probA": 0.5108033371445025,
           "mapsA": 8,
           "mapsB": 2
         },
         {
           "map": "Mirage",
-          "probA": 0.4607782706655288,
+          "probA": 0.45940003500198356,
           "mapsA": 13,
           "mapsB": 11
         },
         {
           "map": "Nuke",
-          "probA": 0.4944224266470284,
+          "probA": 0.49442234268824087,
           "mapsA": 0,
           "mapsB": 2
         },
@@ -1894,7 +2308,7 @@
         "9728"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.791981+00:00",
+      "availableAt": "2026-11-29T07:42:16.557127+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1902,48 +2316,48 @@
         "Anubis",
         "Dust2"
       ],
-      "seriesProbabilityA": 0.5014454181437937
+      "seriesProbabilityA": 0.5010237695626005
     },
     "bo3-135185": {
       "status": "map-analysis",
-      "teamAMaps": 121,
-      "teamBMaps": 85,
+      "teamAMaps": 126,
+      "teamBMaps": 87,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.47964206310510304,
-          "mapsA": 30,
-          "mapsB": 26
+          "probA": 0.47877662183732506,
+          "mapsA": 32,
+          "mapsB": 27
         },
         {
           "map": "Anubis",
-          "probA": 0.578691653170316,
+          "probA": 0.5786056971023695,
           "mapsA": 7,
           "mapsB": 13
         },
         {
           "map": "Dust2",
-          "probA": 0.46581839874459086,
+          "probA": 0.46597094226188795,
           "mapsA": 5,
           "mapsB": 2
         },
         {
           "map": "Inferno",
-          "probA": 0.6002552768285714,
-          "mapsA": 13,
+          "probA": 0.5937840340386754,
+          "mapsA": 14,
           "mapsB": 15
         },
         {
           "map": "Mirage",
-          "probA": 0.4005390024031922,
+          "probA": 0.4004469320138451,
           "mapsA": 35,
           "mapsB": 14
         },
         {
           "map": "Nuke",
-          "probA": 0.5722977483803995,
-          "mapsA": 31,
-          "mapsB": 15
+          "probA": 0.5725552232537708,
+          "mapsA": 33,
+          "mapsB": 16
         },
         {
           "map": "Train",
@@ -1957,7 +2371,7 @@
         "22418"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.845524+00:00",
+      "availableAt": "2026-11-29T07:42:16.623012+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -1965,47 +2379,47 @@
         "Train",
         "Ancient"
       ],
-      "seriesProbabilityA": 0.5291668581377096
+      "seriesProbabilityA": 0.5286911594698473
     },
     "bo3-134744": {
       "status": "map-analysis",
-      "teamAMaps": 146,
+      "teamAMaps": 155,
       "teamBMaps": 55,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.6004033928004826,
-          "mapsA": 23,
+          "probA": 0.5989605713500481,
+          "mapsA": 24,
           "mapsB": 5
         },
         {
           "map": "Anubis",
-          "probA": 0.5470604646399728,
+          "probA": 0.5466598708722644,
           "mapsA": 18,
           "mapsB": 3
         },
         {
           "map": "Dust2",
-          "probA": 0.624950713278755,
-          "mapsA": 25,
+          "probA": 0.6246199069165855,
+          "mapsA": 27,
           "mapsB": 15
         },
         {
           "map": "Inferno",
-          "probA": 0.5804234293137057,
-          "mapsA": 37,
+          "probA": 0.5871286407531559,
+          "mapsA": 40,
           "mapsB": 13
         },
         {
           "map": "Mirage",
-          "probA": 0.5190519519789442,
-          "mapsA": 25,
+          "probA": 0.5229872827350597,
+          "mapsA": 26,
           "mapsB": 7
         },
         {
           "map": "Nuke",
-          "probA": 0.5391819323440836,
-          "mapsA": 18,
+          "probA": 0.5393502079122845,
+          "mapsA": 20,
           "mapsB": 12
         },
         {
@@ -2020,7 +2434,7 @@
         "331"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.900209+00:00",
+      "availableAt": "2026-11-29T07:42:16.686533+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -2028,7 +2442,7 @@
         "Nuke",
         "Ancient"
       ],
-      "seriesProbabilityA": 0.6093716058571781
+      "seriesProbabilityA": 0.6120411314068801
     },
     "bo3-134745": {
       "status": "map-analysis",
@@ -2037,37 +2451,37 @@
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5436275880865319,
+          "probA": 0.5431046066768856,
           "mapsA": 14,
           "mapsB": 5
         },
         {
           "map": "Anubis",
-          "probA": 0.4762676260817645,
+          "probA": 0.47688776763952445,
           "mapsA": 4,
           "mapsB": 14
         },
         {
           "map": "Dust2",
-          "probA": 0.5051731574543364,
+          "probA": 0.505588352295722,
           "mapsA": 19,
           "mapsB": 1
         },
         {
           "map": "Inferno",
-          "probA": 0.4514815342272729,
+          "probA": 0.4505816710984777,
           "mapsA": 7,
           "mapsB": 16
         },
         {
           "map": "Mirage",
-          "probA": 0.4839404686843623,
+          "probA": 0.4837963312005016,
           "mapsA": 22,
           "mapsB": 12
         },
         {
           "map": "Nuke",
-          "probA": 0.48125259099698564,
+          "probA": 0.4804762469072102,
           "mapsA": 11,
           "mapsB": 12
         },
@@ -2083,7 +2497,7 @@
         "1618"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:31.957062+00:00",
+      "availableAt": "2026-11-29T07:42:16.749475+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -2091,46 +2505,46 @@
         "Anubis",
         "Dust2"
       ],
-      "seriesProbabilityA": 0.4826866828109314
+      "seriesProbabilityA": 0.4831320398589395
     },
     "bo3-134746": {
       "status": "map-analysis",
-      "teamAMaps": 89,
+      "teamAMaps": 93,
       "teamBMaps": 25,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5320865804150646,
+          "probA": 0.5321953800450725,
           "mapsA": 19,
           "mapsB": 6
         },
         {
           "map": "Anubis",
-          "probA": 0.4828593701125185,
+          "probA": 0.4824870936967516,
           "mapsA": 6,
           "mapsB": 6
         },
         {
           "map": "Dust2",
-          "probA": 0.4885050039269419,
-          "mapsA": 27,
+          "probA": 0.50019839206845,
+          "mapsA": 29,
           "mapsB": 0
         },
         {
           "map": "Inferno",
-          "probA": 0.46912926750194756,
-          "mapsA": 22,
+          "probA": 0.4826856026787811,
+          "mapsA": 24,
           "mapsB": 6
         },
         {
           "map": "Mirage",
-          "probA": 0.5312916183031349,
+          "probA": 0.531455139452671,
           "mapsA": 15,
           "mapsB": 2
         },
         {
           "map": "Nuke",
-          "probA": 0.47384592826311256,
+          "probA": 0.47385784392046465,
           "mapsA": 0,
           "mapsB": 5
         },
@@ -2146,7 +2560,7 @@
         "24976"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:32.013279+00:00",
+      "availableAt": "2026-11-29T07:42:16.813621+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -2154,7 +2568,7 @@
         "Nuke",
         "Anubis"
       ],
-      "seriesProbabilityA": 0.4939704024456594
+      "seriesProbabilityA": 0.4938712366283263
     },
     "bo3-134747": {
       "status": "insufficient-maps",
@@ -2171,43 +2585,43 @@
     "bo3-134749": {
       "status": "map-analysis",
       "teamAMaps": 53,
-      "teamBMaps": 134,
+      "teamBMaps": 145,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.42567534471500884,
+          "probA": 0.4180580587081503,
           "mapsA": 9,
-          "mapsB": 36
+          "mapsB": 38
         },
         {
           "map": "Anubis",
-          "probA": 0.4065757087694993,
+          "probA": 0.3919819656172846,
           "mapsA": 1,
-          "mapsB": 17
+          "mapsB": 19
         },
         {
           "map": "Dust2",
-          "probA": 0.4221192729148544,
+          "probA": 0.4218304643017254,
           "mapsA": 11,
           "mapsB": 17
         },
         {
           "map": "Inferno",
-          "probA": 0.42490262684227265,
+          "probA": 0.4304653901523475,
           "mapsA": 13,
-          "mapsB": 34
+          "mapsB": 38
         },
         {
           "map": "Mirage",
-          "probA": 0.500057970878524,
+          "probA": 0.4834319954278767,
           "mapsA": 12,
-          "mapsB": 20
+          "mapsB": 22
         },
         {
           "map": "Nuke",
-          "probA": 0.5257115679920616,
+          "probA": 0.5311332222270425,
           "mapsA": 7,
-          "mapsB": 10
+          "mapsB": 11
         },
         {
           "map": "Train",
@@ -2221,7 +2635,7 @@
         "19187"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:32.179034+00:00",
+      "availableAt": "2026-11-29T07:42:17.003908+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -2229,7 +2643,7 @@
         "Anubis",
         "Ancient"
       ],
-      "seriesProbabilityA": 0.3796197516650236
+      "seriesProbabilityA": 0.37148363774979987
     },
     "bo3-134904": {
       "status": "insufficient-maps",
@@ -2239,43 +2653,43 @@
     },
     "bo3-134595": {
       "status": "map-analysis",
-      "teamAMaps": 109,
+      "teamAMaps": 119,
       "teamBMaps": 78,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5322122850439874,
-          "mapsA": 15,
+          "probA": 0.5352344064012882,
+          "mapsA": 16,
           "mapsB": 20
         },
         {
           "map": "Anubis",
-          "probA": 0.6113916136468417,
+          "probA": 0.6111527882598289,
           "mapsA": 13,
           "mapsB": 7
         },
         {
           "map": "Dust2",
-          "probA": 0.4580177781910028,
-          "mapsA": 18,
+          "probA": 0.4522077077046264,
+          "mapsA": 20,
           "mapsB": 0
         },
         {
           "map": "Inferno",
-          "probA": 0.5351662345585885,
+          "probA": 0.532181016664373,
           "mapsA": 8,
           "mapsB": 17
         },
         {
           "map": "Mirage",
-          "probA": 0.5602171076261595,
-          "mapsA": 23,
+          "probA": 0.5682033132906349,
+          "mapsA": 28,
           "mapsB": 17
         },
         {
           "map": "Nuke",
-          "probA": 0.5751352342738117,
-          "mapsA": 32,
+          "probA": 0.5780354864023766,
+          "mapsA": 34,
           "mapsB": 17
         },
         {
@@ -2290,7 +2704,7 @@
         "19100"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:32.289344+00:00",
+      "availableAt": "2026-11-29T07:42:17.123097+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -2298,7 +2712,7 @@
         "Ancient",
         "Inferno"
       ],
-      "seriesProbabilityA": 0.5710866528398131
+      "seriesProbabilityA": 0.5725484891323933
     },
     "bo3-134596": {
       "status": "map-analysis",
@@ -2307,37 +2721,37 @@
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5385770515129056,
+          "probA": 0.5394291985651487,
           "mapsA": 38,
           "mapsB": 10
         },
         {
           "map": "Anubis",
-          "probA": 0.48247132027270434,
+          "probA": 0.48237858219116403,
           "mapsA": 2,
           "mapsB": 8
         },
         {
           "map": "Dust2",
-          "probA": 0.5661910488628732,
+          "probA": 0.5725458753741706,
           "mapsA": 33,
           "mapsB": 8
         },
         {
           "map": "Inferno",
-          "probA": 0.44985811745930904,
+          "probA": 0.4508817394095158,
           "mapsA": 20,
           "mapsB": 12
         },
         {
           "map": "Mirage",
-          "probA": 0.5950968512887754,
+          "probA": 0.5952569143906864,
           "mapsA": 41,
           "mapsB": 23
         },
         {
           "map": "Nuke",
-          "probA": 0.44390879010141976,
+          "probA": 0.44876115962099783,
           "mapsA": 16,
           "mapsB": 16
         },
@@ -2353,7 +2767,7 @@
         "23113"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:32.344835+00:00",
+      "availableAt": "2026-11-29T07:42:17.188240+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -2361,7 +2775,7 @@
         "Nuke",
         "Ancient"
       ],
-      "seriesProbabilityA": 0.5246248980556216
+      "seriesProbabilityA": 0.5306612465744587
     },
     "bo3-134899": {
       "status": "map-analysis",
@@ -2370,37 +2784,37 @@
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.5593031967771388,
+          "probA": 0.5600962181973831,
           "mapsA": 6,
           "mapsB": 25
         },
         {
           "map": "Anubis",
-          "probA": 0.5261670670835101,
+          "probA": 0.526084837069906,
           "mapsA": 2,
           "mapsB": 6
         },
         {
           "map": "Dust2",
-          "probA": 0.5831869449623935,
+          "probA": 0.583509995208236,
           "mapsA": 5,
           "mapsB": 13
         },
         {
           "map": "Inferno",
-          "probA": 0.49966829285732733,
+          "probA": 0.498654018229035,
           "mapsA": 5,
           "mapsB": 6
         },
         {
           "map": "Mirage",
-          "probA": 0.556034538501307,
+          "probA": 0.5559578974771548,
           "mapsA": 3,
           "mapsB": 8
         },
         {
           "map": "Nuke",
-          "probA": 0.5782724288279973,
+          "probA": 0.5771654086483096,
           "mapsA": 0,
           "mapsB": 9
         },
@@ -2416,7 +2830,7 @@
         "22861"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:32.397771+00:00",
+      "availableAt": "2026-11-29T07:42:17.250200+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -2424,7 +2838,7 @@
         "Train",
         "Ancient"
       ],
-      "seriesProbabilityA": 0.557668867639223
+      "seriesProbabilityA": 0.558027057837269
     },
     "bo3-134855": {
       "status": "map-analysis",
@@ -2433,37 +2847,37 @@
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.4677823993224929,
+          "probA": 0.4663692546379206,
           "mapsA": 4,
           "mapsB": 20
         },
         {
           "map": "Anubis",
-          "probA": 0.5511796809267784,
+          "probA": 0.5511243426432472,
           "mapsA": 7,
           "mapsB": 4
         },
         {
           "map": "Dust2",
-          "probA": 0.5848195403665267,
+          "probA": 0.5852129973055976,
           "mapsA": 11,
           "mapsB": 13
         },
         {
           "map": "Inferno",
-          "probA": 0.4794922588413302,
+          "probA": 0.4794571170406675,
           "mapsA": 0,
           "mapsB": 7
         },
         {
           "map": "Mirage",
-          "probA": 0.48857038568690203,
+          "probA": 0.489089341939958,
           "mapsA": 9,
           "mapsB": 19
         },
         {
           "map": "Nuke",
-          "probA": 0.5241338534818031,
+          "probA": 0.5243707054652401,
           "mapsA": 11,
           "mapsB": 0
         },
@@ -2479,7 +2893,7 @@
         "25129"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:32.454758+00:00",
+      "availableAt": "2026-11-29T07:42:17.317439+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -2487,48 +2901,48 @@
         "Ancient",
         "Inferno"
       ],
-      "seriesProbabilityA": 0.4991595396692774
+      "seriesProbabilityA": 0.49840471635958816
     },
     "bo3-134600": {
       "status": "map-analysis",
       "teamAMaps": 31,
-      "teamBMaps": 142,
+      "teamBMaps": 154,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.41531640978584133,
+          "probA": 0.4228684719261772,
           "mapsA": 10,
-          "mapsB": 23
+          "mapsB": 24
         },
         {
           "map": "Anubis",
-          "probA": 0.4287012332017233,
+          "probA": 0.4289911397003863,
           "mapsA": 4,
           "mapsB": 13
         },
         {
           "map": "Dust2",
-          "probA": 0.5157674381025429,
+          "probA": 0.5130295704631559,
           "mapsA": 8,
-          "mapsB": 5
+          "mapsB": 9
         },
         {
           "map": "Inferno",
-          "probA": 0.3950192782259842,
+          "probA": 0.4007122080857929,
           "mapsA": 3,
-          "mapsB": 28
+          "mapsB": 31
         },
         {
           "map": "Mirage",
-          "probA": 0.48113082556269826,
+          "probA": 0.48108200040460325,
           "mapsA": 0,
-          "mapsB": 29
+          "mapsB": 30
         },
         {
           "map": "Nuke",
-          "probA": 0.4913967180928773,
+          "probA": 0.4881515249476346,
           "mapsA": 6,
-          "mapsB": 44
+          "mapsB": 47
         },
         {
           "map": "Train",
@@ -2542,7 +2956,7 @@
         "1578"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:32.508407+00:00",
+      "availableAt": "2026-11-29T07:42:17.381425+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -2550,47 +2964,47 @@
         "Inferno",
         "Mirage"
       ],
-      "seriesProbabilityA": 0.39606875615904635
+      "seriesProbabilityA": 0.40262109658031353
     },
     "bo3-134601": {
       "status": "map-analysis",
-      "teamAMaps": 121,
-      "teamBMaps": 112,
+      "teamAMaps": 137,
+      "teamBMaps": 119,
       "maps": [
         {
           "map": "Ancient",
-          "probA": 0.4909613933492161,
-          "mapsA": 26,
-          "mapsB": 23
+          "probA": 0.5134972105906914,
+          "mapsA": 31,
+          "mapsB": 25
         },
         {
           "map": "Anubis",
-          "probA": 0.37974017764671847,
-          "mapsA": 14,
-          "mapsB": 30
+          "probA": 0.3626754515828636,
+          "mapsA": 16,
+          "mapsB": 33
         },
         {
           "map": "Dust2",
-          "probA": 0.529518888910511,
-          "mapsA": 30,
-          "mapsB": 27
+          "probA": 0.5456225009663763,
+          "mapsA": 33,
+          "mapsB": 28
         },
         {
           "map": "Inferno",
-          "probA": 0.48040084078027323,
+          "probA": 0.48161911978125127,
           "mapsA": 0,
           "mapsB": 18
         },
         {
           "map": "Mirage",
-          "probA": 0.4519158489288815,
-          "mapsA": 32,
-          "mapsB": 13
+          "probA": 0.4496243919562698,
+          "mapsA": 35,
+          "mapsB": 14
         },
         {
           "map": "Nuke",
-          "probA": 0.5879316341565762,
-          "mapsA": 19,
+          "probA": 0.5828013800960693,
+          "mapsA": 22,
           "mapsB": 1
         },
         {
@@ -2605,7 +3019,7 @@
         "326"
       ],
       "format": "Bo3",
-      "availableAt": "2026-11-28T23:46:32.561935+00:00",
+      "availableAt": "2026-11-29T07:42:17.445256+00:00",
       "model": "Aokua/csgopred MapModel · MIT",
       "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
       "vetoEstimate": [
@@ -2613,7 +3027,70 @@
         "Mirage",
         "Dust2"
       ],
-      "seriesProbabilityA": 0.48617240696561226
+      "seriesProbabilityA": 0.504434091988206
+    },
+    "bo3-134860": {
+      "status": "map-analysis",
+      "teamAMaps": 87,
+      "teamBMaps": 155,
+      "maps": [
+        {
+          "map": "Ancient",
+          "probA": 0.5942828728808983,
+          "mapsA": 27,
+          "mapsB": 36
+        },
+        {
+          "map": "Anubis",
+          "probA": 0.43342432887174304,
+          "mapsA": 13,
+          "mapsB": 13
+        },
+        {
+          "map": "Dust2",
+          "probA": 0.503913955881983,
+          "mapsA": 2,
+          "mapsB": 18
+        },
+        {
+          "map": "Inferno",
+          "probA": 0.4180229778730989,
+          "mapsA": 15,
+          "mapsB": 13
+        },
+        {
+          "map": "Mirage",
+          "probA": 0.507181634902588,
+          "mapsA": 14,
+          "mapsB": 20
+        },
+        {
+          "map": "Nuke",
+          "probA": 0.36529176463842983,
+          "mapsA": 16,
+          "mapsB": 55
+        },
+        {
+          "map": "Train",
+          "probA": 0.5,
+          "mapsA": 0,
+          "mapsB": 0
+        }
+      ],
+      "teamIds": [
+        "22418",
+        "1059"
+      ],
+      "format": "Bo3",
+      "availableAt": "2026-11-29T07:42:17.513664+00:00",
+      "model": "Aokua/csgopred MapModel · MIT",
+      "caution": "Map Elo exploratory and not calibrated. Includes only recorded maps. No confirmed veto. Veto is SIMULATED, not official picks/bans.",
+      "vetoEstimate": [
+        "Train",
+        "Nuke",
+        "Anubis"
+      ],
+      "seriesProbabilityA": 0.39935804675508646
     }
   }
 }
