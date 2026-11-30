@@ -1,0 +1,2070 @@
+{
+  "coverage": {
+    "12-month": {
+      "train": 8942,
+      "calibration": 11,
+      "trainWithLineups": 0,
+      "testWithLineups": 0,
+      "eligibleTest": 77
+    },
+    "24-month-lineups": {
+      "train": 19754,
+      "calibration": 12,
+      "trainWithLineups": 24,
+      "testWithLineups": 22,
+      "eligibleTest": 77
+    },
+    "24-month": {
+      "train": 19754,
+      "calibration": 12,
+      "trainWithLineups": 0,
+      "testWithLineups": 0,
+      "eligibleTest": 77
+    }
+  },
+  "cutoffs": [
+    "2026-11-27T00:00:00+00:00",
+    "2026-11-27T00:00:00+00:00",
+    "2026-11-27T21:00:00+00:00"
+  ],
+  "excluded": [],
+  "windows": {
+    "holdout": {
+      "12-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month-lineups": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      }
+    },
+    "25–30 November": {
+      "12-month": {
+        "matches": 77,
+        "correct": 44,
+        "brier": 0.2500828250748236,
+        "logLoss": 0.6942653532361617,
+        "55+": {
+          "matches": 51,
+          "correct": 30,
+          "meanConfidence": 0.6245134977101208
+        },
+        "60–65": {
+          "matches": 10,
+          "correct": 5,
+          "meanConfidence": 0.6216562206165663
+        },
+        "70+": {
+          "matches": 7,
+          "correct": 3,
+          "meanConfidence": 0.7560063902235817
+        },
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month-lineups": {
+        "matches": 77,
+        "correct": 47,
+        "brier": 0.24686610269245163,
+        "logLoss": 0.6883539313756226,
+        "55+": {
+          "matches": 49,
+          "correct": 30,
+          "meanConfidence": 0.6378827262283858
+        },
+        "60–65": {
+          "matches": 14,
+          "correct": 10,
+          "meanConfidence": 0.6275276420462247
+        },
+        "70+": {
+          "matches": 10,
+          "correct": 6,
+          "meanConfidence": 0.7450671597566754
+        },
+        "improved": 6,
+        "regressed": 3,
+        "exactPairedP": 0.5078125
+      },
+      "24-month": {
+        "matches": 77,
+        "correct": 47,
+        "brier": 0.2468661198280107,
+        "logLoss": 0.6883539566277984,
+        "55+": {
+          "matches": 49,
+          "correct": 30,
+          "meanConfidence": 0.63788279743598
+        },
+        "60–65": {
+          "matches": 14,
+          "correct": 10,
+          "meanConfidence": 0.6275274542438506
+        },
+        "70+": {
+          "matches": 10,
+          "correct": 6,
+          "meanConfidence": 0.7450673038644203
+        },
+        "improved": 6,
+        "regressed": 3,
+        "exactPairedP": 0.5078125
+      }
+    },
+    "2026-11-25": {
+      "12-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month-lineups": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      }
+    },
+    "2026-11-26": {
+      "12-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month-lineups": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      }
+    },
+    "2026-11-27": {
+      "12-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month-lineups": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      }
+    },
+    "2026-11-28": {
+      "12-month": {
+        "matches": 29,
+        "correct": 14,
+        "brier": 0.2513404376082124,
+        "logLoss": 0.6940346319992415,
+        "55+": {
+          "matches": 18,
+          "correct": 9,
+          "meanConfidence": 0.6246252675278743
+        },
+        "60–65": {
+          "matches": 5,
+          "correct": 3,
+          "meanConfidence": 0.6217292021356059
+        },
+        "70+": {
+          "matches": 2,
+          "correct": 1,
+          "meanConfidence": 0.7813687715434696
+        },
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month-lineups": {
+        "matches": 29,
+        "correct": 17,
+        "brier": 0.24769944370284153,
+        "logLoss": 0.6902066020160942,
+        "55+": {
+          "matches": 18,
+          "correct": 11,
+          "meanConfidence": 0.6420685750222247
+        },
+        "60–65": {
+          "matches": 6,
+          "correct": 5,
+          "meanConfidence": 0.6275988977639604
+        },
+        "70+": {
+          "matches": 3,
+          "correct": 2,
+          "meanConfidence": 0.7573970936204398
+        },
+        "improved": 3,
+        "regressed": 0,
+        "exactPairedP": 0.25
+      },
+      "24-month": {
+        "matches": 29,
+        "correct": 17,
+        "brier": 0.24769950718864167,
+        "logLoss": 0.6902067074016937,
+        "55+": {
+          "matches": 18,
+          "correct": 11,
+          "meanConfidence": 0.6420683590747797
+        },
+        "60–65": {
+          "matches": 6,
+          "correct": 5,
+          "meanConfidence": 0.6275987475538419
+        },
+        "70+": {
+          "matches": 3,
+          "correct": 2,
+          "meanConfidence": 0.7573968707434604
+        },
+        "improved": 3,
+        "regressed": 0,
+        "exactPairedP": 0.25
+      }
+    },
+    "2026-11-29": {
+      "12-month": {
+        "matches": 21,
+        "correct": 16,
+        "brier": 0.21211725827578296,
+        "logLoss": 0.6162951988680309,
+        "55+": {
+          "matches": 16,
+          "correct": 13,
+          "meanConfidence": 0.6247818300080951
+        },
+        "60–65": {
+          "matches": 2,
+          "correct": 2,
+          "meanConfidence": 0.6297430000077182
+        },
+        "70+": {
+          "matches": 4,
+          "correct": 2,
+          "meanConfidence": 0.7342183326865108
+        },
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month-lineups": {
+        "matches": 21,
+        "correct": 19,
+        "brier": 0.20613117474657075,
+        "logLoss": 0.6057208711576167,
+        "55+": {
+          "matches": 14,
+          "correct": 12,
+          "meanConfidence": 0.6526778686644209
+        },
+        "60–65": {
+          "matches": 3,
+          "correct": 3,
+          "meanConfidence": 0.6229663536338385
+        },
+        "70+": {
+          "matches": 5,
+          "correct": 3,
+          "meanConfidence": 0.7471221828592551
+        },
+        "improved": 3,
+        "regressed": 0,
+        "exactPairedP": 0.25
+      },
+      "24-month": {
+        "matches": 21,
+        "correct": 19,
+        "brier": 0.2061308838906132,
+        "logLoss": 0.6057202347557462,
+        "55+": {
+          "matches": 14,
+          "correct": 12,
+          "meanConfidence": 0.6526779901846416
+        },
+        "60–65": {
+          "matches": 3,
+          "correct": 3,
+          "meanConfidence": 0.6229660239854907
+        },
+        "70+": {
+          "matches": 5,
+          "correct": 3,
+          "meanConfidence": 0.7471220640392445
+        },
+        "improved": 3,
+        "regressed": 0,
+        "exactPairedP": 0.25
+      }
+    },
+    "2026-11-30": {
+      "12-month": {
+        "matches": 27,
+        "correct": 14,
+        "brier": 0.27826083023451154,
+        "logLoss": 0.7551566183325109,
+        "55+": {
+          "matches": 17,
+          "correct": 8,
+          "meanConfidence": 0.6241426051520528
+        },
+        "60–65": {
+          "matches": 3,
+          "correct": 0,
+          "meanConfidence": 0.6161433984907326
+        },
+        "70+": {
+          "matches": 1,
+          "correct": 0,
+          "meanConfidence": 0.7924338577320911
+        },
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month-lineups": {
+        "matches": 27,
+        "correct": 11,
+        "brier": 0.27765375445401436,
+        "logLoss": 0.750634183820232,
+        "55+": {
+          "matches": 17,
+          "correct": 7,
+          "meanConfidence": 0.6212664160875864
+        },
+        "60–65": {
+          "matches": 5,
+          "correct": 2,
+          "meanConfidence": 0.6301789082323739
+        },
+        "70+": {
+          "matches": 2,
+          "correct": 1,
+          "meanConfidence": 0.7214347012045793
+        },
+        "improved": 0,
+        "regressed": 3,
+        "exactPairedP": 0.25
+      },
+      "24-month": {
+        "matches": 27,
+        "correct": 11,
+        "brier": 0.27765396135493864,
+        "logLoss": 0.7506346376229884,
+        "55+": {
+          "matches": 17,
+          "correct": 7,
+          "meanConfidence": 0.6212667499077652
+        },
+        "60–65": {
+          "matches": 5,
+          "correct": 2,
+          "meanConfidence": 0.6301787604268771
+        },
+        "70+": {
+          "matches": 2,
+          "correct": 1,
+          "meanConfidence": 0.7214360531088002
+        },
+        "improved": 0,
+        "regressed": 3,
+        "exactPairedP": 0.25
+      }
+    }
+  },
+  "matchedPublished": {
+    "25–30 November": {
+      "12-month": {
+        "matches": 65,
+        "correct": 38,
+        "brier": 0.2509163342985369,
+        "logLoss": 0.6950767378860139,
+        "55+": {
+          "matches": 43,
+          "correct": 25,
+          "meanConfidence": 0.6192664554817128
+        },
+        "60–65": {
+          "matches": 9,
+          "correct": 4,
+          "meanConfidence": 0.621088717624455
+        },
+        "70+": {
+          "matches": 5,
+          "correct": 2,
+          "meanConfidence": 0.7501694933381113
+        },
+        "improved": 9,
+        "regressed": 6,
+        "exactPairedP": 0.60723876953125
+      },
+      "24-month-lineups": {
+        "matches": 65,
+        "correct": 39,
+        "brier": 0.24783990806334297,
+        "logLoss": 0.6904787966660774,
+        "55+": {
+          "matches": 41,
+          "correct": 25,
+          "meanConfidence": 0.6341845274990515
+        },
+        "60–65": {
+          "matches": 12,
+          "correct": 9,
+          "meanConfidence": 0.6271633155356792
+        },
+        "70+": {
+          "matches": 8,
+          "correct": 5,
+          "meanConfidence": 0.7452043493518727
+        },
+        "improved": 10,
+        "regressed": 6,
+        "exactPairedP": 0.454498291015625
+      },
+      "24-month": {
+        "matches": 65,
+        "correct": 39,
+        "brier": 0.24783984442000842,
+        "logLoss": 0.6904786441095633,
+        "55+": {
+          "matches": 41,
+          "correct": 25,
+          "meanConfidence": 0.6341845731922096
+        },
+        "60–65": {
+          "matches": 12,
+          "correct": 9,
+          "meanConfidence": 0.6271632069743474
+        },
+        "70+": {
+          "matches": 8,
+          "correct": 5,
+          "meanConfidence": 0.7452043559692978
+        },
+        "improved": 10,
+        "regressed": 6,
+        "exactPairedP": 0.454498291015625
+      },
+      "published LightGBM": {
+        "matches": 65,
+        "correct": 35,
+        "brier": 0.26465604178533686,
+        "logLoss": 0.7265787344320013,
+        "55+": {
+          "matches": 42,
+          "correct": 23,
+          "meanConfidence": 0.6388551809131103
+        },
+        "60–65": {
+          "matches": 16,
+          "correct": 9,
+          "meanConfidence": 0.6244880672764439
+        },
+        "70+": {
+          "matches": 8,
+          "correct": 3,
+          "meanConfidence": 0.7446662715686765
+        },
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "published control": {
+        "matches": 65,
+        "correct": 35,
+        "brier": 0.25357923291472695,
+        "logLoss": 0.7004971243846903,
+        "55+": {
+          "matches": 39,
+          "correct": 20,
+          "meanConfidence": 0.6086166975133624
+        },
+        "60–65": {
+          "matches": 18,
+          "correct": 8,
+          "meanConfidence": 0.6304890984659768
+        },
+        "70+": {
+          "matches": 0,
+          "correct": 0
+        },
+        "improved": 14,
+        "regressed": 14,
+        "exactPairedP": 1.0
+      }
+    },
+    "2026-11-25": {
+      "12-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month-lineups": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "published LightGBM": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "published control": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      }
+    },
+    "2026-11-26": {
+      "12-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month-lineups": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "published LightGBM": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "published control": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      }
+    },
+    "2026-11-27": {
+      "12-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month-lineups": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "24-month": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "published LightGBM": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "published control": {
+        "matches": 0,
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      }
+    },
+    "2026-11-28": {
+      "12-month": {
+        "matches": 21,
+        "correct": 10,
+        "brier": 0.2604555814880224,
+        "logLoss": 0.7126219214317897,
+        "55+": {
+          "matches": 13,
+          "correct": 6,
+          "meanConfidence": 0.6299603869553317
+        },
+        "60–65": {
+          "matches": 5,
+          "correct": 3,
+          "meanConfidence": 0.6217292021356059
+        },
+        "70+": {
+          "matches": 2,
+          "correct": 1,
+          "meanConfidence": 0.7813687715434696
+        },
+        "improved": 1,
+        "regressed": 3,
+        "exactPairedP": 0.625
+      },
+      "24-month-lineups": {
+        "matches": 21,
+        "correct": 11,
+        "brier": 0.2510791443328503,
+        "logLoss": 0.6976786574365117,
+        "55+": {
+          "matches": 13,
+          "correct": 8,
+          "meanConfidence": 0.6511933690794313
+        },
+        "60–65": {
+          "matches": 4,
+          "correct": 4,
+          "meanConfidence": 0.6265415460911914
+        },
+        "70+": {
+          "matches": 3,
+          "correct": 2,
+          "meanConfidence": 0.7573970936204398
+        },
+        "improved": 1,
+        "regressed": 2,
+        "exactPairedP": 1.0
+      },
+      "24-month": {
+        "matches": 21,
+        "correct": 11,
+        "brier": 0.2510790978232106,
+        "logLoss": 0.6976785274533528,
+        "55+": {
+          "matches": 13,
+          "correct": 8,
+          "meanConfidence": 0.6511931640254833
+        },
+        "60–65": {
+          "matches": 4,
+          "correct": 4,
+          "meanConfidence": 0.6265416524003276
+        },
+        "70+": {
+          "matches": 3,
+          "correct": 2,
+          "meanConfidence": 0.7573968707434604
+        },
+        "improved": 1,
+        "regressed": 2,
+        "exactPairedP": 1.0
+      },
+      "published LightGBM": {
+        "matches": 21,
+        "correct": 12,
+        "brier": 0.26360021042491705,
+        "logLoss": 0.725237043596717,
+        "55+": {
+          "matches": 16,
+          "correct": 9,
+          "meanConfidence": 0.6302924715839959
+        },
+        "60–65": {
+          "matches": 3,
+          "correct": 2,
+          "meanConfidence": 0.623485596128074
+        },
+        "70+": {
+          "matches": 3,
+          "correct": 1,
+          "meanConfidence": 0.7497078328286806
+        },
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "published control": {
+        "matches": 21,
+        "correct": 9,
+        "brier": 0.2599727632158598,
+        "logLoss": 0.7129138750868842,
+        "55+": {
+          "matches": 19,
+          "correct": 9,
+          "meanConfidence": 0.6079902446291584
+        },
+        "60–65": {
+          "matches": 6,
+          "correct": 3,
+          "meanConfidence": 0.6278515381228631
+        },
+        "70+": {
+          "matches": 0,
+          "correct": 0
+        },
+        "improved": 2,
+        "regressed": 5,
+        "exactPairedP": 0.453125
+      }
+    },
+    "2026-11-29": {
+      "12-month": {
+        "matches": 19,
+        "correct": 14,
+        "brier": 0.22379143673971225,
+        "logLoss": 0.641351649737933,
+        "55+": {
+          "matches": 14,
+          "correct": 11,
+          "meanConfidence": 0.6157844375315374
+        },
+        "60–65": {
+          "matches": 1,
+          "correct": 1,
+          "meanConfidence": 0.6327222524698668
+        },
+        "70+": {
+          "matches": 3,
+          "correct": 1,
+          "meanConfidence": 0.7293699745345391
+        },
+        "improved": 5,
+        "regressed": 2,
+        "exactPairedP": 0.453125
+      },
+      "24-month-lineups": {
+        "matches": 19,
+        "correct": 17,
+        "brier": 0.21913146942085968,
+        "logLoss": 0.6340750916892482,
+        "55+": {
+          "matches": 12,
+          "correct": 10,
+          "meanConfidence": 0.6421938253939565
+        },
+        "60–65": {
+          "matches": 3,
+          "correct": 3,
+          "meanConfidence": 0.6229663536338385
+        },
+        "70+": {
+          "matches": 4,
+          "correct": 2,
+          "meanConfidence": 0.7445943150831111
+        },
+        "improved": 6,
+        "regressed": 0,
+        "exactPairedP": 0.03125
+      },
+      "24-month": {
+        "matches": 19,
+        "correct": 17,
+        "brier": 0.21913119928552904,
+        "logLoss": 0.6340745058197822,
+        "55+": {
+          "matches": 12,
+          "correct": 10,
+          "meanConfidence": 0.6421938411892231
+        },
+        "60–65": {
+          "matches": 3,
+          "correct": 3,
+          "meanConfidence": 0.6229660239854907
+        },
+        "70+": {
+          "matches": 4,
+          "correct": 2,
+          "meanConfidence": 0.7445941508649432
+        },
+        "improved": 6,
+        "regressed": 0,
+        "exactPairedP": 0.03125
+      },
+      "published LightGBM": {
+        "matches": 19,
+        "correct": 11,
+        "brier": 0.24072523514520208,
+        "logLoss": 0.6783045922705364,
+        "55+": {
+          "matches": 11,
+          "correct": 8,
+          "meanConfidence": 0.6611737206374128
+        },
+        "60–65": {
+          "matches": 5,
+          "correct": 5,
+          "meanConfidence": 0.631059723388369
+        },
+        "70+": {
+          "matches": 3,
+          "correct": 1,
+          "meanConfidence": 0.7540206749954063
+        },
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "published control": {
+        "matches": 19,
+        "correct": 12,
+        "brier": 0.2611146527978032,
+        "logLoss": 0.7165887674276955,
+        "55+": {
+          "matches": 8,
+          "correct": 3,
+          "meanConfidence": 0.6272048058092732
+        },
+        "60–65": {
+          "matches": 7,
+          "correct": 2,
+          "meanConfidence": 0.6337120966812638
+        },
+        "70+": {
+          "matches": 0,
+          "correct": 0
+        },
+        "improved": 6,
+        "regressed": 5,
+        "exactPairedP": 1.0
+      }
+    },
+    "2026-11-30": {
+      "12-month": {
+        "matches": 25,
+        "correct": 14,
+        "brier": 0.2635182888040757,
+        "logLoss": 0.7211698507001033,
+        "55+": {
+          "matches": 16,
+          "correct": 8,
+          "meanConfidence": 0.6136244018658004
+        },
+        "60–65": {
+          "matches": 3,
+          "correct": 0,
+          "meanConfidence": 0.6161433984907326
+        },
+        "70+": {
+          "matches": 0,
+          "correct": 0
+        },
+        "improved": 3,
+        "regressed": 1,
+        "exactPairedP": 0.625
+      },
+      "24-month-lineups": {
+        "matches": 25,
+        "correct": 11,
+        "brier": 0.2669373629652441,
+        "logLoss": 0.7272977294013024,
+        "55+": {
+          "matches": 16,
+          "correct": 7,
+          "meanConfidence": 0.6143578702938142
+        },
+        "60–65": {
+          "matches": 5,
+          "correct": 2,
+          "meanConfidence": 0.6301789082323739
+        },
+        "70+": {
+          "matches": 1,
+          "correct": 1,
+          "meanConfidence": 0.711066253621218
+        },
+        "improved": 3,
+        "regressed": 4,
+        "exactPairedP": 1.0
+      },
+      "24-month": {
+        "matches": 25,
+        "correct": 11,
+        "brier": 0.2669374418635231,
+        "logLoss": 0.7272978872010135,
+        "55+": {
+          "matches": 16,
+          "correct": 7,
+          "meanConfidence": 0.6143581421424147
+        },
+        "60–65": {
+          "matches": 5,
+          "correct": 2,
+          "meanConfidence": 0.6301787604268771
+        },
+        "70+": {
+          "matches": 1,
+          "correct": 1,
+          "meanConfidence": 0.7110676320642283
+        },
+        "improved": 3,
+        "regressed": 4,
+        "exactPairedP": 1.0
+      },
+      "published LightGBM": {
+        "matches": 25,
+        "correct": 12,
+        "brier": 0.283730353174592,
+        "logLoss": 0.7643941027763536,
+        "55+": {
+          "matches": 15,
+          "correct": 6,
+          "meanConfidence": 0.6316218083996771
+        },
+        "60–65": {
+          "matches": 8,
+          "correct": 2,
+          "meanConfidence": 0.6207567088871293
+        },
+        "70+": {
+          "matches": 2,
+          "correct": 1,
+          "meanConfidence": 0.7230723245385757
+        },
+        "improved": 0,
+        "regressed": 0,
+        "exactPairedP": 1.0
+      },
+      "published control": {
+        "matches": 25,
+        "correct": 14,
+        "brier": 0.24248174835063735,
+        "logLoss": 0.6778374050821634,
+        "55+": {
+          "matches": 12,
+          "correct": 8,
+          "meanConfidence": 0.597216509049411
+        },
+        "60–65": {
+          "matches": 5,
+          "correct": 3,
+          "meanConfidence": 0.6291419733763111
+        },
+        "70+": {
+          "matches": 0,
+          "correct": 0
+        },
+        "improved": 6,
+        "regressed": 4,
+        "exactPairedP": 0.75390625
+      }
+    }
+  },
+  "recentMatches": [
+    {
+      "id": "cs-132993",
+      "date": "2026-11-28T15:30:00.000Z",
+      "teams": [
+        "SINQU",
+        "BOJONG"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.5925453746894376,
+        "24-month-lineups": 0.5989922603568855,
+        "24-month": 0.5989908090295093
+      }
+    },
+    {
+      "id": "cs-132994",
+      "date": "2026-11-28T18:10:00.000Z",
+      "teams": [
+        "Prestige",
+        "HAVU"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.4447320859243901,
+        "24-month-lineups": 0.4926091587960225,
+        "24-month": 0.4926107383437813
+      }
+    },
+    {
+      "id": "cs-132995",
+      "date": "2026-11-29T15:30:00.000Z",
+      "teams": [
+        "HAVU",
+        "BOJONG"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.7058915270674466,
+        "24-month-lineups": 0.7383696925344675,
+        "24-month": 0.7383697820100827
+      }
+    },
+    {
+      "id": "cs-132996",
+      "date": "2026-11-29T18:00:00.000Z",
+      "teams": [
+        "Prestige",
+        "BOJONG"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.7487634071424256,
+        "24-month-lineups": 0.7572336539638309,
+        "24-month": 0.7572337167364497
+      }
+    },
+    {
+      "id": "cs-134399",
+      "date": "2026-11-28T04:00:00.000Z",
+      "teams": [
+        "FUT",
+        "FlyQuest"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5082634500074903,
+        "24-month-lineups": 0.6180587142058659,
+        "24-month": 0.6180587499882293
+      }
+    },
+    {
+      "id": "cs-134400",
+      "date": "2026-11-28T05:10:00.000Z",
+      "teams": [
+        "Nemiga",
+        "Ninjas in Pyjamas"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.5372447362809867,
+        "24-month-lineups": 0.5448671011778808,
+        "24-month": 0.5448655959252021
+      }
+    },
+    {
+      "id": "cs-134401",
+      "date": "2026-11-28T06:15:00.000Z",
+      "teams": [
+        "G2",
+        "Liquid"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.49962962610642314,
+        "24-month-lineups": 0.5479352734610794,
+        "24-month": 0.5479353079148521
+      }
+    },
+    {
+      "id": "cs-134402",
+      "date": "2026-11-28T06:15:00.000Z",
+      "teams": [
+        "1win",
+        "Eternal Fire"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.482422624633278,
+        "24-month-lineups": 0.4704104741166117,
+        "24-month": 0.4704089059190511
+      }
+    },
+    {
+      "id": "cs-134403",
+      "date": "2026-11-28T05:10:00.000Z",
+      "teams": [
+        "Astralis",
+        "Imperial"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5601715646143209,
+        "24-month-lineups": 0.5383516470338627,
+        "24-month": 0.5383516355044238
+      }
+    },
+    {
+      "id": "cs-134404",
+      "date": "2026-11-28T07:15:00.000Z",
+      "teams": [
+        "Natus Vincere",
+        "PARIVISION"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5457360496597303,
+        "24-month-lineups": 0.6254106798472263,
+        "24-month": 0.6254107497663643
+      }
+    },
+    {
+      "id": "cs-134405",
+      "date": "2026-11-28T04:00:00.000Z",
+      "teams": [
+        "The MongolZ",
+        "Lynn Vision"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.6125256697343283,
+        "24-month-lineups": 0.7034622347131054,
+        "24-month": 0.7034623326353522
+      }
+    },
+    {
+      "id": "cs-134406",
+      "date": "2026-11-28T07:25:00.000Z",
+      "teams": [
+        "MIBR",
+        "100 Thieves"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.49365021508135615,
+        "24-month-lineups": 0.49973500961323586,
+        "24-month": 0.49973498209077877
+      }
+    },
+    {
+      "id": "cs-134407",
+      "date": "2026-11-28T09:20:00.000Z",
+      "teams": [
+        "Nemiga",
+        "Lynn Vision"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.6604766808673148,
+        "24-month-lineups": 0.6178134148450238,
+        "24-month": 0.6178119803351667
+      }
+    },
+    {
+      "id": "cs-134408",
+      "date": "2026-11-28T09:20:00.000Z",
+      "teams": [
+        "G2",
+        "Ninjas in Pyjamas"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.4822168434411122,
+        "24-month-lineups": 0.5148878699661987,
+        "24-month": 0.5148878758827349
+      }
+    },
+    {
+      "id": "cs-134409",
+      "date": "2026-11-28T10:10:00.000Z",
+      "teams": [
+        "Liquid",
+        "Eternal Fire"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.4579936464677083,
+        "24-month-lineups": 0.52041011279674,
+        "24-month": 0.5204101016738556
+      }
+    },
+    {
+      "id": "cs-134410",
+      "date": "2026-11-28T10:30:00.000Z",
+      "teams": [
+        "1win",
+        "The MongolZ"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.4407907341290004,
+        "24-month-lineups": 0.3583862126260278,
+        "24-month": 0.35838610461342474
+      }
+    },
+    {
+      "id": "cs-134411",
+      "date": "2026-11-28T12:00:00.000Z",
+      "teams": [
+        "MIBR",
+        "Imperial"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5215355924704073,
+        "24-month-lineups": 0.5061310112133591,
+        "24-month": 0.5061294223311839
+      }
+    },
+    {
+      "id": "cs-134412",
+      "date": "2026-11-28T11:40:00.000Z",
+      "teams": [
+        "FUT",
+        "100 Thieves"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5779168222523291,
+        "24-month-lineups": 0.5793116398878718,
+        "24-month": 0.5793116606292471
+      }
+    },
+    {
+      "id": "cs-134413",
+      "date": "2026-11-28T13:30:00.000Z",
+      "teams": [
+        "FlyQuest",
+        "PARIVISION"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.4927341759657805,
+        "24-month-lineups": 0.45047863721137965,
+        "24-month": 0.45047862292174545
+      }
+    },
+    {
+      "id": "cs-134414",
+      "date": "2026-11-28T12:45:00.000Z",
+      "teams": [
+        "Natus Vincere",
+        "Astralis"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.5694172476106758,
+        "24-month-lineups": 0.5926783777411079,
+        "24-month": 0.59267842232991
+      }
+    },
+    {
+      "id": "cs-134415",
+      "date": "2026-11-29T06:00:00.000Z",
+      "teams": [
+        "Ninjas in Pyjamas",
+        "MIBR"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5523127086772821,
+        "24-month-lineups": 0.5412097220146177,
+        "24-month": 0.5412112710272805
+      }
+    },
+    {
+      "id": "cs-134416",
+      "date": "2026-11-29T06:00:00.000Z",
+      "teams": [
+        "100 Thieves",
+        "Nemiga"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.42366713765177444,
+        "24-month-lineups": 0.41563876376007114,
+        "24-month": 0.41563874888735075
+      }
+    },
+    {
+      "id": "cs-134417",
+      "date": "2026-11-29T07:10:00.000Z",
+      "teams": [
+        "The MongolZ",
+        "FlyQuest"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5136749174746693,
+        "24-month-lineups": 0.6204315903608488,
+        "24-month": 0.6204316708015781
+      }
+    },
+    {
+      "id": "cs-134418",
+      "date": "2026-11-29T07:15:00.000Z",
+      "teams": [
+        "Natus Vincere",
+        "Liquid"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.6327222524698668,
+        "24-month-lineups": 0.6469477351485903,
+        "24-month": 0.6469465944698705
+      }
+    },
+    {
+      "id": "cs-134419",
+      "date": "2026-11-29T08:20:00.000Z",
+      "teams": [
+        "Eternal Fire",
+        "Lynn Vision"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5769125563482657,
+        "24-month-lineups": 0.5441291265522868,
+        "24-month": 0.5441291676953723
+      }
+    },
+    {
+      "id": "cs-134420",
+      "date": "2026-11-29T08:00:00.000Z",
+      "teams": [
+        "G2",
+        "1win"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.4471256447889034,
+        "24-month-lineups": 0.5665271971883494,
+        "24-month": 0.5665272879775571
+      }
+    },
+    {
+      "id": "cs-134421",
+      "date": "2026-11-29T10:05:00.000Z",
+      "teams": [
+        "Imperial",
+        "PARIVISION"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.4267189658688233,
+        "24-month-lineups": 0.4439381615893767,
+        "24-month": 0.44393812368940183
+      }
+    },
+    {
+      "id": "cs-134422",
+      "date": "2026-11-29T10:25:00.000Z",
+      "teams": [
+        "FUT",
+        "Astralis"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5934034467735885,
+        "24-month-lineups": 0.6015197353920763,
+        "24-month": 0.6015198066850236
+      }
+    },
+    {
+      "id": "cs-134423",
+      "date": "2026-11-30T06:00:00.000Z",
+      "teams": [
+        "Liquid",
+        "MIBR"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.41295485692518075,
+        "24-month-lineups": 0.5191439332436178,
+        "24-month": 0.5191454881788504
+      }
+    },
+    {
+      "id": "cs-134424",
+      "date": "2026-11-30T06:00:00.000Z",
+      "teams": [
+        "1win",
+        "Nemiga"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.40619248261583624,
+        "24-month-lineups": 0.4139586844668261,
+        "24-month": 0.41395997725794387
+      }
+    },
+    {
+      "id": "cs-134425",
+      "date": "2026-11-30T08:20:00.000Z",
+      "teams": [
+        "FlyQuest",
+        "Eternal Fire"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5290512601947417,
+        "24-month-lineups": 0.5245672284225354,
+        "24-month": 0.5245672204594729
+      }
+    },
+    {
+      "id": "cs-134426",
+      "date": "2026-11-30T09:15:00.000Z",
+      "teams": [
+        "Astralis",
+        "The MongolZ"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.4062455403021851,
+        "24-month-lineups": 0.40380024862202446,
+        "24-month": 0.403800211249297
+      }
+    },
+    {
+      "id": "cs-134427",
+      "date": "2026-11-30T12:35:00.000Z",
+      "teams": [
+        "Ninjas in Pyjamas",
+        "Natus Vincere"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.4099963571710177,
+        "24-month-lineups": 0.3466806768670396,
+        "24-month": 0.3466805109198892
+      }
+    },
+    {
+      "id": "cs-134428",
+      "date": "2026-11-30T11:45:00.000Z",
+      "teams": [
+        "100 Thieves",
+        "PARIVISION"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5037093576635226,
+        "24-month-lineups": 0.45663972679839826,
+        "24-month": 0.45663969179747643
+      }
+    },
+    {
+      "id": "cs-134526",
+      "date": "2026-11-28T09:00:00.000Z",
+      "teams": [
+        "FORZE Reload",
+        "Leo"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.6611591482206892,
+        "24-month-lineups": 0.663168117667121,
+        "24-month": 0.6631695654566729
+      }
+    },
+    {
+      "id": "cs-134528",
+      "date": "2026-11-28T15:00:00.000Z",
+      "teams": [
+        "Hype Tech",
+        "BAKS"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.43672077465730047,
+        "24-month-lineups": 0.49265260599696853,
+        "24-month": 0.49265263176695495
+      }
+    },
+    {
+      "id": "cs-134529",
+      "date": "2026-11-28T18:00:00.000Z",
+      "teams": [
+        "aimclub",
+        "Spirit Academy"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.3685635609594045,
+        "24-month-lineups": 0.36168894777215965,
+        "24-month": 0.36169011069811924
+      }
+    },
+    {
+      "id": "cs-134531",
+      "date": "2026-11-29T12:00:00.000Z",
+      "teams": [
+        "Butterfly",
+        "BAKS"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.585783712975766,
+        "24-month-lineups": 0.5814918256564854,
+        "24-month": 0.5814919319397627
+      }
+    },
+    {
+      "id": "cs-134532",
+      "date": "2026-11-29T15:30:00.000Z",
+      "teams": [
+        "Nordic Partners",
+        "Drama"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.4412830371325265,
+        "24-month-lineups": 0.48947115225958876,
+        "24-month": 0.4894711588309811
+      }
+    },
+    {
+      "id": "cs-134536",
+      "date": "2026-11-30T16:00:00.000Z",
+      "teams": [
+        "Leo",
+        "Spirit Academy"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.4501424653152037,
+        "24-month-lineups": 0.4375886256114945,
+        "24-month": 0.43758855990278
+      }
+    },
+    {
+      "id": "cs-134537",
+      "date": "2026-11-30T19:30:00.000Z",
+      "teams": [
+        "Hype Tech",
+        "Lunacy"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.552205915647632,
+        "24-month-lineups": 0.5399478066358548,
+        "24-month": 0.5399478272268907
+      }
+    },
+    {
+      "id": "cs-134590",
+      "date": "2026-11-30T11:00:00.000Z",
+      "teams": [
+        "Betclic",
+        "Alliance"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.47363723718705303,
+        "24-month-lineups": 0.5100880409072975,
+        "24-month": 0.5100880463017127
+      }
+    },
+    {
+      "id": "cs-134593",
+      "date": "2026-11-30T14:40:00.000Z",
+      "teams": [
+        "fnatic",
+        "Alliance"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.6557956311699741,
+        "24-month-lineups": 0.6356686553077516,
+        "24-month": 0.6356672515783952
+      }
+    },
+    {
+      "id": "cs-134594",
+      "date": "2026-11-30T18:00:00.000Z",
+      "teams": [
+        "Betclic",
+        "Alliance"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.4549002134014769,
+        "24-month-lineups": 0.46364056123589953,
+        "24-month": 0.4636390006680453
+      }
+    },
+    {
+      "id": "cs-134652",
+      "date": "2026-11-28T15:30:00.000Z",
+      "teams": [
+        "PCIFIC",
+        "GenOne"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.6165913981041233,
+        "24-month-lineups": 0.6243857380838334,
+        "24-month": 0.6243872205448355
+      }
+    },
+    {
+      "id": "cs-134653",
+      "date": "2026-11-28T12:00:00.000Z",
+      "teams": [
+        "ex-INOX",
+        "Rune Eaters"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5460903631255036,
+        "24-month-lineups": 0.5828955411409789,
+        "24-month": 0.5828942735325067
+      }
+    },
+    {
+      "id": "cs-134654",
+      "date": "2026-11-28T09:00:00.000Z",
+      "teams": [
+        "QUAZAR",
+        "KAMUI"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.6867497684811059,
+        "24-month-lineups": 0.6603033325194613,
+        "24-month": 0.6603033723338513
+      }
+    },
+    {
+      "id": "cs-134655",
+      "date": "2026-11-28T19:00:00.000Z",
+      "teams": [
+        "FORZE Reload",
+        "Revise"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.7046243972554389,
+        "24-month-lineups": 0.7761800984592517,
+        "24-month": 0.7761792510738927
+      }
+    },
+    {
+      "id": "cs-134656",
+      "date": "2026-11-29T12:00:00.000Z",
+      "teams": [
+        "PCIFIC",
+        "ex-INOX"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5335947564807089,
+        "24-month-lineups": 0.5295481548870399,
+        "24-month": 0.5295496907124996
+      }
+    },
+    {
+      "id": "cs-134657",
+      "date": "2026-11-29T16:00:00.000Z",
+      "teams": [
+        "QUAZAR",
+        "Revise"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.7143929684802695,
+        "24-month-lineups": 0.751746432814238,
+        "24-month": 0.7517455177231995
+      }
+    },
+    {
+      "id": "cs-134658",
+      "date": "2026-11-29T19:30:00.000Z",
+      "teams": [
+        "PCIFIC",
+        "Revise"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.6267637475455696,
+        "24-month-lineups": 0.6739306026105819,
+        "24-month": 0.6739320515778556
+      }
+    },
+    {
+      "id": "cs-134858",
+      "date": "2026-11-28T09:00:00.000Z",
+      "teams": [
+        "ex-Sashi Academy",
+        "Fortress"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.619390887666923,
+        "24-month-lineups": 0.5827727301110917,
+        "24-month": 0.582772810588851
+      }
+    },
+    {
+      "id": "cs-134868",
+      "date": "2026-11-30T09:20:00.000Z",
+      "teams": [
+        "KAMUI",
+        "Young TigeRES"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.6199285786603368,
+        "24-month-lineups": 0.572294403146069,
+        "24-month": 0.5722944465582008
+      }
+    },
+    {
+      "id": "cs-134887",
+      "date": "2026-11-30T09:10:00.000Z",
+      "teams": [
+        "PCIFIC",
+        "STATE"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5032892405754693,
+        "24-month-lineups": 0.5133704765352038,
+        "24-month": 0.5133704750200421
+      }
+    },
+    {
+      "id": "cs-134893",
+      "date": "2026-11-29T11:30:00.000Z",
+      "teams": [
+        "EAC",
+        "Fortress"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.7678254280559014,
+        "24-month-lineups": 0.7634533438077059,
+        "24-month": 0.7634534354106486
+      }
+    },
+    {
+      "id": "cs-134897",
+      "date": "2026-11-28T09:00:00.000Z",
+      "teams": [
+        "Inner Circle Academy",
+        "TheChampionGG"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.8581131458315002,
+        "24-month-lineups": 0.7925489476889622,
+        "24-month": 0.7925490285211362
+      }
+    },
+    {
+      "id": "cs-135034",
+      "date": "2026-11-29T09:15:00.000Z",
+      "teams": [
+        "SAW Youngsters",
+        "Noir Verse"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.49866575706492505,
+        "24-month-lineups": 0.5070977102855876,
+        "24-month": 0.5070977465911304
+      }
+    },
+    {
+      "id": "cs-135039",
+      "date": "2026-11-29T12:15:00.000Z",
+      "teams": [
+        "Drama",
+        "Sökerorg"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.5142349659929678,
+        "24-month-lineups": 0.49345035819382826,
+        "24-month": 0.49345036617504595
+      }
+    },
+    {
+      "id": "cs-135043",
+      "date": "2026-11-28T15:10:00.000Z",
+      "teams": [
+        "MOUZ NXT",
+        "Honvéd"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5856782497115869,
+        "24-month-lineups": 0.5939667519775548,
+        "24-month": 0.5939654782670001
+      }
+    },
+    {
+      "id": "cs-135044",
+      "date": "2026-11-29T15:20:00.000Z",
+      "teams": [
+        "Azuolas",
+        "Honvéd"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.44743372352440486,
+        "24-month-lineups": 0.4293925140018681,
+        "24-month": 0.42939092848613614
+      }
+    },
+    {
+      "id": "cs-135048",
+      "date": "2026-11-28T18:45:00.000Z",
+      "teams": [
+        "MAYBE",
+        "Lunacy"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.3712983838679408,
+        "24-month-lineups": 0.33463906844710967,
+        "24-month": 0.33463902637494847
+      }
+    },
+    {
+      "id": "cs-135049",
+      "date": "2026-11-29T18:00:00.000Z",
+      "teams": [
+        "megoshort",
+        "Lunacy"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.3220339664404286,
+        "24-month-lineups": 0.27519220882396683,
+        "24-month": 0.2751921316841581
+      }
+    },
+    {
+      "id": "cs-135050",
+      "date": "2026-11-30T09:00:00.000Z",
+      "teams": [
+        "MAYBE",
+        "SAW Youngsters"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.45562008724862263,
+        "24-month-lineups": 0.4512978543673279,
+        "24-month": 0.45129780632080896
+      }
+    },
+    {
+      "id": "cs-135051",
+      "date": "2026-11-30T13:00:00.000Z",
+      "teams": [
+        "Spirit Academy",
+        "Lunacy"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.6209656748906492,
+        "24-month-lineups": 0.6404119185762238,
+        "24-month": 0.6404134120110013
+      }
+    },
+    {
+      "id": "cs-135053",
+      "date": "2026-11-30T18:00:00.000Z",
+      "teams": [
+        "MOUZ NXT",
+        "Sökerorg"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.558859715717824,
+        "24-month-lineups": 0.5985948116811779,
+        "24-month": 0.5985963670315342
+      }
+    },
+    {
+      "id": "cs-135091",
+      "date": "2026-11-29T18:15:00.000Z",
+      "teams": [
+        "eSuba",
+        "ZOTIX"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.4500781174698064,
+        "24-month-lineups": 0.45942761533937254,
+        "24-month": 0.45942762628697076
+      }
+    },
+    {
+      "id": "cs-135174",
+      "date": "2026-11-30T19:15:00.000Z",
+      "teams": [
+        "OLDBOYS PL",
+        "Falcons Force"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.5339485514413871,
+        "24-month-lineups": 0.5845136922280008,
+        "24-month": 0.5845137964889142
+      }
+    },
+    {
+      "id": "cs-135175",
+      "date": "2026-11-30T19:25:00.000Z",
+      "teams": [
+        "TTG Esports",
+        "OldBoys FR"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.6666743634161078,
+        "24-month-lineups": 0.711066253621218,
+        "24-month": 0.7110676320642283
+      }
+    },
+    {
+      "id": "cs-135176",
+      "date": "2026-11-30T19:15:00.000Z",
+      "teams": [
+        "eSuba",
+        "Y23"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.56427223280762,
+        "24-month-lineups": 0.5548085485503664,
+        "24-month": 0.5548085531636955
+      }
+    },
+    {
+      "id": "cs-135177",
+      "date": "2026-11-30T17:10:00.000Z",
+      "teams": [
+        "B8 Academy",
+        "Hermine"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.672955934565332,
+        "24-month-lineups": 0.6697349199770479,
+        "24-month": 0.6697363809815295
+      }
+    },
+    {
+      "id": "cs-135178",
+      "date": "2026-11-30T19:15:00.000Z",
+      "teams": [
+        "eternal premium",
+        "SINQU"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.6631280045768433,
+        "24-month-lineups": 0.6361807768104737,
+        "24-month": 0.6361796188617845
+      }
+    },
+    {
+      "id": "cs-135179",
+      "date": "2026-11-30T18:15:00.000Z",
+      "teams": [
+        "Fire Flux",
+        "BANGARANGA"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.6075359419212121,
+        "24-month-lineups": 0.5898469899026637,
+        "24-month": 0.5898485551860554
+      }
+    },
+    {
+      "id": "cs-135180",
+      "date": "2026-11-30T18:20:00.000Z",
+      "teams": [
+        "ZOTIX",
+        "JUMBO"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5241347918282704,
+        "24-month-lineups": 0.5337227085152527,
+        "24-month": 0.5337227144262588
+      }
+    },
+    {
+      "id": "cs-135181",
+      "date": "2026-11-30T18:15:00.000Z",
+      "teams": [
+        "Spirit Academy Green",
+        "Diamant"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.5936269655412951,
+        "24-month-lineups": 0.6080488601884868,
+        "24-month": 0.6080477291678412
+      }
+    },
+    {
+      "id": "cs-135183",
+      "date": "2026-11-30T18:20:00.000Z",
+      "teams": [
+        "Al Ahli",
+        "XI"
+      ],
+      "actual": 1,
+      "probabilityA": {
+        "12-month": 0.3225692920477995,
+        "24-month-lineups": 0.3694156697210669,
+        "24-month": 0.36941420948463655
+      }
+    },
+    {
+      "id": "cs-135185",
+      "date": "2026-11-30T17:30:00.000Z",
+      "teams": [
+        "ROUNDS",
+        "Fortress"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.5386731428225089,
+        "24-month-lineups": 0.520071943471565,
+        "24-month": 0.5200703995943783
+      }
+    },
+    {
+      "id": "cs-135271",
+      "date": "2026-11-30T17:15:00.000Z",
+      "teams": [
+        "99firepower 1utility",
+        "PARTIZAN"
+      ],
+      "actual": 0,
+      "probabilityA": {
+        "12-month": 0.7924338577320911,
+        "24-month-lineups": 0.7318031487879406,
+        "24-month": 0.7318044741533722
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "fetchedDays": 371,
+  "firstFetchedDay": "2024-11-30.json",
+  "lastFetchedDay": "2026-11-30.json",
+  "normalizedResults": 14339,
+  "normalizedSharedResults": 174,
+  "technicalExcluded": 894,
+  "disputedExcluded": 4,
+  "merge": {
+    "added": 13849,
+    "duplicates": 490,
+    "conflicts": 0,
+    "rejected": 0,
+    "total": 48740
+  },
+  "rosterMapsAccepted": 143
+}
