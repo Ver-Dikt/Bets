@@ -20,8 +20,9 @@ const through = '2026-12-01';
 const historical = [];
 const shared = [];
 let technical = 0;
+const conflicts = new Map();
 for (const file of files) {
-  for (const row of normalizeBo3(await json(join(historyDir, file)))) {
+  for (const row of normalizeBo3(await json(join(historyDir, file)), {onConflict: row => conflicts.set(row.id, row)})) {
     if (row.resultKind === 'technical') {
       technical++;
       continue;
@@ -32,7 +33,7 @@ for (const file of files) {
 const baseline = mergeArchive(base, shared).archive;
 const extended = mergeArchive(baseline, historical);
 const reviewed = await json('data/research/cs2-history-disputes.json');
-const excluded = new Set(reviewed.matches.map(item => item.id));
+const excluded = new Set([...reviewed.matches.map(item => item.id), ...conflicts.keys()]);
 const stats = {
   fetchedDays: files.length,
   firstFetchedDay: files.at(0) ?? null,
@@ -40,6 +41,7 @@ const stats = {
   normalizedResults: historical.length,
   normalizedSharedResults: shared.length,
   technicalExcluded: technical,
+  winnerScoreConflicts: [...conflicts.values()],
   disputedExcluded: extended.archive.matches.filter(row => excluded.has(row.id)).length,
   merge: extended.report
 };
