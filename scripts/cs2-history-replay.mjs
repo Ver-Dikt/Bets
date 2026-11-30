@@ -5,13 +5,13 @@ import {normalizeBo3} from '../src/providers.mjs';
 import {replayResearch, featureNames, modelNames} from '../src/research.mjs';
 import {researchArchive} from './research-archive.mjs';
 
-const [historyDir, outputDir, lineupFile] = process.argv.slice(2);
+const [historyDir, outputDir, lineupFile, matchArchive = 'data/private/matches.json'] = process.argv.slice(2);
 if (!historyDir || !outputDir) {
-  throw Error('Usage: node scripts/cs2-history-replay.mjs <raw daily results directory> <output directory> [verified lineup JSON]');
+  throw Error('Usage: node scripts/cs2-history-replay.mjs <raw daily results directory> <output directory> [verified lineup JSON] [base match archive JSON]');
 }
 
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
-const base = await researchArchive(await json('data/private/matches.json'));
+const base = await researchArchive(await json(matchArchive));
 const {matches: maps} = await json('data/private/maps.json');
 const files = (await readdir(historyDir)).filter(file => /^\d{4}-\d{2}-\d{2}\.json$/.test(file)).sort();
 const oneYear = '2025-11-30';

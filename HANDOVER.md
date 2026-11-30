@@ -1,6 +1,6 @@
 # Передача BETS
 
-Состояние на **1 декабря 2026 года по Москве**. Последний проверенный снимок результатов BETS за 30 ноября — **22:24 МСК**. Рабочая ветка для продолжения — **`research/cs2-two-year`**, базовый коммит проекта — `71935405f513934378512180bd37f99944b31ec6`. Публичный сайт — [BETS PWA](https://ver-dikt.github.io/Bets/). Репозиторий [Ver-Dikt/Bets](https://github.com/Ver-Dikt/Bets) публичный.
+Состояние на **1 декабря 2026 года по Москве**. Последний проверенный снимок результатов BETS за 30 ноября — **22:24 МСК**. Рабочая ветка для продолжения — **`research/cs2-two-year`**, исходный коммит для воспроизведения исследований — `71935405f513934378512180bd37f99944b31ec6`. Публичный сайт — [BETS PWA](https://ver-dikt.github.io/Bets/). Репозиторий [Ver-Dikt/Bets](https://github.com/Ver-Dikt/Bets) публичный. Ветка также включает более позднее обновление продакшен-данных `f8a684d0e3ca0f16ddf9179506b0d0fdd33f0178` от 30 ноября, 22:24 МСК.
 
 В новом чате подключите GitHub, укажите ветку `research/cs2-two-year` и попросите открыть этот файл. Для воспроизведения исследований потребуется архив входных данных, переданный отдельно, либо повторная загрузка по приведённым командам. В обычном чате используйте ветку и результаты из GitHub как исходную точку. Для фактического запуска тестов нужен терминал или среда выполнения.
 
@@ -90,7 +90,8 @@ npm run dev
 sha256sum -c data/research/cs2-input-sha256.txt
 python -m venv data/tmp/venv
 data/tmp/venv/bin/pip install -r scripts/research-requirements.txt
-node scripts/cs2-history-replay.mjs data/tmp/raw-cs2 data/tmp/cs2-two-year data/research/cs2-cito-lineups.json
+git show 71935405f513934378512180bd37f99944b31ec6:data/private/matches.json > data/tmp/cs2-replay-base.json
+node scripts/cs2-history-replay.mjs data/tmp/raw-cs2 data/tmp/cs2-two-year data/research/cs2-cito-lineups.json data/tmp/cs2-replay-base.json
 data/tmp/venv/bin/python scripts/compare-cs2-history.py data/tmp/cs2-two-year data/tmp/cs2-two-year/report.json --journal data/tmp/end-30/journal.json
 data/tmp/venv/bin/python scripts/compare-cs2-history.py data/tmp/cs2-two-year data/tmp/cs2-two-year/roster-report.json --journal data/tmp/end-30/journal.json --training-cutoff 2026-11-27T00:00:00Z --calibration-start 2026-11-27T00:00:00Z --test-start 2026-11-27T21:00:00Z
 python scripts/check-cs2-published.py data/tmp/end-30/journal.json data/tmp/end-30/snapshot.json 2026-11-30 data/tmp/cs2-two-year/published-day.json
