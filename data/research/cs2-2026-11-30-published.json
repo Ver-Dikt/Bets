@@ -1,0 +1,202 @@
+{
+  "day": "2026-11-30",
+  "snapshotAt": "2026-11-30T19:24:47.642Z",
+  "forecasts": 30,
+  "scored": 13,
+  "excluded": {
+    "missingResult": 13,
+    "technical": 3,
+    "disputed": 1
+  },
+  "journalSettled": 12,
+  "validatedTotals": 0,
+  "forecastsWithRecordedOdds": 10,
+  "summary": {
+    "published": {
+      "0.5": {
+        "count": 13,
+        "correct": 5
+      },
+      "0.55": {
+        "count": 6,
+        "correct": 1
+      },
+      "0.7": {
+        "count": 0,
+        "correct": 0
+      }
+    },
+    "control": {
+      "0.5": {
+        "count": 13,
+        "correct": 8
+      },
+      "0.55": {
+        "count": 7,
+        "correct": 4
+      },
+      "0.7": {
+        "count": 0,
+        "correct": 0
+      }
+    }
+  },
+  "matches": [
+    {
+      "fixture": "bo3-134868",
+      "teams": [
+        "KAMUI",
+        "Young TigeRES"
+      ],
+      "winner": "young tigeres",
+      "actualA": false,
+      "model": "lightGBM@research-v1-46aa17d8f34f",
+      "published": 0.6063555835509381,
+      "control": 0.5393856045164257
+    },
+    {
+      "fixture": "bo3-134887",
+      "teams": [
+        "PCIFIC",
+        "STATE"
+      ],
+      "winner": "pcific",
+      "actualA": true,
+      "model": "lightGBM@research-v1-46aa17d8f34f",
+      "published": 0.515203931422302,
+      "control": 0.4841867008032499
+    },
+    {
+      "fixture": "bo3-134590",
+      "teams": [
+        "Betclic",
+        "Alliance"
+      ],
+      "winner": "alliance",
+      "actualA": false,
+      "model": "lightGBM@research-v1-46aa17d8f34f",
+      "published": 0.49957812080656183,
+      "control": 0.4778185180106418
+    },
+    {
+      "fixture": "bo3-134536",
+      "teams": [
+        "Leo",
+        "Spirit Academy"
+      ],
+      "winner": "spirit academy",
+      "actualA": false,
+      "model": "lightGBM@research-v1-46aa17d8f34f",
+      "published": 0.5054218335874353,
+      "control": 0.4070052944708539
+    },
+    {
+      "fixture": "bo3-134423",
+      "teams": [
+        "Liquid",
+        "MIBR"
+      ],
+      "winner": "mibr",
+      "actualA": false,
+      "model": "lightGBM@research-v1-46aa17d8f34f",
+      "published": 0.4698105923454957,
+      "control": 0.47601903329731754
+    },
+    {
+      "fixture": "bo3-134424",
+      "teams": [
+        "1win",
+        "Nemiga"
+      ],
+      "winner": "1win",
+      "actualA": true,
+      "model": "lightGBM@research-v1-46aa17d8f34f",
+      "published": 0.45983644804689694,
+      "control": 0.41346639463595897
+    },
+    {
+      "fixture": "bo3-134425",
+      "teams": [
+        "FlyQuest",
+        "Eternal Fire"
+      ],
+      "winner": "flyquest",
+      "actualA": true,
+      "model": "lightGBM@research-v1-46aa17d8f34f",
+      "published": 0.49311476058498693,
+      "control": 0.5731759504804939
+    },
+    {
+      "fixture": "bo3-134426",
+      "teams": [
+        "Astralis",
+        "The MongolZ"
+      ],
+      "winner": "astralis",
+      "actualA": true,
+      "model": "lightGBM@research-v1-46aa17d8f34f",
+      "published": 0.376338048629056,
+      "control": 0.5058566515400704
+    },
+    {
+      "fixture": "bo3-134427",
+      "teams": [
+        "Ninjas in Pyjamas",
+        "Natus Vincere"
+      ],
+      "winner": "ninjas in pyjamas",
+      "actualA": true,
+      "model": "lightGBM@research-v1-46aa17d8f34f",
+      "published": 0.35614172513362474,
+      "control": 0.5443376225969497
+    },
+    {
+      "fixture": "bo3-134428",
+      "teams": [
+        "100 Thieves",
+        "PARIVISION"
+      ],
+      "winner": "100 thieves",
+      "actualA": true,
+      "model": "lightGBM@research-v1-46aa17d8f34f",
+      "published": 0.5234067972264275,
+      "control": 0.6465088468615713
+    },
+    {
+      "fixture": "bo3-135050",
+      "teams": [
+        "MAYBE",
+        "SAW Youngsters"
+      ],
+      "winner": "maybe",
+      "actualA": true,
+      "model": "lightGBM@research-v1-46aa17d8f34f",
+      "published": 0.36174351293183354,
+      "control": 0.44806264663544265
+    },
+    {
+      "fixture": "bo3-135051",
+      "teams": [
+        "Spirit Academy",
+        "Lunacy"
+      ],
+      "winner": "lunacy",
+      "actualA": false,
+      "model": "lightGBM@research-v1-46aa17d8f34f",
+      "published": 0.6524907060596755,
+      "control": 0.6279869005852629
+    },
+    {
+      "fixture": "bo3-134593",
+      "teams": [
+        "fnatic",
+        "Alliance"
+      ],
+      "winner": "fnatic",
+      "actualA": true,
+      "model": "lightGBM@research-v1-46aa17d8f34f",
+      "published": 0.5833152095084166,
+      "control": 0.5682020989407969
+    }
+  ]
+}

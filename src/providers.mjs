@@ -14,7 +14,7 @@ export function normalizeOpenDota(payload){
  }
  return result;
 }
-export function normalizeBo3(payload){
+export function normalizeBo3(payload,{onConflict}={}){
  if(!payload||typeof payload!=='object'||!payload.data||typeof payload.data.tiers!=='object')throw Error('bo3.gg schema changed');
  const teams=payload.included?.teams||{},tournaments=payload.included?.tournaments||{},result=[];
  for(const tier of Object.values(payload.data.tiers)){
@@ -33,6 +33,11 @@ export function normalizeBo3(payload){
    const target=(Number(format?.slice(2))+1)/2;
    const index=winnerId===t1?0:1;
    const technical=m.status==='defwin';
+   // A conflicting score is evidence of uncertain outcome, not a valid training label.
+   if(!technical&&score.every(n=>Number.isSafeInteger(n)&&n>=0)&&score[index]<score[1-index]){
+    onConflict?.({id:'cs-'+m.id,reason:'winner_score_conflict',score,winnerIndex:index});
+    continue;
+   }
    const wins=!technical&&score.every(n=>Number.isSafeInteger(n)&&n>=0)&&score[index]===target&&score[1-index]<target?score:null;
    result.push({finishedAt:Number.isFinite(ended)&&ended>when?new Date(ended).toISOString():null,id:'cs-'+m.id,discipline:'cs2',date:new Date(when).toISOString(),a,b,winner:winnerId===t1?a:b,
     source:'bo3.gg (unofficial)',kind:'series',format,...(technical?{resultKind:'technical'}:{}),...(wins?{wins}:{}),

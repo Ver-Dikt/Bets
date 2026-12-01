@@ -3,11 +3,15 @@ import {fetchJson} from './collect.mjs';
 export function parseDotaLive(rows, fetchedAt){
  if(!Array.isArray(rows))throw Error('Неизвестный формат OpenDota Live');
  const latest=Date.parse(fetchedAt);
+ if(!Number.isFinite(latest))throw Error('Некорректное время снимка OpenDota Live');
+ const time=value=>typeof value==='number'||typeof value==='string'?new Date(Number(value)*1000).getTime():NaN;
+ const name=value=>typeof value==='string'?value.trim():'';
  return rows.flatMap(row=>{
+  if(!row||typeof row!=='object')return [];
   const eventId=String(row.match_id??''), seriesId=String(row.series_id??'');
-  const a=row.team_name_radiant?.trim(),b=row.team_name_dire?.trim();
-  const started=Number(row.activate_time)*1000, observed=Number(row.last_update_time)*1000;
-  if(!/^[1-9]\d+$/.test(eventId)||!(row.league_id>0)||!(row.team_id_radiant>0)||!(row.team_id_dire>0)||
+  const a=name(row.team_name_radiant),b=name(row.team_name_dire);
+  const started=time(row.activate_time), observed=time(row.last_update_time);
+  if(!/^[1-9]\d*$/.test(eventId)||!(row.league_id>0)||!(row.team_id_radiant>0)||!(row.team_id_dire>0)||
      !a||!b||a===b||!Number.isFinite(observed)||observed>latest+60000||latest-observed>12*60000||
      !Number.isFinite(started)||started<=0||started>observed||row.deactivate_time>0)return [];
   const number=value=>Number.isFinite(value)?value:null;
@@ -17,7 +21,7 @@ export function parseDotaLive(rows, fetchedAt){
    liveState:{seriesId:/^[1-9]\d*$/.test(seriesId)?seriesId:null,second:number(row.game_time),
     goldLead:number(row.radiant_lead),kills:[number(row.radiant_score),number(row.dire_score)],
     delay:number(row.delay),
-    heroes:[0,1].map(side=>(row.players??[]).filter(player=>player.team===side&&Number.isSafeInteger(player.hero_id)).map(player=>player.hero_id))}}];
+    heroes:[0,1].map(side=>(Array.isArray(row.players)?row.players:[]).filter(player=>player?.team===side&&Number.isSafeInteger(player.hero_id)).map(player=>player.hero_id))}}];
  });
 }
 

@@ -4,6 +4,8 @@ import {joinPari,parsePari,sameTeams} from '../src/pari.mjs';
 import {parseAgenda} from '../src/esportagenda.mjs';
 import {availableAt} from '../src/evidence-time.mjs';
 import {scaleProbability,timeCalibration} from '../src/calibration.mjs';
+import {parseDotaLive} from '../src/opendota-live.mjs';
+import {inPlayFixtures} from '../src/daily.mjs';
 import {seriesChance,seriesUpdate} from '../src/live.mjs';
 import {dotaSeries,matchDotaResults} from '../src/dota-series.mjs';
 import {reconcilePaper} from '../src/settlement.mjs';
@@ -114,4 +116,17 @@ test('a new pre-match quote is paired with a forecast even inside the refresh in
  assert.equal(priced.events[1].record.oddsObservedAt,now);
  assert.equal(priced.events[1].record.oddsSource,'PARI');
  assert.deepEqual(updateJournal(priced,next,history,[],now),priced);
+});
+
+test('OpenDota live discards malformed rows and expires old observations in the match list',()=>{
+ const now=Date.parse('2026-11-25T10:00:00Z');
+ const row={match_id:1,league_id:2,team_id_radiant:3,team_id_dire:4,
+  team_name_radiant:'Alpha',team_name_dire:'Bravo',activate_time:now/1000-1200,
+  last_update_time:now/1000-60,players:[null,{team:0,hero_id:5}]};
+ const valid=parseDotaLive([null,{...row,team_name_radiant:3},{...row,last_update_time:9e20},row],new Date(now).toISOString());
+ assert.equal(valid.length,1);
+ assert.deepEqual(valid[0].liveState.heroes,[[5],[]]);
+ assert.equal(inPlayFixtures(valid,[],[],now)[0].confirmed,true);
+ assert.equal(inPlayFixtures(valid,[],[],now+11*60000)[0].confirmed,false);
+ assert.throws(()=>parseDotaLive([row],'invalid'),/время снимка/);
 });

@@ -6,6 +6,8 @@ import {readFile,writeFile,copyFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {verifiedMapCount} from '../src/settlement.mjs';
 import {readJournal} from './journal.mjs';
+import {summarizeCs2Lineups} from './cs2-lineup-summary.mjs';
+import {dailySnapshot} from './daily-snapshot.mjs';
 import {researchArchive} from './research-archive.mjs';
 const root=resolve(process.cwd()),dist=resolve(root,'dist');
 const read=async p=>JSON.parse(await readFile(resolve(root,p),'utf8'));
@@ -14,7 +16,7 @@ if(archive.schemaVersion!==1||!Array.isArray(archive.matches))throw Error('Canno
 const safe=archive.matches.filter(m=>m&&typeof m.id==='string'&&['cs2','dota'].includes(m.discipline)&&typeof m.a==='string'&&typeof m.b==='string'&&(m.winner===m.a||m.winner===m.b)&&Number.isFinite(Date.parse(m.date))).map(m=>({
   id:m.id,discipline:m.discipline,date:m.date,a:m.a,b:m.b,winner:m.winner,
   finishedAt:m.finishedAt??null,resultObservedAt:m.resultObservedAt??null,source:m.source,kind:m.kind,format:m.format||null,tournament:m.tournament||null,
-  resultKind:m.resultKind??null,mapCount:verifiedMapCount(m),
+  resultKind:m.resultKind??null,mapCount:verifiedMapCount(m),wins:verifiedMapCount(m)===null?null:m.wins,
   providerTeamIds:Array.isArray(m.providerTeamIds)?m.providerTeamIds:null
 })).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
 if(safe.length<1)throw Error('No finished games; refusing empty site publication');
@@ -52,10 +54,20 @@ const schedule=await read('data/public/fixtures.json').catch(()=>null);
 const publicSchedule=schedule?.schemaVersion===1&&Array.isArray(schedule.fixtures)?schedule:{schemaVersion:1,generatedAt:null,fixtures:[],sources:{cs2:{ok:false,error:'Not collected'},dota:{ok:false,error:'Not collected'}}};
 await writeFile(resolve(dist,'fixtures.json'),JSON.stringify({...publicSchedule,fixtures:publicSchedule.fixtures.map(({score,...row})=>row)})+'\n');
 const journal=await readJournal(resolve(root,'data/public/journal.json'));
+await writeFile(resolve(dist,'daily-snapshot.json'),JSON.stringify(dailySnapshot(publicSchedule.fixtures,journal.events))+'\n');
 const publicJournal=journal.events.map(({score,prevHash,hash,...event})=>event);
 await writeFile(resolve(dist,'journal.json'),JSON.stringify({schemaVersion:1,events:publicJournal})+'\n');
 const models=await read('data/private/research-models.json').catch(error=>{if(error.code==='ENOENT')return null;throw error});
 const research={version:models?.version??null,games:Object.fromEntries(Object.entries(models?.games??{}).map(([game,content])=>[game,content.report]))};
+const readCito=path=>read('data/research/'+path+'.json').catch(error=>{
+  if(error.code==='ENOENT')return null;
+  throw error;
+});
+const [lineupSample,vetoSample,playerSample]=await Promise.all(
+  ['cs2-cito-lineups','cs2-cito-vetoes','cs2-cito-player-summary'].map(readCito));
+if(lineupSample)research.cs2Lineups=summarizeCs2Lineups(lineupSample.matches);
+if(vetoSample?.schemaVersion===1)research.cs2Veto={series:vetoSample.seriesCount,teams:vetoSample.teams};
+if(playerSample?.schemaVersion===1)research.cs2Players={maps:playerSample.maps,teams:playerSample.teams};
 await writeFile(resolve(dist,'research.json'),JSON.stringify(research)+'\n');
 const mapData=await read('data/public/map-insights.json').catch(()=>null);
 const pubMap=mapData?.schemaVersion===1&&mapData.insights?mapData:{schemaVersion:1,generatedAt:null,historicalMaps:0,insights:{}};

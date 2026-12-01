@@ -37,3 +37,38 @@ node scripts/verify-research.mjs data/tmp/year-models.json data/tmp/year-parity.
 The active CS2 winner model was also evaluated on the same November cohort as the previous release. The Dota 2 challenger and revised map totals remain research candidates based on the recent shared test.
 
 The fixture collector rechecks recent CS2 results by match ID and paginates recent OpenDota maps as needed. FACEIT ESEA cross-checking is available when `BETS_FACEIT_TOKEN` and `BETS_FACEIT_CHAMPIONSHIPS` are configured and the provider permits the use case. The operator can also point `BETS_RESULT_REVIEW_PATH` at an array of manually checked results. Each entry supplies `fixtureId`, both team names `a` and `b`, `winner`, `format`, `startedAt`, `finishedAt` or `observedAt`, and an HTTPS match source `url`. Optional `mapCount` is checked against the format. A forfeit can use `resultKind: "technical"`. Manual reviews are settlement evidence and are excluded from training. Contradictory evidence cannot create a new automatic settlement.
+
+## Frozen model check on later series
+
+The research workflow evaluates the committed production bundle before fitting a candidate. The same eligible series are scored by every winner model. Kickoff must be strictly after the bundle's availability timestamp. Each probability must be finite and complementary when team order is reversed. The report includes both input SHA-256 hashes, actual coverage, hits, Brier and log loss.
+
+```sh
+node scripts/research-holdout.mjs data/tmp/research-data.json data/private/research-models.json
+```
+
+[CI run for 1 December 2026](https://github.com/Ver-Dikt/Bets/actions/runs/46618830225) evaluated 139 of 175 later CS2 series and 11 of 15 later Dota 2 series for bundle `research-v1-46aa17d8f34f`. The replay reconstructs rating and other feature state as of kickoff from the same providers. It does not verify contemporaneous publication or provide independent-source label adjudication. There is too little later Dota 2 data to make an activation decision.
+
+| Winner model | CS2 hits / 139 | CS2 Brier | CS2 log loss |
+|---|---:|---:|---:|
+| Control | 80 | .24048 | .67330 |
+| Glicko-2 | 85 | .23873 | .67168 |
+| TrueSkill | 84 | .24070 | .67698 |
+| Bayesian | 79 | .24612 | .68567 |
+| CatBoost | 86 | .23680 | .66679 |
+| LightGBM | 83 | .24623 | .68695 |
+| Rating blend | 82 | .23873 | .67073 |
+| Hybrid blend | 86 | .23903 | .67176 |
+
+The observed difference for CatBoost merits a new independent test. It is not a promotion decision because the later series have already been inspected for all candidates. The refreshed candidate also matched 41,935 Python and JavaScript probability outputs in CI.
+
+## Archived CS2 lineups
+
+The match card shows observed five-player combinations, changes between observations, and map participations and wins by team, map and player where its provider team ID is present in the [Cito CS2 30-day sample](https://cs2-api.org/cs2-dataset/). The archived subset contains 143 matched maps from 73 series and covers 77 teams. Reported additions and departures are changes between sampled lineups, with two such transitions observed. Individual map wins are team results with that player present. The material originates from Cito's open 30-day tables under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), matched and aggregated by BETS. This display does not contribute to match probabilities. Published sample statistics include K/D/A, ADR, KAST and rating from 128 maps with all ten player identities matching both verified lineups. Map participation and wins use the larger 143-map lineup sample. Observed picks and bans use 483 actions in 69 matched series. Four sequences with an ambiguous last action were excluded. The app preserves denominator and source for each sample.
+
+The later cross-provider check evaluated 28 of 38 later CS2 series matched to Cito scores and team IDs. No linked winner disagreed. Glicko-2, CatBoost, the rating blend and the hybrid blend had Brier of 0.2101, 0.2130, 0.2096 and 0.2098 respectively, compared with 0.2172 for the control. This subset is small and restricted to matches with overlap. It provides a cross-source integrity check and preliminary performance evidence.
+
+OpenDota Live rows expire in the app after 12 minutes from their provider observation. CS2 snapshots use the existing 45-minute freshness window. Both still depend on the fixture collector's cadence and provider availability. On the main snapshot for 1 December 2026 at 10:41 Moscow time, OpenDota Live returned zero qualifying rows, OddsLink had 56 quotes and zero matches linked, API-SPORT returned 401, and PARI and FACEIT were unconfigured.
+
+## Moscow-day match schedule
+
+The default schedule displays every available fixture for today and confirmed series finals. The collector looks up recently started CS2 matches by match ID even when no forecast existed and retains verified results across provider interruptions. The pages distinguish a confirmed finish, a live observation and a match awaiting a status update. The collector and Pages still publish snapshots, so updates may lag the source.

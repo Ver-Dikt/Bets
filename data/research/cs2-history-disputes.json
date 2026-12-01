@@ -1,0 +1,8 @@
+{
+  "matches": [
+    {"id":"cs-91224","reason":"Series label conflicts with map scores and the independent match result","reference":"https://www.hltv.org/matches/2383310/2game-vs-red-canids-cct-season-3-south-america-series-1"},
+    {"id":"cs-91192","reason":"Series label conflicts with map scores and the independent match result","reference":"https://www.hltv.org/matches/2383268/players-vs-elevate-cct-season-3-south-america-series-1"},
+    {"id":"cs-91031","reason":"Series label conflicts with map scores and the independent match result","reference":"https://www.hltv.org/matches/2383143/bcgame-vs-partizan-proving-grounds-season-1"},
+    {"id":"cs-134535","reason":"An independent source marked the 30 November fixture cancelled while the published settlement counted it as played"}
+  ]
+}

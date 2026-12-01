@@ -203,7 +203,15 @@ function makeRunner(matches, csMaps, game) {
     ? csMaps.filter(valid).map(row => {
       const parent = byId.get(row.seriesId);
       const known = parent && times(parent);
-      return {...row, available: known > Date.parse(row.date) ? known : times(row)};
+      const start = Date.parse(row.date);
+      if (!(known > start)) return {...row, available: times(row)};
+      const finished = Date.parse(row.finishedAt);
+      const observed = Date.parse(row.resultObservedAt);
+      // A series finish can stand in for a missing map finish, but never
+      // brings later map evidence forward in time.
+      const available = Math.max(known, finished > start ? finished : known,
+        Number.isFinite(observed) ? observed : known);
+      return {...row, available};
     })
     : rows.filter(row => row.kind === 'map').map(row => ({...row, available: times(row)}));
   const events = [
@@ -228,7 +236,7 @@ export function replayResearch(matches, csMaps, game) {
     const start = Date.parse(row.date);
     runner.advance(start);
     return {...runner.evaluate(row, start), id: row.id, date: row.date, format: row.format,
-      available: times(row), actual: Number(row.winner === row.a), maps: observedMaps(row)};
+      teams: [row.a, row.b], available: times(row), actual: Number(row.winner === row.a), maps: observedMaps(row)};
   });
 }
 

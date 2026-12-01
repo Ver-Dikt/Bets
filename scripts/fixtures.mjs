@@ -140,6 +140,10 @@ const report=await optionalJson('data/private/report.json');
 const research=await optionalJson('data/private/research-models.json');
 const maps=await optionalJson('data/private/maps.json');
 const tracked=latestUnresolved(before.events,Date.now());
+const recentCutoff=Date.now()-8*3600000;
+const started=[...fixtures,...(previous?.fixtures??[])].filter(f=>f.game==='cs2'&&
+ /^bo3-\d+$/.test(f.id)&&Date.parse(f.date)>=recentCutoff&&Date.parse(f.date)<=Date.now())
+ .map(f=>({fixtureId:f.id}));
 const recent=await Promise.allSettled([
  (async()=>{
   const current=await fetchCsDay(fetchedAt.slice(0,10),{retries:1});
@@ -149,7 +153,7 @@ const recent=await Promise.allSettled([
   return [...previous,...current];
  })(),
  recentDotaResults(tracked),
- csResultsById(tracked)
+ csResultsById([...started,...tracked])
 ]);
 const latest=[];
 for(const [index,entry] of recent.entries()){
@@ -159,7 +163,8 @@ for(const [index,entry] of recent.entries()){
  else console.warn(key,entry.reason?.message);
 }
 const receivedAt=new Date().toISOString();
-const mergedHistory=mergeArchive(archive,latest.map(row=>({...row,resultObservedAt:receivedAt})));
+const earlierResults=Array.isArray(previous?.completed)?previous.completed:[];
+const mergedHistory=mergeArchive(archive,[...earlierResults,...latest.map(row=>({...row,resultObservedAt:receivedAt}))]);
 if(mergedHistory.report.conflicts)console.warn('Match source conflicts:',mergedHistory.report.conflicts);
 const history=mergedHistory.archive.matches;
 const finished=[...results,...latest.filter(row=>row.discipline==='cs2').map(row=>({...row,status:'finished'}))];
@@ -184,6 +189,10 @@ if(updated.events.length!==before.events.length){
  await mkdir(dirname(journalPath),{recursive:true});
  await atomicWrite(journalPath,updated);
 }
-await atomicWrite(dest,snapshot);
+const completed=history.filter(row=>row.discipline==='cs2'&&row.kind==='series'&&
+  /^cs-\d+$/.test(row.id)&&Date.parse(row.date)>=Date.now()-36*3600000)
+ .map(({id,discipline,kind,date,finishedAt,resultObservedAt,a,b,winner,format,wins,resultKind,tournament,source,providerTeamIds})=>
+  ({id,discipline,kind,date,finishedAt,resultObservedAt,a,b,winner,format,wins,resultKind,tournament,source,providerTeamIds}));
+await atomicWrite(dest,{...snapshot,completed});
 console.log('Saved',fixtures.length,'public fixtures, errors:',errors.length);
 if(errors.length)console.log('SOURCE WARNINGS:',errors.join('; '));

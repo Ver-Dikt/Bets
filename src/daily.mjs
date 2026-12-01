@@ -137,7 +137,6 @@ export function hasPublishedTotalPick(total){
 
 export function inPlayFixtures(fixtures,journal,matches,now){
  const window=8*3600000;
- const snapshotAge=45*60000;
  const byId=new Map(fixtures.map(f=>[f.id,f]));
  const records=new Map();
  const ended=new Set();
@@ -169,12 +168,53 @@ export function inPlayFixtures(fixtures,journal,matches,now){
   const age=now-Date.parse(f.date);
   if(ended.has(f.id)||!['upcoming','live'].includes(f.status)||!(age>=0&&age<window))return [];
   const elapsed=now-Date.parse(f.fetchedAt);
+  const snapshotAge=(f.source==='OpenDota Live'?12:45)*60000;
   const confirmed=f.status==='live'&&elapsed>=0&&elapsed<snapshotAge;
   const p=records.get(f.id);
   const compatible=p&&p.game===f.game&&p.a===f.a&&p.b===f.b&&p.format===f.format&&
    Date.parse(p.createdAt)<Date.parse(f.date)&&Math.abs(Date.parse(p.kickoff)-Date.parse(f.date))<=2*3600000;
   return [{...f,inPlay:true,confirmed,forecastKickoff:compatible?p.kickoff:null}];
  });
+}
+
+const scheduleDay = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'});
+export function completedToday(fixtures, journal, matches, now) {
+ const day=scheduleDay.format(now);
+ const today=value=>Number.isFinite(Date.parse(value))&&Date.parse(value)<=now&&scheduleDay.format(Date.parse(value))===day;
+ const byId=new Map(fixtures.map(f=>[f.id,f]));
+ const forecasts=new Map();
+ const finished=new Map();
+ for(const event of journal){
+  const record=event.record;
+  if(event.type==='forecast'&&record&&today(record.kickoff))forecasts.set(record.id,record);
+  if(event.type!=='settlement'&&event.type!=='technical-result')continue;
+  const r=forecasts.get(event.forecastId);
+  if(!r)continue;
+  const base=byId.get(r.fixtureId)??{id:r.fixtureId,game:r.game,a:r.a,b:r.b,date:r.kickoff,format:r.format,tournament:r.tournament};
+  if(!today(base.date)||base.a!==r.a||base.b!==r.b)continue;
+  if(event.type==='technical-result'){
+   finished.set(base.id,{...base,status:'technical',resultSource:event.source});
+  }else if([0,1].includes(event.result)&&[r.a,r.b].includes(r.pick)&&finished.get(base.id)?.status!=='technical'){
+   finished.set(base.id,{...base,status:'finished',winner:event.result===1?r.pick:(r.pick===r.a?r.b:r.a),resultSource:event.source});
+  }
+ }
+ for(const m of matches){
+  if(m.discipline!=='cs2'||m.kind!=='series'||!/^cs-\d+$/.test(m.id)||!today(m.date)||
+   (m.finishedAt&&!(Date.parse(m.finishedAt)<=now))||
+   (m.resultObservedAt&&!(Date.parse(m.resultObservedAt)<=now))||![m.a,m.b].includes(m.winner))continue;
+  const id='bo3-'+m.id.slice(3);
+  const base=byId.get(id)??{id,game:'cs2',a:m.a,b:m.b,date:m.date,format:m.format,tournament:m.tournament,providerIds:m.providerTeamIds};
+  if(!today(base.date)||![m.a,m.b].includes(base.a)||![m.a,m.b].includes(base.b))continue;
+  if(finished.get(id)?.status==='technical'||m.resultKind==='technical'){
+   finished.set(id,{...base,status:'technical',resultSource:m.source});
+   continue;
+  }
+  const recorded=finished.get(id);
+  if(recorded&&recorded.winner!==m.winner){finished.delete(id);continue}
+  const score=Array.isArray(m.wins)?(base.a===m.a?m.wins:[...m.wins].reverse()):null;
+  finished.set(id,{...base,status:'finished',winner:m.winner,score,resultSource:m.source??recorded?.resultSource});
+ }
+ return [...finished.values()];
 }
 
 export function forecastPrice(forecast){

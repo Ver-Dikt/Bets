@@ -43,9 +43,24 @@ jobs:
         run: |
           mkdir -p data/tmp
           node scripts/research-data.mjs
+          cito=()
+          if [ -f data/research/cs2-cito-vetoes.json ]; then
+            cito=(data/research/cs2-cito-vetoes.json)
+          fi
+          node scripts/research-holdout.mjs data/tmp/research-data.json data/private/research-models.json "${cito[@]}" > data/tmp/research-holdout.json
+          cat data/tmp/research-holdout.json
           python scripts/train-research.py data/tmp/research-data.json data/tmp/research-models.json --repeat --parity data/tmp/research-parity.json
           node scripts/verify-research.mjs data/tmp/research-models.json data/tmp/research-parity.json
+      - name: Verify Cito player coverage
+        if: github.event_name != 'schedule' && hashFiles('data/research/cs2-cito-lineups.json') != ''
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://cs2-api.org/datasets/cs2/cs2-player-map-stats-sample-30d.csv -o data/tmp/cito-box-scores.csv
+          python scripts/research-cito-players.py data/research/cs2-cito-lineups.json data/tmp/cito-box-scores.csv data/tmp/cito-player-summary.json
+          cat data/tmp/cito-player-summary.json
       - uses: actions/upload-artifact@v4
         with:
           name: bets-research-candidate
-          path: data/tmp/research-models.json
+          path: |
+            data/tmp/research-models.json
+            data/tmp/research-holdout.json
+            data/tmp/cito-player-summary.json
