@@ -81,7 +81,7 @@ export function pairedStudy(data, bundle) {
     }));
     return [game,{
       n:rows.length, results,
-      ...(game==='dota' && {series:rows.map(({id,date,teams,format,actual,maps,tournament})=>({id,date,teams,format,actual,maps,tournament}))})
+      ...(game==='dota' && {series:rows.map(({id,date,teams,names,format,actual,maps,tournament})=>({id,date,teams,names,format,actual,maps,tournament}))})
     }];
   }));
 }
