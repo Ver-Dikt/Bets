@@ -59,11 +59,15 @@ const publicJournal=journal.events.map(({score,prevHash,hash,...event})=>event);
 await writeFile(resolve(dist,'journal.json'),JSON.stringify({schemaVersion:1,events:publicJournal})+'\n');
 const models=await read('data/private/research-models.json').catch(error=>{if(error.code==='ENOENT')return null;throw error});
 const research={version:models?.version??null,games:Object.fromEntries(Object.entries(models?.games??{}).map(([game,content])=>[game,content.report]))};
-const lineupSample=await read('data/research/cs2-cito-lineups.json').catch(error=>{
+const readCito=path=>read('data/research/'+path+'.json').catch(error=>{
   if(error.code==='ENOENT')return null;
   throw error;
 });
+const [lineupSample,vetoSample,playerSample]=await Promise.all(
+  ['cs2-cito-lineups','cs2-cito-vetoes','cs2-cito-player-summary'].map(readCito));
 if(lineupSample)research.cs2Lineups=summarizeCs2Lineups(lineupSample.matches);
+if(vetoSample?.schemaVersion===1)research.cs2Veto={series:vetoSample.seriesCount,teams:vetoSample.teams};
+if(playerSample?.schemaVersion===1)research.cs2Players={maps:playerSample.maps,teams:playerSample.teams};
 await writeFile(resolve(dist,'research.json'),JSON.stringify(research)+'\n');
 const mapData=await read('data/public/map-insights.json').catch(()=>null);
 const pubMap=mapData?.schemaVersion===1&&mapData.insights?mapData:{schemaVersion:1,generatedAt:null,historicalMaps:0,insights:{}};
