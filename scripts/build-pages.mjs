@@ -16,7 +16,7 @@ if(archive.schemaVersion!==1||!Array.isArray(archive.matches))throw Error('Canno
 const safe=archive.matches.filter(m=>m&&typeof m.id==='string'&&['cs2','dota'].includes(m.discipline)&&typeof m.a==='string'&&typeof m.b==='string'&&(m.winner===m.a||m.winner===m.b)&&Number.isFinite(Date.parse(m.date))).map(m=>({
   id:m.id,discipline:m.discipline,date:m.date,a:m.a,b:m.b,winner:m.winner,
   finishedAt:m.finishedAt??null,resultObservedAt:m.resultObservedAt??null,source:m.source,kind:m.kind,format:m.format||null,tournament:m.tournament||null,
-  resultKind:m.resultKind??null,mapCount:verifiedMapCount(m),
+  resultKind:m.resultKind??null,mapCount:verifiedMapCount(m),wins:verifiedMapCount(m)===null?null:m.wins,
   providerTeamIds:Array.isArray(m.providerTeamIds)?m.providerTeamIds:null
 })).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
 if(safe.length<1)throw Error('No finished games; refusing empty site publication');
