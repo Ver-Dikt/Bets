@@ -6,6 +6,7 @@ import {parseDotaDetails} from '../src/dota-details.mjs';
 import {appendJournal, verifyJournal, verifyJournalAdvance} from '../scripts/journal-integrity.mjs';
 import {errorReview, reviewPeriod, totalTally} from '../src/daily.mjs';
 import {matchCsResults} from '../src/cs-results.mjs';
+import {evaluateFrozenWinners} from '../scripts/research-holdout.mjs';
 import {reconcilePaper} from '../src/settlement.mjs';
 
 test('Glicko-2 matches the published Glickman example', () => {
@@ -119,4 +120,45 @@ test('CS2 schedule fallback links only one eligible tournament, team pair and ki
  const paper=reconcilePaper([forecast],[resolved],date(20)).records[0];
  assert.equal(paper.actual,1);
  assert.equal(paper.sourceMatchId,'cs-9');
+});
+
+test('CS2 map and lineup evidence waits for the recorded observation even if the series ended earlier', () => {
+ const source=series('cs-source',1);
+ const first=series('cs-first',4);
+ const second=series('cs-second',6);
+ const map={id:'map-1',seriesId:source.id,date:source.date,finishedAt:date(2),resultObservedAt:date(4),
+  a:'Alpha',b:'Bravo',winner:'Alpha',map:'Mirage',
+  lineups:[['1','2','3','4','5'],['6','7','8','9','10']]};
+ const replay=replayResearch([source,first,second],[map],'cs2');
+ assert.equal(replay.find(row=>row.id===first.id).metadata.mapsA,0);
+ const known=replay.find(row=>row.id===second.id).metadata;
+ assert.equal(known.mapsA,1);
+ assert.equal(known.lineupsA,1);
+});
+
+test('frozen winner audit uses strictly later eligible series and common denominators', () => {
+ const keys=['dynamicElo','glicko2','trueSkill','bradleyTerry','bayesian','legacy','equalChance',
+  'catBoost','lightGBM','ratingBlend','hybridBlend'];
+ const calibration=Object.fromEntries(keys.map(name=>[name,[1,0]]));
+ const model={calibration,models:{
+  catBoost:{type:'catBoost',bias:0,scale:1,trees:[[[[0,.5]],[-1,1]]]},
+  lightGBM:{type:'lightGBM',trees:[[0,.5,-1,1]]}
+ }};
+ const bundle={schemaVersion:1,featureNames,games:{cs2:{availableAfter:Date.parse(date(3)),models:{winner:model}}}};
+ const feature=(name,base)=>keys.slice(0,6).includes(name)?base:0;
+ const row=(id,day,changes={})=>({id,date:date(day),available:Date.parse(date(day+1)),eligible:true,actual:1,
+  vector:featureNames.map(name=>feature(name,.75)),mirrored:featureNames.map(name=>feature(name,.25)),...changes});
+ const rows=[row('old',2),row('boundary',3),row('later',4),row('sparse',5,{eligible:false})];
+ const data={schemaVersion:1,featureNames,games:{cs2:rows}};
+ const {cs2}=evaluateFrozenWinners(data,bundle);
+ assert.equal(cs2.later,2);
+ assert.equal(cs2.evaluated,1);
+ assert.equal(cs2.first,date(4));
+ assert.deepEqual(Object.keys(cs2.metrics),keys);
+ assert.ok(Math.abs(cs2.metrics.bayesian.brier-.0625)<1e-12);
+ assert.equal(cs2.metrics.equalChance.correct,0);
+ assert.equal(cs2.metrics.catBoost.correct,1);
+ assert.equal(cs2.metrics.ratingBlend.correct,1);
+ assert.equal(cs2.metrics.hybridBlend.correct,1);
+ assert.throws(()=>evaluateFrozenWinners({...data,games:{cs2:[...rows,rows[2]]}},bundle),/Duplicate holdout series/);
 });
