@@ -4,7 +4,7 @@ import {joinPari,parsePari,sameTeams} from '../src/pari.mjs';
 import {parseAgenda} from '../src/esportagenda.mjs';
 import {availableAt} from '../src/evidence-time.mjs';
 import {scaleProbability,timeCalibration} from '../src/calibration.mjs';
-import {parseDotaLive} from '../src/opendota-live.mjs';
+import {parseDotaLive,fetchDotaLive} from '../src/opendota-live.mjs';
 import {inPlayFixtures} from '../src/daily.mjs';
 import {seriesChance,seriesUpdate} from '../src/live.mjs';
 import {dotaSeries,matchDotaResults} from '../src/dota-series.mjs';
@@ -129,4 +129,16 @@ test('OpenDota live discards malformed rows and expires old observations in the 
  assert.equal(inPlayFixtures(valid,[],[],now)[0].confirmed,true);
  assert.equal(inPlayFixtures(valid,[],[],now+11*60000)[0].confirmed,false);
  assert.throws(()=>parseDotaLive([row],'invalid'),/время снимка/);
+});
+
+test('direct OpenDota request handles genuine empty results and does not infer a live match', async()=>{
+ const now='2026-11-25T10:00:00Z';
+ const empty=await fetchDotaLive(now,async(url,options)=>{
+  assert.equal(url,'https://api.opendota.com/api/live');
+  assert.equal(options.cache,'no-store');
+  assert.equal(options.headers.accept,'application/json');
+  return {ok:true,json:async()=>[]};
+ });
+ assert.deepEqual(empty,[]);
+ await assert.rejects(fetchDotaLive(now,async()=>({ok:false,status:429})),/429/);
 });
