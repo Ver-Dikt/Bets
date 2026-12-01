@@ -265,7 +265,8 @@ function drawMapInsight(root,f){
 function drawObservedCs2Lineups(root, fixture){
  if(fixture.game!=='cs2'||!research?.cs2Lineups)return;
  const sample=research.cs2Lineups;
- const teams=(fixture.providerIds??[]).map(id=>sample.teams[String(id)]);
+ const ids=fixture.providerIds??[];
+ const teams=ids.map(id=>sample.teams[String(id)]);
  if(!teams.some(Boolean))return;
  const details=el('details');
  details.append(el('summary','','История составов и карт CS2'));
@@ -284,14 +285,33 @@ function drawObservedCs2Lineups(root, fixture){
   for(const [map,{wins,played}] of Object.entries(team.maps).sort(([a],[b])=>a.localeCompare(b)))
    stats.append(compBox(map,wins+' / '+played,'Победы / карты с известным составом'));
   details.append(stats);
+  const veto=research.cs2Veto?.teams[String(ids[index])];
+  if(veto){
+   const picks=el('details');
+   picks.append(el('summary','','Фактические пики и баны · '+veto.series+' серий'));
+   for(const [map,{pick,ban}] of Object.entries(veto.maps).sort(([a],[b])=>a.localeCompare(b)))
+    picks.append(compBox(map,'Пики '+pick+' · Баны '+ban));
+   details.append(picks);
+  }
   const individual=el('details');
   individual.append(el('summary','','Карты и победы по игрокам'));
-  for(const [id,{wins,played}] of Object.entries(team.players))
-   individual.append(compBox('ID '+id,wins+' / '+played,'Победы команды на картах с игроком'));
+  const statsByPlayer=research.cs2Players?.teams[String(ids[index])];
+  for(const [id,{wins,played}] of Object.entries(team.players)){
+   const box=statsByPlayer?.[id];
+   const figures=box?[
+    [box.kills,box.deaths,box.assists].every(Number.isFinite)?'K/D/A '+[box.kills,box.deaths,box.assists].join('/'):'',
+    Number.isFinite(box.adr)?'ADR '+box.adr.toFixed(1)+' ('+box.samples.adr+' карт)':'',
+    Number.isFinite(box.kast)?'KAST '+pct(box.kast)+' ('+box.samples.kast+' карт)':'',
+    Number.isFinite(box.rating)?'Rating '+box.rating.toFixed(2)+' ('+box.samples.rating+' карт)':''
+   ].filter(Boolean):[];
+   individual.append(compBox(box?.name||'ID '+id,wins+' / '+played+' побед на картах',
+    figures.length?box.maps+' карт с индивидуальной статистикой · '+figures.join(' · '):''));
+  }
   details.append(individual);
  }
  const source=el('a','',sample.source);source.href=sample.url;
- details.append(source);
+ const license=el('a','','CC BY 4.0');license.href='https://creativecommons.org/licenses/by/4.0/';
+ details.append(source,document.createTextNode(' · '),license);
  root.append(details);
 }
 
