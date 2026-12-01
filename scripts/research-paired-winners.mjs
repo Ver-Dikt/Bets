@@ -1,6 +1,9 @@
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {score} from '../src/engine.mjs';
+import {compareCs2Forecast,dailyRows,moscowDay,verifiedForecastRows} from '../src/daily.mjs';
+import {readJournal} from './journal.mjs';
+import {researchArchive} from './research-archive.mjs';
 import {inferResearch} from '../src/research-inference.mjs';
 
 const keys = ['lightGBM','legacy','lightGBM75Control25','lightGBM50Control50','lightGBMShrunk','controlGlicko'];
@@ -50,6 +53,31 @@ function pairedBrier(rows, name, reference) {
   return {delta,days:groups.length,ci95:[draws[49],draws[1949]]};
 }
 
+function variants(lightGBM,legacy,glicko2) {
+  return {
+    lightGBM,legacy,
+    lightGBM75Control25:blend(lightGBM,legacy,.75),
+    lightGBM50Control50:blend(lightGBM,legacy,.5),
+    lightGBMShrunk:blend(lightGBM,.5,.75),
+    controlGlicko:blend(legacy,glicko2,.75)
+  };
+}
+
+function compare(rows) {
+  if (new Set(rows.map(row=>row.id)).size!==rows.length) throw Error('Duplicate series in paired comparison');
+  const results=Object.fromEntries(keys.map(name=>{
+    const sample=rows.map(({actual,probabilities})=>({actual,p:probabilities[name]}));
+    const bands=confidenceBands(sample);
+    const {brier,logloss}=score(sample.map(({actual,p})=>({actual,probability:p})));
+    return [name,{
+      brier,logloss,hits:bands.reduce((sum,band)=>sum+band.hits,0),bands,
+      versusLightGBM:pairedBrier(rows,name,'lightGBM'),
+      versusControl:pairedBrier(rows,name,'legacy')
+    }];
+  }));
+  return {n:rows.length,results};
+}
+
 export function pairedStudy(data, bundle) {
   return Object.fromEntries(Object.entries(data.games).map(([game, base]) => {
     const artifact = bundle.games[game];
@@ -60,35 +88,40 @@ export function pairedStudy(data, bundle) {
       if (![lightGBM,legacy,glicko2].every(p=>Number.isFinite(p)&&p>0&&p<1)) {
         throw Error('Invalid matched probability: '+row.id);
       }
-      return {...row, probabilities:{
-        lightGBM,legacy,
-        lightGBM75Control25:blend(lightGBM,legacy,.75),
-        lightGBM50Control50:blend(lightGBM,legacy,.5),
-        lightGBMShrunk:blend(lightGBM,.5,.75),
-        controlGlicko:blend(legacy,glicko2,.75)
-      }};
+      return {...row,probabilities:variants(lightGBM,legacy,glicko2)};
     });
-    if (new Set(rows.map(row=>row.id)).size!==rows.length) throw Error('Duplicate series in '+game);
-    const results = Object.fromEntries(keys.map(name => {
-      const sample=rows.map(({actual,probabilities})=>({actual,p:probabilities[name]}));
-      const bands=confidenceBands(sample);
-      const {brier,logloss}=score(sample.map(({actual,p})=>({actual,probability:p})));
-      return [name,{
-        brier,logloss,hits:bands.reduce((sum,band)=>sum+band.hits,0),bands,
-        versusLightGBM:pairedBrier(rows,name,'lightGBM'),
-        versusControl:pairedBrier(rows,name,'legacy')
-      }];
-    }));
     return [game,{
-      n:rows.length, results,
+      ...compare(rows),
       ...(game==='dota' && {series:rows.map(({id,date,teams,names,format,actual,maps,tournament})=>({id,date,teams,names,format,actual,maps,tournament}))})
     }];
   }));
 }
 
+export function publishedStudy(journal, matches, bundle, now) {
+  const cutoff=bundle.games.cs2.availableAfter;
+  const from=moscowDay(new Date(cutoff).toISOString());
+  const day=moscowDay(new Date(now).toISOString());
+  const daily=dailyRows({day,from,fixtures:[],journal,matches,now});
+  const rows=verifiedForecastRows(daily,'cs2').flatMap(({forecast,winner})=>{
+    if (forecast.model!=='lightGBM@'+bundle.version || !compareCs2Forecast(forecast) ||
+        !(Date.parse(forecast.kickoff)>cutoff)) return [];
+    const probs=[forecast.probabilityA,forecast.control.probabilityA,forecast.research.probabilities?.glicko2];
+    if (!probs.every(p=>Number.isFinite(p)&&p>0&&p<1)) return [];
+    return [{id:forecast.fixtureId,date:forecast.kickoff,actual:Number(winner===forecast.a),probabilities:variants(...probs)}];
+  });
+  return compare(rows);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const args=process.argv.slice(2);
-  if(args.length!==2)throw Error('Usage: node scripts/research-paired-winners.mjs <research-data.json> <frozen-bundle.json>');
-  const [data,bundle]=await Promise.all(args.map(async path=>JSON.parse(await readFile(path,'utf8'))));
-  console.log(JSON.stringify({version:bundle.version,method:'Exploratory paired replay of fixed formulas without fitting on the scored sample',games:pairedStudy(data,bundle)}));
+  const [dataPath,bundlePath,journalPath,archivePath]=process.argv.slice(2);
+  if(!dataPath||!bundlePath||Boolean(journalPath)!==Boolean(archivePath))
+    throw Error('Usage: node scripts/research-paired-winners.mjs <research-data.json> <frozen-bundle.json> [journal.json archive.json]');
+  const json=async path=>JSON.parse(await readFile(path,'utf8'));
+  const [data,bundle]=await Promise.all([json(dataPath),json(bundlePath)]);
+  const result={version:bundle.version,method:'Exploratory paired replay of fixed formulas without fitting on the scored sample',games:pairedStudy(data,bundle)};
+  if(journalPath){
+    const [{events},archive]=await Promise.all([readJournal(journalPath),json(archivePath).then(researchArchive)]);
+    result.publishedCs2=publishedStudy(events,archive.matches,bundle,Date.now());
+  }
+  console.log(JSON.stringify(result));
 }
