@@ -24,4 +24,20 @@ jobs:
       - run: python3 -m unittest discover -s tests -p 'test_*.py'
       - run: npm run build:pages
       - run: node --check dist/main.js
+      - name: Confirm the public build only contains CS2
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {existsSync, readFileSync} from 'node:fs';
+          const read = name => JSON.parse(readFileSync('dist/' + name + '.json', 'utf8'));
+          assert.ok(!existsSync('dist/opendota-live.mjs'));
+          assert.doesNotMatch(readFileSync('dist/index.html','utf8'), /Dota 2|OpenDota/i);
+          const fixtures=read('fixtures');
+          assert.ok(fixtures.fixtures.every(row=>row.game==='cs2'));
+          assert.ok(fixtures.completed.every(row=>row.discipline==='cs2'));
+          assert.ok(read('snapshot').matches.every(row=>row.discipline==='cs2'));
+          assert.ok(read('brief').fixtures.every(row=>row.game==='cs2'));
+          assert.ok(read('journal').events.every(row=>!JSON.stringify(row).match(/"game":"dota"|opendota-live-|agenda-dota-|panda-dota-/i)));
+          for(const name of ['report','research'])assert.ok(Object.keys(read(name).games).every(game=>game==='cs2'));
+          JS
       - run: test -s dist/index.html && test -s dist/snapshot.json && test -s dist/fixtures.json && test -s dist/analysis.mjs && test -s dist/map-insights.json && test -s dist/main.js && test -s dist/research.json

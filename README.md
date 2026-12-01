@@ -2,12 +2,12 @@
 
 **Live website:** https://ver-dikt.github.io/Bets/
 
-Open-source, research-grade mobile web application for CS2 and Dota 2. Uses real externally sourced finished matches and scheduled fixtures, independent probabilistic models and a chronological evaluation pipeline. **This is NOT a verified profitable betting system. No real bets are placed.**
+Open-source, research-grade mobile web application for CS2. Uses real externally sourced finished matches and scheduled fixtures, independent probabilistic models and a chronological evaluation pipeline. **This is NOT a verified profitable betting system. No real bets are placed.**
 
 ## Research application
 
-- CS2 and Dota 2 fixtures from bo3.gg, the Liquipedia-derived schedule and public Esport Agenda data. Includes Moscow-time date and tournament filters, source coverage and match analysis.
-- Elo, recent form and H2H form the historical baseline. The CS2 map model and available roster metrics can contribute to exploratory match forecasts. Dota series probabilities project from a map model and assume independent maps.
+- CS2 fixtures from bo3.gg and public Esport Agenda data. Includes Moscow-time date and tournament filters, source coverage and match analysis.
+- Elo, recent form and H2H form the historical baseline. The CS2 map model and available roster metrics can contribute to exploratory match forecasts.
 - GitHub Actions appends timestamped forecasts, coverage gaps, series score updates and outcome checks to the shared journal. Individual paper entries remain in the browser.
 - The chronological calibration report compares Brier, log loss and accuracy on the same holdout. Results with missing finish stamps receive a 24-hour embargo in historical replay.
 - PARI matching covers the two-way winner market, with original timestamp and source. Automatic PARI collection requires an authorized feed. See [source configuration](docs/DATA_SOURCES.md).
@@ -40,6 +40,8 @@ Open http://127.0.0.1:3000/ for the Node API version. `npm run build:pages` buil
 
 ## Known limitations
 
-Coverage of actual starters, stand-ins, vetoes, Dota drafts and round-level live telemetry depends on provider data. Map and roster additions are exploratory and separate from the held-out baseline calibration. Coverage varies by competition. The journal is preserved in repository history and tracks app-generated research forecasts.
+Coverage of actual starters, stand-ins, vetoes and round-level live telemetry depends on provider data. Map and roster additions are exploratory and separate from the held-out baseline calibration. Coverage varies by competition. The journal is preserved in repository history and tracks app-generated research forecasts.
 
 **Security:** `Ver-Dikt/Bets` is currently a **PUBLIC** GitHub repository. All tracked code and data, including paths named `data/private`, are publicly accessible. No secrets should be committed. To protect research internals, move the protected pipeline to a separate PRIVATE repository before adding sensitive data; a public Pages deployment does not make repository source private.
+
+Archived multi-discipline research remains available in the repository. The public application and scheduled collection are scoped to CS2.
