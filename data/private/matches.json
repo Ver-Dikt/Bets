@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T19:24:47.642Z",
+  "updatedAt": "2026-12-01T10:20:21.794Z",
   "matches": [
     {
       "finishedAt": "2025-11-28T12:05:27.698Z",
@@ -398747,6 +398747,28 @@
       ]
     },
     {
+      "finishedAt": "2026-11-30T19:38:19.000Z",
+      "id": "cs-135177",
+      "discipline": "cs2",
+      "date": "2026-11-30T17:10:00.000Z",
+      "a": "B8 Academy",
+      "b": "Hermine",
+      "winner": "B8 Academy",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "ESEA Season 59: Advanced Division - Europe",
+      "tier": "c",
+      "providerTeamIds": [
+        "21936",
+        "20702"
+      ]
+    },
+    {
       "finishedAt": "2026-11-30T18:55:43.000Z",
       "id": "cs-135271",
       "discipline": "cs2",
@@ -398769,6 +398791,160 @@
       ]
     },
     {
+      "finishedAt": "2026-11-30T20:10:13.000Z",
+      "id": "cs-135185",
+      "discipline": "cs2",
+      "date": "2026-11-30T17:30:00.000Z",
+      "a": "ROUNDS",
+      "b": "Fortress",
+      "winner": "Fortress",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "ESEA Season 59: Advanced Division - Europe",
+      "tier": "c",
+      "providerTeamIds": [
+        "5440",
+        "22418"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-30T20:17:50.000Z",
+      "id": "cs-134594",
+      "discipline": "cs2",
+      "date": "2026-11-30T18:00:00.000Z",
+      "a": "Betclic",
+      "b": "Alliance",
+      "winner": "Betclic",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "Journey Winter 2026",
+      "tier": "b",
+      "providerTeamIds": [
+        "11101",
+        "8221"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-30T20:13:28.000Z",
+      "id": "cs-135053",
+      "discipline": "cs2",
+      "date": "2026-11-30T18:00:00.000Z",
+      "a": "MOUZ NXT",
+      "b": "Sökerorg",
+      "winner": "MOUZ NXT",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "CCT Europe 2026 Series 16 Play-In",
+      "tier": "c",
+      "providerTeamIds": [
+        "1455",
+        "25400"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-30T20:23:58.000Z",
+      "id": "cs-135179",
+      "discipline": "cs2",
+      "date": "2026-11-30T18:15:00.000Z",
+      "a": "Fire Flux",
+      "b": "BANGARANGA",
+      "winner": "BANGARANGA",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "ESEA Season 59: Advanced Division - Europe",
+      "tier": "c",
+      "providerTeamIds": [
+        "16724",
+        "25135"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-30T19:51:32.000Z",
+      "id": "cs-135181",
+      "discipline": "cs2",
+      "date": "2026-11-30T18:15:00.000Z",
+      "a": "Spirit Academy Green",
+      "b": "Diamant",
+      "winner": "Spirit Academy Green",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESEA Season 59: Advanced Division - Europe",
+      "tier": "c",
+      "providerTeamIds": [
+        "21674",
+        "9756"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-30T20:28:44.000Z",
+      "id": "cs-135180",
+      "discipline": "cs2",
+      "date": "2026-11-30T18:20:00.000Z",
+      "a": "ZOTIX",
+      "b": "JUMBO",
+      "winner": "ZOTIX",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESEA Season 59: Advanced Division - Europe",
+      "tier": "c",
+      "providerTeamIds": [
+        "6277",
+        "21440"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-30T21:03:17.000Z",
+      "id": "cs-135183",
+      "discipline": "cs2",
+      "date": "2026-11-30T18:20:00.000Z",
+      "a": "Al Ahli",
+      "b": "XI",
+      "winner": "Al Ahli",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "ESEA Season 59: Advanced Division - Europe",
+      "tier": "c",
+      "providerTeamIds": [
+        "24666",
+        "3708"
+      ]
+    },
+    {
       "finishedAt": "2026-11-30T19:00:01.000Z",
       "id": "cs-135184",
       "discipline": "cs2",
@@ -398785,6 +398961,160 @@
       "providerTeamIds": [
         "23335",
         "9728"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-30T20:51:34.000Z",
+      "id": "cs-135174",
+      "discipline": "cs2",
+      "date": "2026-11-30T19:15:00.000Z",
+      "a": "OLDBOYS PL",
+      "b": "Falcons Force",
+      "winner": "Falcons Force",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "ESEA Season 59: Advanced Division - Europe",
+      "tier": "c",
+      "providerTeamIds": [
+        "21697",
+        "21012"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-30T20:43:41.000Z",
+      "id": "cs-135176",
+      "discipline": "cs2",
+      "date": "2026-11-30T19:15:00.000Z",
+      "a": "eSuba",
+      "b": "Y23",
+      "winner": "eSuba",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESEA Season 59: Advanced Division - Europe",
+      "tier": "c",
+      "providerTeamIds": [
+        "1199",
+        "25649"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-30T20:51:52.000Z",
+      "id": "cs-135178",
+      "discipline": "cs2",
+      "date": "2026-11-30T19:15:00.000Z",
+      "a": "eternal premium",
+      "b": "SINQU",
+      "winner": "SINQU",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "ESEA Season 59: Advanced Division - Europe",
+      "tier": "c",
+      "providerTeamIds": [
+        "18841",
+        "22190"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-30T20:59:30.000Z",
+      "id": "cs-135175",
+      "discipline": "cs2",
+      "date": "2026-11-30T19:25:00.000Z",
+      "a": "TTG Esports",
+      "b": "OldBoys FR",
+      "winner": "TTG Esports",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESEA Season 59: Advanced Division - Europe",
+      "tier": "c",
+      "providerTeamIds": [
+        "25421",
+        "21698"
+      ]
+    },
+    {
+      "finishedAt": "2026-11-30T20:52:10.000Z",
+      "id": "cs-134537",
+      "discipline": "cs2",
+      "date": "2026-11-30T19:30:00.000Z",
+      "a": "Hype Tech",
+      "b": "Lunacy",
+      "winner": "Hype Tech",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": " CCT Europe 2026 Series 15",
+      "tier": "b",
+      "providerTeamIds": [
+        "25790",
+        "25636"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T03:52:55.000Z",
+      "id": "cs-134746",
+      "discipline": "cs2",
+      "date": "2026-12-01T01:30:00.000Z",
+      "a": "FarmVille",
+      "b": "Elusive",
+      "winner": "Elusive",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "CROSSFIRE Season 7",
+      "tier": "c",
+      "providerTeamIds": [
+        "22120",
+        "24976"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T08:01:38.000Z",
+      "id": "cs-134429",
+      "discipline": "cs2",
+      "date": "2026-12-01T06:00:00.000Z",
+      "a": "Nemiga",
+      "b": "MIBR",
+      "winner": "Nemiga",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "PGL Major Singapore 2026 Stage 2",
+      "tier": "s",
+      "providerTeamIds": [
+        "655",
+        "755"
       ]
     }
   ],
