@@ -24,7 +24,7 @@ await mkdir(dist,{recursive:true});
 const shellHash=createHash('sha256');
 for(const [folder,files] of [
  ['site',['index.html','main.js','brief.mjs','manifest.webmanifest']],
- ['src',['analysis.mjs','daily.mjs','settlement.mjs','live.mjs','calibration.mjs','evidence-time.mjs','roster-factor.mjs']],
+ ['src',['analysis.mjs','daily.mjs','settlement.mjs','live.mjs','opendota-live.mjs','calibration.mjs','evidence-time.mjs','roster-factor.mjs']],
  ['public',['engine.mjs','identity.mjs','icon.svg']]
 ]){
  for(const file of files){
