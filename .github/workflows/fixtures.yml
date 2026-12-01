@@ -1,4 +1,4 @@
-name: Bets Fixtures — CS2 & Dota 2
+name: Bets Fixtures — CS2
 on:
   workflow_dispatch:
   schedule:
@@ -16,7 +16,6 @@ on:
       - "scripts/journal-integrity.mjs"
       - "src/research*.mjs"
       - "src/ratings.mjs"
-      - "src/dota-series.mjs"
       - "src/cs-results.mjs"
       - "src/result-sources.mjs"
       - "data/private/research-models.json"
@@ -48,7 +47,7 @@ jobs:
         shell: bash
         run: |
           python scripts/fixtures_cs2_sdk.py || echo "::warning::CS2API client source unavailable; fallback will be attempted"
-      - name: Fetch CS2 and Dota 2 verified upcoming snapshots
+      - name: Fetch CS2 verified upcoming snapshots
         env:
           BETS_PARI_FEED_URL: ${{ secrets.BETS_PARI_FEED_URL }}
           BETS_ODDSLINK_API_KEY: ${{ secrets.BETS_ODDSLINK_API_KEY }}
