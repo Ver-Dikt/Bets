@@ -43,9 +43,13 @@ jobs:
         run: |
           mkdir -p data/tmp
           node scripts/research-data.mjs
+          node scripts/research-holdout.mjs data/tmp/research-data.json data/private/research-models.json > data/tmp/research-holdout.json
+          cat data/tmp/research-holdout.json
           python scripts/train-research.py data/tmp/research-data.json data/tmp/research-models.json --repeat --parity data/tmp/research-parity.json
           node scripts/verify-research.mjs data/tmp/research-models.json data/tmp/research-parity.json
       - uses: actions/upload-artifact@v4
         with:
           name: bets-research-candidate
-          path: data/tmp/research-models.json
+          path: |
+            data/tmp/research-models.json
+            data/tmp/research-holdout.json
