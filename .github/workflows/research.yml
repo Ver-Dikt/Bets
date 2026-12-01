@@ -43,7 +43,11 @@ jobs:
         run: |
           mkdir -p data/tmp
           node scripts/research-data.mjs
-          node scripts/research-holdout.mjs data/tmp/research-data.json data/private/research-models.json > data/tmp/research-holdout.json
+          cito=()
+          if [ -f data/research/cs2-cito-vetoes.json ]; then
+            cito=(data/research/cs2-cito-vetoes.json)
+          fi
+          node scripts/research-holdout.mjs data/tmp/research-data.json data/private/research-models.json "${cito[@]}" > data/tmp/research-holdout.json
           cat data/tmp/research-holdout.json
           python scripts/train-research.py data/tmp/research-data.json data/tmp/research-models.json --repeat --parity data/tmp/research-parity.json
           node scripts/verify-research.mjs data/tmp/research-models.json data/tmp/research-parity.json
