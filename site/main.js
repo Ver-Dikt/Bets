@@ -87,9 +87,10 @@ function activeFixtures(){
 function badge(text,cls=''){return el('span','tag'+(cls?' '+cls:''),text)}
 function renderSources(){
  $('cs2-source').textContent=sourceText('cs2');
+ $('dota-source').textContent=sourceText('dota');
  const root=$('source-warning');root.replaceChildren();
  if(!fixtureStatus){root.append(el('div','source-warning','Нет опубликованного снимка расписания. Придумывать матчи нельзя.'));return}
- const broken=Object.entries(fixtureStatus.sources||{}).filter(([game,v])=>['cs2'].includes(game)&&!v?.ok);
+ const broken=Object.entries(fixtureStatus.sources||{}).filter(([game,v])=>['cs2','dota'].includes(game)&&!v?.ok);
  if(broken.length)root.append(el('div','source-warning','Расписание может быть неполным: '+broken.map(([game])=>game.toUpperCase()).join(', ')+'.'));
  const now=Date.now();
  const hasFreshPrice=fixtures.some(f=>f.status==='upcoming'&&Date.parse(f.date)>now&&
@@ -133,7 +134,7 @@ function renderFixtures(){
    $('show-more').hidden=true;
    return;
   }
-  const broken=(filters.game==='all'?['cs2']:[filters.game]).some(game=>fixtureStatus?.sources?.[game]?.ok===false);
+  const broken=(filters.game==='all'?['cs2','dota']:[filters.game]).some(game=>fixtureStatus?.sources?.[game]?.ok===false);
   const onlyRecorded=filters.confidence==='recorded';
   const title=expandedCs2Mode()?'Нет предстоящих матчей с основным или резервным выбором':threshold?'Нет предстоящих матчей, где обе модели согласны при этом пороге':filters.confidence==='picked'?'Нет матчей с выбором победителя'
    :onlyRecorded?'Нет предстоящих матчей с оценкой модели':'Нет предстоящих матчей';
@@ -414,7 +415,7 @@ async function load(){
  if(matchesResult.status==='fulfilled'&&matchesResult.value?.schemaVersion===1&&Array.isArray(matchesResult.value.matches))
   matches=matchesResult.value.matches.filter(m=>m&&m.id&&m.a&&m.b&&(m.winner===m.a||m.winner===m.b)&&Number.isFinite(Date.parse(m.date))).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
  if(fixtureResult.status==='fulfilled'&&fixtureResult.value?.schemaVersion===1&&Array.isArray(fixtureResult.value.fixtures)){
-  fixtureStatus=fixtureResult.value;fixtures=fixtureStatus.fixtures.filter(f=>f&&f.id&&f.a&&f.b&&Number.isFinite(Date.parse(f.date))&&['cs2'].includes(f.game));
+  fixtureStatus=fixtureResult.value;fixtures=fixtureStatus.fixtures.filter(f=>f&&f.id&&f.a&&f.b&&Number.isFinite(Date.parse(f.date))&&['cs2','dota'].includes(f.game));
  }else{fixtureStatus=null;fixtures=[]}
  if(reportResult.status==='fulfilled'&&reportResult.value?.games)report=reportResult.value;
  if(mapResult.status==='fulfilled'&&mapResult.value?.schemaVersion===1)mapInsights=mapResult.value;
@@ -573,7 +574,7 @@ function renderDaily(root){
  period.value=filters.reviewPeriod??1;
  period.onchange=()=>{filters.reviewPeriod=Number(period.value);renderWorkspace()};
  const game=el('select');game.setAttribute('aria-label','Дисциплина итогов');
- game.replaceChildren(new Option('Все игры','all'),new Option('CS2','cs2'));
+ game.replaceChildren(new Option('Все игры','all'),new Option('CS2','cs2'),new Option('Dota 2','dota'));
  game.value=filters.reviewGame??'all';
  game.onchange=()=>{filters.reviewGame=game.value;renderWorkspace()};
  const format=el('select');format.setAttribute('aria-label','Формат серии');
