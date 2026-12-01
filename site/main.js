@@ -800,7 +800,7 @@ for(const btn of document.querySelectorAll('[data-game]'))btn.onclick=()=>{
   $('prematch-confidence').value='recorded';
  }
  setDiscipline(btn.dataset.game);
- updateFilters();
+ updateFilters();refreshDotaLive();
 };
 load();
 refreshDotaLive();
