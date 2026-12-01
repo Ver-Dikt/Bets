@@ -1,3 +1,4 @@
+import {completedToday} from '../src/daily.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {dailyRows,tally,totalTally,confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,
@@ -254,4 +255,18 @@ test('PARI screenshot uses the last forecast known at capture and stays outside 
  const newer={...quote,observedAt:'2026-11-27T06:10:00Z',odds:[1.38,2.8]};
  assert.equal(pariScreenshotSelections({...params,quotes:[newer,quote]}).length,0);
  assert.equal(replayDailySelection({...params,from:day,source:'pari'}).covered,0);
+});
+
+test('today rounds show independently finished series and respect Moscow day and side order',()=>{
+ const now=Date.parse('2026-12-01T10:00:00Z');
+ const result={id:'cs-12',discipline:'cs2',kind:'series',date:'2026-12-01T06:00:00Z',finishedAt:'2026-12-01T07:45:00Z',
+  a:'A',b:'B',winner:'A',wins:[2,0],source:'Provider',format:'Bo3'};
+ const fixture={id:'bo3-12',date:result.date,a:'B',b:'A',game:'cs2',status:'live'};
+ const others=[{...result,id:'cs-13',date:'2026-11-30T20:59:00Z'},
+  {...result,id:'cs-14',resultObservedAt:'2026-12-01T10:01:00Z'}];
+ const [row,...remaining]=completedToday([fixture],[],[...others,result],now);
+ assert.equal(remaining.length,0);
+ assert.equal(row.status,'finished');
+ assert.equal(row.winner,'A');
+ assert.deepEqual(row.score,[0,2]);
 });
