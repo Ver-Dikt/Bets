@@ -137,7 +137,6 @@ export function hasPublishedTotalPick(total){
 
 export function inPlayFixtures(fixtures,journal,matches,now){
  const window=8*3600000;
- const snapshotAge=45*60000;
  const byId=new Map(fixtures.map(f=>[f.id,f]));
  const records=new Map();
  const ended=new Set();
@@ -169,6 +168,7 @@ export function inPlayFixtures(fixtures,journal,matches,now){
   const age=now-Date.parse(f.date);
   if(ended.has(f.id)||!['upcoming','live'].includes(f.status)||!(age>=0&&age<window))return [];
   const elapsed=now-Date.parse(f.fetchedAt);
+  const snapshotAge=(f.source==='OpenDota Live'?12:45)*60000;
   const confirmed=f.status==='live'&&elapsed>=0&&elapsed<snapshotAge;
   const p=records.get(f.id);
   const compatible=p&&p.game===f.game&&p.a===f.a&&p.b===f.b&&p.format===f.format&&
