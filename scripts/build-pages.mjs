@@ -13,7 +13,7 @@ const root=resolve(process.cwd()),dist=resolve(root,'dist');
 const read=async p=>JSON.parse(await readFile(resolve(root,p),'utf8'));
 const archive=await researchArchive(await read('data/private/matches.json'));
 if(archive.schemaVersion!==1||!Array.isArray(archive.matches))throw Error('Cannot publish without verified match archive');
-const safe=archive.matches.filter(m=>m&&typeof m.id==='string'&&m.discipline==='cs2'&&typeof m.a==='string'&&typeof m.b==='string'&&(m.winner===m.a||m.winner===m.b)&&Number.isFinite(Date.parse(m.date))).map(m=>({
+const safe=archive.matches.filter(m=>m&&typeof m.id==='string'&&['cs2','dota'].includes(m.discipline)&&typeof m.a==='string'&&typeof m.b==='string'&&(m.winner===m.a||m.winner===m.b)&&Number.isFinite(Date.parse(m.date))).map(m=>({
   id:m.id,discipline:m.discipline,date:m.date,a:m.a,b:m.b,winner:m.winner,
   finishedAt:m.finishedAt??null,resultObservedAt:m.resultObservedAt??null,source:m.source,kind:m.kind,format:m.format||null,tournament:m.tournament||null,
   resultKind:m.resultKind??null,mapCount:verifiedMapCount(m),
@@ -40,7 +40,7 @@ await copyFile(resolve(root,'site/brief.json'),resolve(dist,'brief.json'));
 await copyFile(resolve(root,'site/pari-screenshots.json'),resolve(dist,'pari-screenshots.json'));
 const report=await read('data/private/report.json').catch(()=>null);
 const publishedReport={schemaVersion:1,games:{}};
-for(const game of ['cs2']){
+for(const game of ['cs2','dota']){
  const x=report?.games?.[game];if(!x)continue;
  publishedReport.games[game]={rows:x.rows,tested:x.tested,coverage:x.coverage,earliest:x.earliest,latest:x.latest,calibration:x.calibration,quality:{}};
  for(const type of ['ensemble','elo','form','h2h']){
@@ -51,14 +51,14 @@ for(const game of ['cs2']){
 await writeFile(resolve(dist,'snapshot.json'),JSON.stringify({schemaVersion:1,updatedAt:archive.updatedAt,matches:safe})+'\n');
 await writeFile(resolve(dist,'report.json'),JSON.stringify(publishedReport)+'\n');
 const schedule=await read('data/public/fixtures.json').catch(()=>null);
-const publicSchedule=schedule?.schemaVersion===1&&Array.isArray(schedule.fixtures)?schedule:{schemaVersion:1,generatedAt:null,fixtures:[],sources:{cs2:{ok:false,error:'Not collected'}}};
-await writeFile(resolve(dist,'fixtures.json'),JSON.stringify({...publicSchedule,fixtures:publicSchedule.fixtures.filter(row=>row.game==='cs2').map(({score,...row})=>row)})+'\n');
+const publicSchedule=schedule?.schemaVersion===1&&Array.isArray(schedule.fixtures)?schedule:{schemaVersion:1,generatedAt:null,fixtures:[],sources:{cs2:{ok:false,error:'Not collected'},dota:{ok:false,error:'Not collected'}}};
+await writeFile(resolve(dist,'fixtures.json'),JSON.stringify({...publicSchedule,fixtures:publicSchedule.fixtures.map(({score,...row})=>row)})+'\n');
 const journal=await readJournal(resolve(root,'data/public/journal.json'));
 await writeFile(resolve(dist,'daily-snapshot.json'),JSON.stringify(dailySnapshot(publicSchedule.fixtures,journal.events))+'\n');
 const publicJournal=journal.events.map(({score,prevHash,hash,...event})=>event);
 await writeFile(resolve(dist,'journal.json'),JSON.stringify({schemaVersion:1,events:publicJournal})+'\n');
 const models=await read('data/private/research-models.json').catch(error=>{if(error.code==='ENOENT')return null;throw error});
-const research={version:models?.version??null,games:Object.fromEntries(Object.entries(models?.games??{}).filter(([game])=>game==='cs2').map(([game,content])=>[game,content.report]))};
+const research={version:models?.version??null,games:Object.fromEntries(Object.entries(models?.games??{}).map(([game,content])=>[game,content.report]))};
 const lineupSample=await read('data/research/cs2-cito-lineups.json').catch(error=>{
   if(error.code==='ENOENT')return null;
   throw error;
