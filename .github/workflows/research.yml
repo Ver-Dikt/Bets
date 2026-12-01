@@ -52,7 +52,7 @@ jobs:
           fi
           node scripts/research-holdout.mjs data/tmp/research-data.json data/private/research-models.json "${cito[@]}" > data/tmp/research-holdout.json
           cat data/tmp/research-holdout.json
-          node scripts/research-paired-winners.mjs data/tmp/research-data.json data/private/research-models.json > data/tmp/research-paired-winners.json
+          node scripts/research-paired-winners.mjs data/tmp/research-data.json data/private/research-models.json data/public/journal.json data/private/matches.json > data/tmp/research-paired-winners.json
           cat data/tmp/research-paired-winners.json
           python scripts/train-research.py data/tmp/research-data.json data/tmp/research-models.json --repeat --parity data/tmp/research-parity.json
           node scripts/verify-research.mjs data/tmp/research-models.json data/tmp/research-parity.json
