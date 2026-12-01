@@ -1,6 +1,6 @@
 import {dailyRows,tally,reviewPeriod,totalTally,errorReview,compareJournalWinners,
  confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,forecastPrice,pricedResults,
- qualifiesForPricedCs2Shortlist,inPlayFixtures,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections} from './daily.mjs';
+ qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections} from './daily.mjs';
 import {analyzeFixture,probabilitySteps} from './analysis.mjs';
 const modelNames={
  dynamicElo:'Dynamic Elo',glicko2:'Glicko-2',trueSkill:'TrueSkill',bradleyTerry:'Bradley–Terry',
@@ -17,10 +17,10 @@ const shortTime=x=>Number.isFinite(Date.parse(x))?dateFmt.format(new Date(x)):'�
 const dateLong=x=>Number.isFinite(Date.parse(x))?new Intl.DateTimeFormat('ru-RU',{timeZone:moscow,day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(x)):'Время неизвестно';
 const pct=x=>typeof x==='number'&&Number.isFinite(x)?(x*100).toFixed(1)+'%':'—';
 const asNum=x=>x==null?'—':Number(x).toFixed(1);
-let matches=[],fixtures=[],journal=[],pariScreenshots=[],report=null,research=null,mapInsights=null,filters={game:'all',view:(['#brief','#daily'].includes(location.hash)||new URLSearchParams(location.search).has('selection'))?'daily':'today',period:'today',tournament:'all',confidence:'recorded'},selected=null,expanded=false,loading=false,fixtureStatus=null;
+let matches=[],fixtures=[],journal=[],pariScreenshots=[],report=null,research=null,mapInsights=null,filters={game:'all',view:(['#brief','#daily'].includes(location.hash)||new URLSearchParams(location.search).has('selection'))?'daily':'today',period:'today',tournament:'all',confidence:'all'},selected=null,expanded=false,loading=false,fixtureStatus=null;
 const assessments=new Map();
 const published=new Map();
-let playing=[];
+let playing=[],finished=[];
 const cs2ShortlistMode=()=>['cs2-shortlist','cs2-priced'].includes(filters.confidence);
 const agreementThreshold=()=>({ 'cs2-agreement':.55, 'cs2-agreement70':.70 })[filters.confidence];
 const expandedCs2Mode=()=>filters.confidence==='cs2-expanded';
@@ -58,7 +58,7 @@ function activeFixtures(){
  const benchmark=shortlist?cs2ConfidenceBenchmark(research):null;
  const upcoming=fixtures.filter(f=>f.status==='upcoming'&&Date.parse(f.date)>now&&
   (filters.period==='all'||dayFmt.format(new Date(f.date))===(filters.period==='today'?today:tomorrow)));
- const pool=filters.period==='live'?playing.filter(f=>f.confirmed):filters.period==='today'?[...playing,...upcoming]:upcoming;
+ const pool=filters.period==='live'?playing.filter(f=>f.confirmed):filters.period==='today'?[...playing.filter(f=>dayFmt.format(Date.parse(f.date))===today),...upcoming,...finished]:upcoming;
  return pool.filter(f=>filters.game==='all'||f.game===filters.game)
   .filter(f=>filters.tournament==='all'||f.tournament===filters.tournament)
   .filter(f=>f.inPlay||filters.confidence!=='recorded'||forecastFor(f))
@@ -82,8 +82,9 @@ function activeFixtures(){
     forecast?.oddsSource===(board.bookmaker??'PARI')&&forecast?.odds?.every((odd,i)=>odd===board.odds?.[i])&&
     qualifiesForPricedCs2Shortlist(forecast,benchmark,now));
   })
-  .sort((a,b)=>Number(Boolean(b.inPlay))-Number(Boolean(a.inPlay))||Date.parse(a.date)-Date.parse(b.date));
+  .sort((a,b)=>Number(isCompleted(a))-Number(isCompleted(b))||Number(Boolean(b.inPlay))-Number(Boolean(a.inPlay))||Date.parse(a.date)-Date.parse(b.date));
 }
+const isCompleted=f=>f.status==='finished'||f.status==='technical';
 function badge(text,cls=''){return el('span','tag'+(cls?' '+cls:''),text)}
 function renderSources(){
  $('cs2-source').textContent=sourceText('cs2');
@@ -107,12 +108,14 @@ function renderFixtures(){
  const count=$('schedule-count');
  if(count){
   count.hidden=!fixtureStatus;
-  const upcoming=items.filter(f=>!f.inPlay).length;
+  const upcoming=items.filter(f=>f.status==='upcoming'&&!f.inPlay).length;
+  const completed=items.filter(isCompleted).length;
   const live=items.filter(f=>f.confirmed).length;
-  const waiting=items.length-upcoming-live;
+  const waiting=items.length-upcoming-live-completed;
   const counts=['Предстоит · '+upcoming];
   if(live||filters.period==='live')counts.push('В игре · '+live);
   if(waiting)counts.push('Ждём статус · '+waiting);
+  if(completed)counts.push('Завершились · '+completed);
   count.textContent=(filters.period==='live'?counts.slice(1):counts).join('   /   ');
  }
  const shortlist=cs2ShortlistMode(),priced=filters.confidence==='cs2-priced',note=$('confidence-note');
@@ -143,18 +146,20 @@ function renderFixtures(){
   $('show-more').hidden=true;
   return;
  }
- const shown=expanded?items:items.slice(0,10);
+ const shown=expanded||filters.period==='today'?items:items.slice(0,10);
  for(const f of shown){
   const button=el('button','fixture'+(f.id===selected?.id?' selected':''));
   button.type='button';button.setAttribute('aria-label','Открыть анализ '+f.a+' против '+f.b);
   const meta=el('div','fixture-top');
   meta.append(el('span','',shortTime(f.date)),badge(f.game==='cs2'?'CS2':'DOTA 2'));
+  if(isCompleted(f))meta.append(badge(f.status==='technical'?'Технический итог':'Завершён'));
   if(f.inPlay)meta.append(badge(f.confirmed?'В игре':'Ждём статус',f.confirmed?'live':'weak'));
   const name=el('div','fixture-name',f.a+'  —  '+f.b);
   const foot=el('div','fixture-foot');
   const label=f.tournament||'Турнир не указан';
   foot.append(el('span','',label.length>48?label.slice(0,45)+'…':label),el('span','',f.format||'Разбор'));
   button.append(meta,name,foot);
+  if(f.winner)button.append(el('div','meta','Победитель · '+f.winner+(f.score?' · '+f.score.join(' : '):'')));
   if(f.confirmation?.length)button.append(el('div','meta','Сопоставлено с '+f.confirmation.join(', ')));
   const saved=forecastFor(f);
   if(saved){
@@ -173,7 +178,7 @@ function renderFixtures(){
   button.addEventListener('click',()=>{selected=f;renderFixtures();renderAnalysis();if(window.matchMedia('(max-width:820px)').matches)$('analysis-panel').scrollIntoView({behavior:'smooth',block:'start'})});
   root.append(button);
  }
- $('show-more').hidden=items.length<=10;
+ $('show-more').hidden=filters.period==='today'||items.length<=10;
  $('show-more').textContent=expanded?'Свернуть':'Показать ещё · '+(items.length-10);
 }
 function compBox(label,value,help=''){const b=el('div','comp-box');b.append(el('small','',label),el('strong','',value));if(help)b.append(el('small','',help));return b}
@@ -332,10 +337,13 @@ function renderAnalysis(){
    f.confirmed?metric+observed+' · '+f.source:'Подтверждение старта или результата ещё не поступило.'));
   root.append(live);
  }
+ if(isCompleted(f))root.append(compBox(f.status==='technical'?'Технический итог':'Итог серии',
+  f.winner?f.winner+(f.score?' · '+f.a+' '+f.score.join(' : ')+' '+f.b:''):'Технический результат',f.resultSource??''));
  drawObservedCs2Lineups(root,f);
  const saved=forecastFor(f);
  const r=assessment(f);
  if(!saved){
+  if(isCompleted(f))return;
   if(r.status==='ok')root.append(errorBlock('Прогноз ещё не записан','Сохранённые предматчевые прогнозы появятся после обновления данных.'));
   else explainMissing(root,r);
   return;
@@ -450,7 +458,10 @@ async function load(){
  if(researchResult.status==='fulfilled')research=researchResult.value;
  if(pariScreenshotsResult.status==='fulfilled'&&pariScreenshotsResult.value?.schemaVersion===1&&Array.isArray(pariScreenshotsResult.value.quotes))pariScreenshots=pariScreenshotsResult.value.quotes;
  assessments.clear();
- playing=inPlayFixtures(fixtures,journal,matches,Date.now());
+ const now=Date.now();
+ finished=completedToday(fixtures,journal,matches,now);
+ const finishedIds=new Set(finished.map(f=>f.id));
+ playing=inPlayFixtures(fixtures,journal,matches,now).filter(f=>!finishedIds.has(f.id));
  syncTournaments();
  renderSources();
  const available=activeFixtures();
@@ -463,7 +474,7 @@ $('show-more').onclick=()=>{expanded=!expanded;renderFixtures()};
 $('refresh').onclick=load;
 function syncTournaments(){
  const select=$('tournament');
- const names=[...new Set([...fixtures,...playing].filter(f=>filters.game==='all'||f.game===filters.game).map(f=>f.tournament).filter(Boolean))].sort();
+ const names=[...new Set([...fixtures,...playing,...finished].filter(f=>filters.game==='all'||f.game===filters.game).map(f=>f.tournament).filter(Boolean))].sort();
  select.replaceChildren(new Option('Все турниры','all'),...names.map(name=>new Option(name,name)));
  if(!names.includes(filters.tournament))filters.tournament='all';
  select.value=filters.tournament;
