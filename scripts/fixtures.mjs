@@ -163,7 +163,8 @@ for(const [index,entry] of recent.entries()){
  else console.warn(key,entry.reason?.message);
 }
 const receivedAt=new Date().toISOString();
-const mergedHistory=mergeArchive(archive,latest.map(row=>({...row,resultObservedAt:receivedAt})));
+const earlierResults=Array.isArray(previous?.completed)?previous.completed:[];
+const mergedHistory=mergeArchive(archive,[...earlierResults,...latest.map(row=>({...row,resultObservedAt:receivedAt}))]);
 if(mergedHistory.report.conflicts)console.warn('Match source conflicts:',mergedHistory.report.conflicts);
 const history=mergedHistory.archive.matches;
 const finished=[...results,...latest.filter(row=>row.discipline==='cs2').map(row=>({...row,status:'finished'}))];
