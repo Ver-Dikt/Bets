@@ -67,18 +67,47 @@ export function evaluateFrozenWinners(data, bundle) {
   }));
 }
 
+export function evaluateCitoHoldout(data, bundle, cito) {
+  const cutoff = bundle.games.cs2?.availableAfter;
+  const rows = [];
+  let conflicting = 0;
+  let unmatchedTeams = 0;
+  for (const row of data.games.cs2 ?? []) {
+    if (!(Date.parse(row.date) > cutoff)) continue;
+    const external = cito.series[row.id];
+    if (!external?.winnerTeamId) continue;
+    const ids = row.teams?.map(id => /^bo3:([1-9]\d*)$/.exec(id)?.[1]);
+    if (ids?.length !== 2 || !ids.every(id => external.teamIds.includes(id)) || ids[0] === ids[1]) {
+      unmatchedTeams++;
+      continue;
+    }
+    const actual = Number(ids[0] === external.winnerTeamId);
+    if (actual !== row.actual) {
+      conflicting++;
+      continue;
+    }
+    rows.push({...row, actual});
+  }
+  return {
+    resultSource: cito.source, conflicting, unmatchedTeams,
+    ...evaluateFrozenWinners({...data, games: {cs2: rows}}, bundle).cs2
+  };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [dataPath, bundlePath] = process.argv.slice(2);
+  const [dataPath, bundlePath, citoPath] = process.argv.slice(2);
   if (!dataPath || !bundlePath) {
-    throw Error('Usage: node scripts/research-holdout.mjs <research-data.json> <frozen-bundle.json>');
+    throw Error('Usage: node scripts/research-holdout.mjs <research-data.json> <frozen-bundle.json> [cito-vetoes.json]');
   }
   const [input, frozen] = await Promise.all([dataPath, bundlePath].map(path => readFile(path)));
   const data = JSON.parse(input);
   const bundle = JSON.parse(frozen);
   const sha256 = value => createHash('sha256').update(value).digest('hex');
+  const cito = citoPath ? await readFile(citoPath) : null;
   console.log(JSON.stringify({
     method: 'Frozen bundle, strictly later chronologically replayed series, common sample, no refitting',
     version: bundle.version, dataSha256: sha256(input), bundleSha256: sha256(frozen),
-    games: evaluateFrozenWinners(data, bundle)
+    games: evaluateFrozenWinners(data, bundle),
+    ...(cito && {citoSha256: sha256(cito), citoCs2: evaluateCitoHoldout(data, bundle, JSON.parse(cito))})
   }, null, 2));
 }
