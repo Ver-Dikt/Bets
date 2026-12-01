@@ -459,9 +459,13 @@ async function load(){
  if(pariScreenshotsResult.status==='fulfilled'&&pariScreenshotsResult.value?.schemaVersion===1&&Array.isArray(pariScreenshotsResult.value.quotes))pariScreenshots=pariScreenshotsResult.value.quotes;
  assessments.clear();
  const now=Date.now();
- finished=completedToday(fixtures,journal,matches,now);
+ const freshResults=Array.isArray(fixtureStatus?.completed)?fixtureStatus.completed:[];
+ const recentResults=new Map(matches.map(row=>[row.id,row]));
+ for(const row of freshResults)if(row?.id)recentResults.set(row.id,row);
+ const scheduleResults=[...recentResults.values()];
+ finished=completedToday(fixtures,journal,scheduleResults,now);
  const finishedIds=new Set(finished.map(f=>f.id));
- playing=inPlayFixtures(fixtures,journal,matches,now).filter(f=>!finishedIds.has(f.id));
+ playing=inPlayFixtures(fixtures,journal,scheduleResults,now).filter(f=>!finishedIds.has(f.id));
  syncTournaments();
  renderSources();
  const available=activeFixtures();
