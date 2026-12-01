@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09121f">
-<meta name="description" content="BETS Intelligence — матчи CS2 и Dota 2, исследовательская статистика, объясняемые прогнозы и контроль качества данных.">
+<meta name="description" content="BETS Intelligence — матчи CS2, исследовательская статистика, объясняемые прогнозы и контроль качества данных.">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>BETS · Esports Intelligence</title>
@@ -92,10 +92,10 @@ details p{color:#92a9bf;font-size:12px;line-height:1.6}details h3{font-size:13px
 <body><div class="shell">
 <header class="top">
  <div class="brand"><div class="logo">BETS<span style="color:#58c1a7">.</span></div><div class="brand-sub">Esports<br>Intelligence</div></div>
- <div class="top-right"><small>CS2 / DOTA 2</small><span class="chip">RESEARCH MODE</span></div>
+ <div class="top-right"><small>CS2</small><span class="chip">RESEARCH MODE</span></div>
 </header>
 <main>
-<section class="hero"><div><h1>Матчи и аналитика</h1><p>Расписание, вероятности и проверка прогнозов по CS2 и Dota 2.</p></div></section>
+<section class="hero"><div><h1>Матчи и аналитика</h1><p>Расписание, вероятности и проверка прогнозов по CS2.</p></div></section>
 <nav class="tabs section-nav" aria-label="Разделы">
  <button class="tab active" data-view="today">Матчи</button>
  <button class="tab" data-view="daily">Итоги</button>
@@ -105,14 +105,14 @@ details p{color:#92a9bf;font-size:12px;line-height:1.6}details h3{font-size:13px
 <div class="content" id="workspace-matches">
  <section class="left">
   <div class="panel"><div class="panel-heading"><h2>Расписание матчей</h2><span class="pill" id="fixture-update">Проверка источников</span></div>
-   <div class="tabs" aria-label="Фильтр дисциплины"><button class="tab active" data-game="all">Все</button><button class="tab" data-game="cs2">CS2</button><button class="tab" data-game="dota">Dota 2</button><button class="tab" id="refresh" title="Проверить последний опубликованный снимок">↻</button></div>
+   <div class="tabs" aria-label="Фильтр дисциплины"><button class="tab active" data-game="all">Все</button><button class="tab" data-game="cs2">CS2</button><button class="tab" id="refresh" title="Проверить последний опубликованный снимок">↻</button></div>
    <div class="filter-grid" id="prematch-filters">
      <label>Период<select id="period"><option value="today">Сегодня</option><option value="live">В игре</option><option value="tomorrow">Завтра</option><option value="all">Все предстоящие</option></select></label>
      <label>Турнир<select id="tournament"><option value="all">Все турниры</option></select></label>
      <label>Прогноз<select id="prematch-confidence"><option value="recorded">С оценкой модели</option><option value="picked">С выбором победителя</option><option value="all">Всё расписание</option><option value="cs2-expanded">CS2 · основной + резервный</option><option value="cs2-agreement">CS2 · обе модели от 55%</option><option value="cs2-shortlist">CS2 · от 70%</option><option value="cs2-agreement70">CS2 · обе модели от 70%</option><option value="cs2-priced">CS2 · от 70% + цена</option></select></label>
    </div>
    <p id="confidence-note" class="muted" hidden></p>
-   <div class="source-row"><span id="cs2-source">CS2: проверка…</span><span id="dota-source">Dota: проверка…</span></div>
+   <div class="source-row"><span id="cs2-source">CS2: проверка…</span></div>
    <p id="schedule-count" class="muted" aria-live="polite" hidden></p>
    <div id="source-warning"></div>
    <div id="fixture-list" aria-live="polite"><div class="empty">Получаю реальные матчи из последнего опубликованного снимка…</div></div>
@@ -125,5 +125,5 @@ details p{color:#92a9bf;font-size:12px;line-height:1.6}details h3{font-size:13px
   </div>
  </section>
 </div>
-<div class="footer">Источники: <a href="https://bo3.gg" target="_blank" rel="noopener noreferrer">bo3.gg</a>, <a href="https://www.opendota.com" target="_blank" rel="noopener noreferrer">OpenDota</a>, <a href="https://dota.haglund.dev" target="_blank" rel="noopener noreferrer">Dota schedule</a>. Это аналитический эксперимент, не подтверждённая прибыльная стратегия. Расписание показано по Москве (UTC+3).</div>
+<div class="footer">Источники: <a href="https://bo3.gg" target="_blank" rel="noopener noreferrer">bo3.gg</a>. Это аналитический эксперимент, не подтверждённая прибыльная стратегия. Расписание показано по Москве (UTC+3).</div>
 </main></div><script type="module" src="./main.js"></script></body></html>
