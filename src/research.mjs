@@ -236,7 +236,7 @@ export function replayResearch(matches, csMaps, game) {
     const start = Date.parse(row.date);
     runner.advance(start);
     return {...runner.evaluate(row, start), id: row.id, date: row.date, format: row.format,
-      available: times(row), actual: Number(row.winner === row.a), maps: observedMaps(row)};
+      teams: [row.a, row.b], available: times(row), actual: Number(row.winner === row.a), maps: observedMaps(row)};
   });
 }
 
