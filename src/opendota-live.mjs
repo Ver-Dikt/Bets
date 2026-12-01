@@ -11,7 +11,7 @@ export function parseDotaLive(rows, fetchedAt){
   const eventId=String(row.match_id??''), seriesId=String(row.series_id??'');
   const a=name(row.team_name_radiant),b=name(row.team_name_dire);
   const started=time(row.activate_time), observed=time(row.last_update_time);
-  if(!/^[1-9]\d+$/.test(eventId)||!(row.league_id>0)||!(row.team_id_radiant>0)||!(row.team_id_dire>0)||
+  if(!/^[1-9]\d*$/.test(eventId)||!(row.league_id>0)||!(row.team_id_radiant>0)||!(row.team_id_dire>0)||
      !a||!b||a===b||!Number.isFinite(observed)||observed>latest+60000||latest-observed>12*60000||
      !Number.isFinite(started)||started<=0||started>observed||row.deactivate_time>0)return [];
   const number=value=>Number.isFinite(value)?value:null;
