@@ -92,10 +92,10 @@ export function apiSportResearchCoverage(payload){
  return coverage;
 }
 
-export async function externalBoards(fetchedAt,{oddsLinkKey,apiSportKey,poll=true,previous={},request=requestBoard,now=Date.now}){
+export async function externalBoards(fetchedAt,{oddsLinkKey,apiSportKey,poll=true,previous={},request=requestBoard,now=Date.now,games=['cs2','dota']}){
  const queries=[
   ['oddslink','OddsLink',oddsLinkKey,async()=>{
-   const results=await Promise.allSettled([['cs2','cs2'],['dota2','dota']].map(async ([sport,game])=>{
+   const results=await Promise.allSettled([['cs2','cs2'],['dota2','dota']].filter(([,game])=>games.includes(game)).map(async ([sport,game])=>{
     const payload=await request('https://oddslink.app/v1/sports/'+sport+'/odds?markets=h2h&oddsFormat=decimal','X-API-Key',oddsLinkKey);
     return oddsLinkLines(payload,game,now());
    }));
@@ -107,7 +107,7 @@ export async function externalBoards(fetchedAt,{oddsLinkKey,apiSportKey,poll=tru
    url.search=new URLSearchParams({date:fetchedAt.slice(0,10),status:'notstarted',with_bk_odds:'true',bookmaker_ids:'pari'});
    const payload=await request(url.toString(),'Authorization',apiSportKey);
    const coverage={};
-   const lines=apiSportLines(payload,now(),coverage);
+   const lines=apiSportLines(payload,now(),coverage).filter(row=>row.game===null||games.includes(row.game));
    const day=new Date(Date.parse(fetchedAt)-86400000).toISOString().slice(0,10);
    let research=previous.apiSport?.research;
    if(research?.day!==day){
