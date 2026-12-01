@@ -1,3 +1,4 @@
+import {confidenceBands} from '../scripts/research-paired-winners.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {initialGlicko, updateGlicko, updateTrueSkill, initialSkill} from '../src/ratings.mjs';
@@ -161,4 +162,11 @@ test('frozen winner audit uses strictly later eligible series and common denomin
  assert.equal(cs2.metrics.ratingBlend.correct,1);
  assert.equal(cs2.metrics.hybridBlend.correct,1);
  assert.throws(()=>evaluateFrozenWinners({...data,games:{cs2:[...rows,rows[2]]}},bundle),/Duplicate holdout series/);
+});
+
+test('confidence bands keep distinct denominators and separate equal chances from picks', () => {
+ const bands=confidenceBands([{p:.5,actual:1},{p:.52,actual:1},{p:.55,actual:0},
+  {p:.61,actual:1},{p:.73,actual:1},{p:.25,actual:0}]);
+ assert.deepEqual(bands.map(({n,decided,hits})=>[n,decided,hits]),[[2,1,1],[1,1,0],[1,1,1],[2,2,2]]);
+ assert.equal(confidenceBands([]).every(band=>band.n===0&&band.expected===null),true);
 });
