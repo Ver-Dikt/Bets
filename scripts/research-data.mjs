@@ -10,7 +10,8 @@ const [archive, mapArchive, recovered,year] = await Promise.all([
 ]);
 const {matches} = await researchArchive(JSON.parse(archive));
 const maps = JSON.parse(mapArchive).matches;
-const games = Object.fromEntries(['cs2', 'dota'].map(game => [game, replayResearch(matches, maps, game)]));
+const disciplines = process.argv.includes('--cs2-only') ? ['cs2'] : ['cs2', 'dota'];
+const games = Object.fromEntries(disciplines.map(game => [game, replayResearch(matches, maps, game)]));
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const data = {schemaVersion: 1, inputs: {matches: sha256(archive), maps: sha256(mapArchive), recovered: sha256(recovered),year:sha256(year)}, featureNames, modelNames, games};
 await writeFile(process.argv[2] ?? 'data/tmp/research-data.json', JSON.stringify(data) + '\n');
