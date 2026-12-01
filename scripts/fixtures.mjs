@@ -4,8 +4,9 @@
 import {fetchJson,fetchCsDay,sleep} from '../src/collect.mjs';
 import {enrichRosters} from '../src/rosters.mjs';
 import {agendaFixtures} from '../src/esportagenda.mjs';
+import {fetchDotaLive} from '../src/opendota-live.mjs';
 import {pandaFixtures} from '../src/pandascore.mjs';
-import {auditResult,csResultsById,faceitResults,latestUnresolved} from '../src/result-sources.mjs';
+import {auditResult,csResultsById,faceitResults,latestUnresolved,recentDotaResults} from '../src/result-sources.mjs';
 import {readJournal, updateJournal} from './journal.mjs';
 import {projectResearch} from '../src/research-inference.mjs';
 import {researchArchive} from './research-archive.mjs';
@@ -13,7 +14,7 @@ import {randomUUID} from 'node:crypto';
 import {readArchive,mergeArchive} from '../src/archive.mjs';
 import {loadPari, joinPari, sameTeams} from '../src/pari.mjs';
 import {attachExternalPrices,externalBoards} from '../src/bookmaker-feeds.mjs';
-import {normalizeCSFixtures,mergeFixtures} from '../src/fixtures.mjs';
+import {normalizeCSFixtures,normalizeDotaFixtures,mergeFixtures} from '../src/fixtures.mjs';
 import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 
@@ -23,7 +24,8 @@ try{previous=JSON.parse(await readFile(dest,'utf8'))}catch{}
 const fetchedAt=new Date().toISOString();
 const feeds=[],errors=[],status={};
 const config=[
- {key:'cs2',source:'bo3.gg (unofficial)',url:'https://api.bo3.gg/api/v1/matches?scope=widget-matches&page%5Boffset%5D=0&page%5Blimit%5D=100&sort=start_date&filter%5Bmatches.status%5D%5Bin%5D=upcoming%2Ccurrent&filter%5Bmatches.discipline_id%5D%5Beq%5D=1&with=teams%2Ctournament%2Cgames%2Cstreams',parser:normalizeCSFixtures}
+ {key:'cs2',source:'bo3.gg (unofficial)',url:'https://api.bo3.gg/api/v1/matches?scope=widget-matches&page%5Boffset%5D=0&page%5Blimit%5D=100&sort=start_date&filter%5Bmatches.status%5D%5Bin%5D=upcoming%2Ccurrent&filter%5Bmatches.discipline_id%5D%5Beq%5D=1&with=teams%2Ctournament%2Cgames%2Cstreams',parser:normalizeCSFixtures},
+ {key:'dota',source:'dota.haglund.dev (Liquipedia schedule)',url:'https://dota.haglund.dev/v1/matches',parser:normalizeDotaFixtures}
 ];
 for(const src of config){
  try{
@@ -50,18 +52,25 @@ for(const src of config){
   feeds.push(last.filter(row=>Date.parse(row.date)>Date.now()&&Date.now()-Date.parse(row.fetchedAt)<4*3600000));
  }
 }
-const agenda=await Promise.allSettled(['cs2'].map(game=>agendaFixtures(game,fetchedAt)));
+try{
+ const live=await fetchDotaLive(new Date().toISOString());
+ feeds.push(live);
+ status['opendota-live']={ok:true,source:'OpenDota Live',checkedAt:fetchedAt,fixtures:live.length};
+}catch{
+ status['opendota-live']={ok:false,source:'OpenDota Live',checkedAt:fetchedAt,error:'Источник недоступен'};
+}
+const agenda=await Promise.allSettled(['cs2','dota'].map(game=>agendaFixtures(game,fetchedAt)));
 for(const [index,entry] of agenda.entries()){
- const key='agenda-'+['cs2'][index];
+ const key='agenda-'+['cs2','dota'][index];
  if(entry.status==='fulfilled'){
   feeds.push(entry.value);
   status[key]={ok:true,source:'Esport Agenda · '+key.slice(7),checkedAt:fetchedAt,fixtures:entry.value.length};
  }else status[key]={ok:false,source:'Esport Agenda · '+key.slice(7),checkedAt:fetchedAt,error:'Расписание недоступно'};
 }
 const results=[];
-const optional=await Promise.allSettled(['cs2'].map(game=>pandaFixtures(game,fetchedAt)));
+const optional=await Promise.allSettled(['cs2','dota'].map(game=>pandaFixtures(game,fetchedAt)));
 for(const [index,entry] of optional.entries()){
- const key='panda-'+['cs2'][index];
+ const key='panda-'+['cs2','dota'][index];
  if(entry.status==='rejected'){
   status[key]={ok:false,source:'PandaScore',checkedAt:fetchedAt,error:'Недоступен или не покрывает запрошенный матч'};
  }else if(entry.value){
@@ -76,7 +85,7 @@ for(const [index,entry] of optional.entries()){
 }
 const pari=await loadPari({fetchedAt});
 status.pari=pari.source;
-const merged=mergeFixtures(...feeds).filter(row=>row.game==='cs2');
+const merged=mergeFixtures(...feeds);
 const secondary=merged.filter(row=>row.source==='Esport Agenda'||row.source==='PandaScore');
 const excluded=new Set();
 for(const item of secondary){
@@ -130,7 +139,7 @@ const mapInsights=await optionalJson('data/public/map-insights.json');
 const report=await optionalJson('data/private/report.json');
 const research=await optionalJson('data/private/research-models.json');
 const maps=await optionalJson('data/private/maps.json');
-const tracked=latestUnresolved(before.events,Date.now()).filter(row=>row.game==='cs2'||row.discipline==='cs2'||String(row.fixtureId).startsWith('bo3-')||String(row.fixtureId).startsWith('agenda-cs2-'));
+const tracked=latestUnresolved(before.events,Date.now());
 const recent=await Promise.allSettled([
  (async()=>{
   const current=await fetchCsDay(fetchedAt.slice(0,10),{retries:1});
@@ -139,12 +148,13 @@ const recent=await Promise.allSettled([
   const previous=await fetchCsDay(prior,{retries:0}).catch(error=>{console.warn('Previous CS2 results:',error.message);return []});
   return [...previous,...current];
  })(),
+ recentDotaResults(tracked),
  csResultsById(tracked)
 ]);
 const latest=[];
 for(const [index,entry] of recent.entries()){
- const key=['cs2-results','cs2-results-by-id'][index];
- status[key]={ok:entry.status==='fulfilled',checkedAt:new Date().toISOString(),source:'bo3.gg'};
+ const key=['cs2-results','dota-results','cs2-results-by-id'][index];
+ status[key]={ok:entry.status==='fulfilled',checkedAt:new Date().toISOString(),source:index===1?'OpenDota':'bo3.gg'};
  if(entry.status==='fulfilled')latest.push(...entry.value);
  else console.warn(key,entry.reason?.message);
 }
