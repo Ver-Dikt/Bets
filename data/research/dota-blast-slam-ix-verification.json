@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "source": "BLAST tournament organizer",
+  "url": "https://blast.tv/dota/tournaments/blast-slam-ix/match",
+  "tournament": "BLAST SLAM IX",
+  "series": {
+    "od-series-1172336": {
+      "day": "2026-11-24",
+      "names": [
+        "Aurora Gaming",
+        "OG"
+      ],
+      "wins": [
+        2,
+        1
+      ]
+    },
+    "od-series-1172828": {
+      "day": "2026-11-26",
+      "names": [
+        "GamerLegion",
+        "Aurora Gaming"
+      ],
+      "wins": [
+        2,
+        0
+      ]
+    },
+    "od-series-1172853": {
+      "day": "2026-11-26",
+      "names": [
+        "1win",
+        "Team Liquid"
+      ],
+      "wins": [
+        0,
+        2
+      ]
+    },
+    "od-series-1172953": {
+      "day": "2026-11-26",
+      "names": [
+        "Team Yandex",
+        "GamerLegion"
+      ],
+      "wins": [
+        2,
+        0
+      ]
+    },
+    "od-series-1173168": {
+      "day": "2026-11-27",
+      "names": [
+        "Team Liquid",
+        "PARIVISION"
+      ],
+      "wins": [
+        2,
+        1
+      ]
+    },
+    "od-series-1173230": {
+      "day": "2026-11-27",
+      "names": [
+        "GamerLegion",
+        "1win"
+      ],
+      "wins": [
+        0,
+        2
+      ]
+    },
+    "od-series-1173295": {
+      "day": "2026-11-27",
+      "names": [
+        "Aurora Gaming",
+        "PARIVISION"
+      ],
+      "wins": [
+        1,
+        2
+      ]
+    },
+    "od-series-1173584": {
+      "day": "2026-11-28",
+      "names": [
+        "Team Liquid",
+        "Team Yandex"
+      ],
+      "wins": [
+        2,
+        0
+      ]
+    },
+    "od-series-1173700": {
+      "day": "2026-11-28",
+      "names": [
+        "1win",
+        "PARIVISION"
+      ],
+      "wins": [
+        2,
+        0
+      ]
+    },
+    "od-series-1174034": {
+      "day": "2026-11-29",
+      "names": [
+        "1win",
+        "Team Yandex"
+      ],
+      "wins": [
+        1,
+        2
+      ]
+    },
+    "od-series-1174261": {
+      "day": "2026-11-29",
+      "names": [
+        "Team Yandex",
+        "Team Liquid"
+      ],
+      "wins": [
+        2,
+        3
+      ]
+    }
+  }
+}
