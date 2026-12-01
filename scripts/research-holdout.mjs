@@ -94,20 +94,50 @@ export function evaluateCitoHoldout(data, bundle, cito) {
   };
 }
 
+export function evaluateBlastHoldout(data, bundle, blast) {
+  const cutoff=bundle.games.dota?.availableAfter;
+  const rows=[];
+  let conflicting=0;
+  let unmatched=0;
+  for (const row of data.games.dota ?? []) {
+    if (!(Date.parse(row.date)>cutoff) || !row.eligible) continue;
+    const final=blast.series[row.id];
+    if (!final || row.tournament!==blast.tournament || row.date.slice(0,10)!==final.day ||
+        !row.names?.every((name,index)=>name===final.names[index]) || row.names.length!==2) {
+      unmatched++;
+      continue;
+    }
+    const [a,b]=final.wins;
+    const target=(Number(row.format.slice(2))+1)/2;
+    if (![a,b].every(Number.isSafeInteger) || a<0 || b<0 || Math.max(a,b)!==target ||
+        a===b || row.maps!==a+b || row.actual!==Number(a>b)) {
+      conflicting++;
+      continue;
+    }
+    rows.push({...row,actual:Number(a>b)});
+  }
+  return {
+    resultSource:blast.source, conflicting, unmatched,
+    ...evaluateFrozenWinners({...data,games:{dota:rows}},bundle).dota
+  };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [dataPath, bundlePath, citoPath] = process.argv.slice(2);
+  const [dataPath, bundlePath, citoPath, blastPath] = process.argv.slice(2);
   if (!dataPath || !bundlePath) {
-    throw Error('Usage: node scripts/research-holdout.mjs <research-data.json> <frozen-bundle.json> [cito-vetoes.json]');
+    throw Error('Usage: node scripts/research-holdout.mjs <research-data.json> <frozen-bundle.json> [cito-vetoes.json] [blast-verification.json]');
   }
   const [input, frozen] = await Promise.all([dataPath, bundlePath].map(path => readFile(path)));
   const data = JSON.parse(input);
   const bundle = JSON.parse(frozen);
   const sha256 = value => createHash('sha256').update(value).digest('hex');
   const cito = citoPath ? await readFile(citoPath) : null;
+  const blast = blastPath ? await readFile(blastPath) : null;
   console.log(JSON.stringify({
     method: 'Frozen bundle, strictly later chronologically replayed series, common sample, no refitting',
     version: bundle.version, dataSha256: sha256(input), bundleSha256: sha256(frozen),
     games: evaluateFrozenWinners(data, bundle),
-    ...(cito && {citoSha256: sha256(cito), citoCs2: evaluateCitoHoldout(data, bundle, JSON.parse(cito))})
+    ...(cito && {citoSha256: sha256(cito), citoCs2: evaluateCitoHoldout(data, bundle, JSON.parse(cito))}),
+    ...(blast && {blastSha256: sha256(blast), blastDota: evaluateBlastHoldout(data,bundle,JSON.parse(blast))})
   }, null, 2));
 }

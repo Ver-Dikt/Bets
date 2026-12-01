@@ -1,6 +1,7 @@
 import {dailyRows,tally,reviewPeriod,totalTally,errorReview,compareJournalWinners,
  confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,forecastPrice,pricedResults,
  qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections} from './daily.mjs';
+import {fetchDotaLive} from './opendota-live.mjs';
 import {analyzeFixture,probabilitySteps} from './analysis.mjs';
 const modelNames={
  dynamicElo:'Dynamic Elo',glicko2:'Glicko-2',trueSkill:'TrueSkill',bradleyTerry:'Bradley–Terry',
@@ -20,7 +21,7 @@ const asNum=x=>x==null?'—':Number(x).toFixed(1);
 let matches=[],fixtures=[],journal=[],pariScreenshots=[],report=null,research=null,mapInsights=null,filters={game:'all',view:(['#brief','#daily'].includes(location.hash)||new URLSearchParams(location.search).has('selection'))?'daily':'today',period:'today',tournament:'all',confidence:'all'},selected=null,expanded=false,loading=false,fixtureStatus=null;
 const assessments=new Map();
 const published=new Map();
-let playing=[],finished=[];
+let playing=[],finished=[],scheduleResults=[],directDota=null,directCheckedAt=null,liveLoading=false;
 const cs2ShortlistMode=()=>['cs2-shortlist','cs2-priced'].includes(filters.confidence);
 const agreementThreshold=()=>({ 'cs2-agreement':.55, 'cs2-agreement70':.70 })[filters.confidence];
 const expandedCs2Mode=()=>filters.confidence==='cs2-expanded';
@@ -88,7 +89,7 @@ const isCompleted=f=>f.status==='finished'||f.status==='technical';
 function badge(text,cls=''){return el('span','tag'+(cls?' '+cls:''),text)}
 function renderSources(){
  $('cs2-source').textContent=sourceText('cs2');
- $('dota-source').textContent=sourceText('dota');
+ $('dota-source').textContent=sourceText('dota')+(directDota===null?'':' · Live '+directDota.length+' · '+shortTime(directCheckedAt));
  const root=$('source-warning');root.replaceChildren();
  if(!fixtureStatus){root.append(el('div','source-warning','Нет опубликованного снимка расписания. Придумывать матчи нельзя.'));return}
  const broken=Object.entries(fixtureStatus.sources||{}).filter(([game,v])=>['cs2','dota'].includes(game)&&!v?.ok);
@@ -462,10 +463,9 @@ async function load(){
  const freshResults=Array.isArray(fixtureStatus?.completed)?fixtureStatus.completed:[];
  const recentResults=new Map(matches.map(row=>[row.id,row]));
  for(const row of freshResults)if(row?.id)recentResults.set(row.id,row);
- const scheduleResults=[...recentResults.values()];
+ scheduleResults=[...recentResults.values()];
  finished=completedToday(fixtures,journal,scheduleResults,now);
- const finishedIds=new Set(finished.map(f=>f.id));
- playing=inPlayFixtures(fixtures,journal,scheduleResults,now).filter(f=>!finishedIds.has(f.id));
+ refreshPlaying(now);
  syncTournaments();
  renderSources();
  const available=activeFixtures();
@@ -475,7 +475,32 @@ async function load(){
  renderFixtures();renderAnalysis();renderWorkspace();loading=false;
 }
 $('show-more').onclick=()=>{expanded=!expanded;renderFixtures()};
-$('refresh').onclick=load;
+$('refresh').onclick=()=>{load();refreshDotaLive();};
+function refreshPlaying(now){
+ const current=directDota===null?fixtures:[...fixtures.filter(f=>f.source!=='OpenDota Live'),...directDota];
+ const finishedIds=new Set(finished.map(f=>f.id));
+ playing=inPlayFixtures(current,journal,scheduleResults,now).filter(f=>!finishedIds.has(f.id));
+}
+async function refreshDotaLive(){
+ if(liveLoading||document.visibilityState!=='visible'||filters.view==='daily'||filters.game==='cs2'||
+    !['today','live'].includes(filters.period))return;
+ liveLoading=true;
+ const checked=new Date().toISOString();
+ try{
+  directDota=await fetchDotaLive(checked);
+  directCheckedAt=checked;
+ }catch{
+  directDota=null;
+  directCheckedAt=null;
+ }finally{liveLoading=false}
+ if(filters.view==='daily')return;
+ refreshPlaying(Date.now());
+ renderSources();
+ const choices=activeFixtures();
+ selected=choices.find(f=>f.id===selected?.id)??choices[0]??null;
+ renderFixtures();renderAnalysis();
+}
+
 function syncTournaments(){
  const select=$('tournament');
  const names=[...new Set([...fixtures,...playing,...finished].filter(f=>filters.game==='all'||f.game===filters.game).map(f=>f.tournament).filter(Boolean))].sort();
@@ -759,7 +784,7 @@ for(const btn of document.querySelectorAll('[data-view]'))btn.onclick=()=>{
  history.replaceState(null,'',url);
  updateFilters();
 };
-for(const key of ['period','tournament'])$(key).onchange=()=>{filters[key]=$(key).value;updateFilters()};
+for(const key of ['period','tournament'])$(key).onchange=()=>{filters[key]=$(key).value;updateFilters();if(key==='period')refreshDotaLive()};
 function setDiscipline(game){
  filters.game=game;
  syncTournaments();
@@ -775,9 +800,10 @@ for(const btn of document.querySelectorAll('[data-game]'))btn.onclick=()=>{
   $('prematch-confidence').value='recorded';
  }
  setDiscipline(btn.dataset.game);
- updateFilters();
+ updateFilters();refreshDotaLive();
 };
 load();
+refreshDotaLive();
 let pwaRegistration;
 function refreshVisible(){
  if(document.visibilityState!=='visible')return;
@@ -785,6 +811,7 @@ function refreshVisible(){
  pwaRegistration?.update().catch(()=>{});
 }
 setInterval(refreshVisible,120000);
+setInterval(refreshDotaLive,60000);
 if('serviceWorker' in navigator){
  const workers=navigator.serviceWorker;
  let hadController=Boolean(workers.controller);
@@ -795,6 +822,6 @@ if('serviceWorker' in navigator){
  window.addEventListener('load',async()=>{
   try{pwaRegistration=await workers.register('./sw.js',{scope:'./',updateViaCache:'none'})}catch{}
  });
- document.addEventListener('visibilitychange',refreshVisible);
- window.addEventListener('online',refreshVisible);
+ document.addEventListener('visibilitychange',()=>{refreshVisible();refreshDotaLive();});
+ window.addEventListener('online',()=>{refreshVisible();refreshDotaLive();});
 }

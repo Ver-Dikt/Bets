@@ -72,3 +72,22 @@ OpenDota Live rows expire in the app after 12 minutes from their provider observ
 ## Moscow-day match schedule
 
 The default schedule displays every available fixture for today and confirmed series finals. The collector looks up recently started CS2 matches by match ID even when no forecast existed and retains verified results across provider interruptions. The pages distinguish a confirmed finish, a live observation and a match awaiting a status update. The collector and Pages still publish snapshots, so updates may lag the source.
+
+## Paired LightGBM and control comparison
+
+The [December 1 run](https://github.com/Ver-Dikt/Bets/actions/runs/46623391786) evaluated fixed formulas on two cohorts. The after-freeze replay has 139 eligible CS2 series and the historical control. The journal cohort has 134 common CS2 series with a timestamped forecast before kickoff, a verified winner, and the same published model version. Its control includes the adjustments actually used in the app. The cohorts overlap and results are exploratory.
+
+| Model or variant | Replay hits / 139 | Replay Brier | Journal hits / 134 | Journal Brier | Journal log loss |
+|---|---:|---:|---:|---:|---:|
+| LightGBM | 83 | 0.24623 | 77 | 0.24927 | 0.69356 |
+| Control | 80 | 0.24048 | 83 | 0.23770 | 0.66765 |
+| LightGBM with 25% control | 79 | 0.24261 | 80 | 0.24418 | 0.68211 |
+| Half LightGBM, half control | 77 | 0.24044 | 77 | 0.24055 | 0.67409 |
+| LightGBM, 25% shrinkage toward 50% | 83 | 0.24403 | 77 | 0.24626 | 0.68605 |
+| Control with 25% Glicko-2 | 81 | 0.23880 | 81 | 0.23689 | 0.66603 |
+
+On the journal cohort, the day-cluster bootstrap 95% interval for the Brier difference of Control with 25% Glicko-2 versus Control was −0.00395 to +0.00261. Smaller Brier and log loss are better and favor well-calibrated probabilities. A hit means the higher-probability side won. LightGBM's 70%+ group had 10 correct of 20 at mean forecast confidence 74.5%; the control's 70%+ group had four correct of four. The research artifact also gives denominators for 50–55%, 55–60% and 60–70%. Keep the live weights until the candidates are tested on a new chronological window.
+
+All 11 eligible after-freeze Dota 2 series came from BLAST SLAM IX. The winner and map-count checks matched the [organizer's published final scores](https://blast.tv/dota/tournaments/blast-slam-ix/match) in all 11. The scored Dota cohort now has an external outcome check. It covers one tournament and has limited power for judging model quality.
+
+On GitHub Pages, visible Today and Live views can fetch the public OpenDota feed directly every minute. A successful empty response clears the previous direct Live results. A failed request falls back to fresh published observations. Browser-origin probing verified OpenDota's CORS header; the tested bo3.gg endpoint responded to the server probe but omitted that header. CS2 therefore continues to use published snapshots on Pages.

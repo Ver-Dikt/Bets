@@ -1,5 +1,3 @@
-import {fetchJson} from './collect.mjs';
-
 export function parseDotaLive(rows, fetchedAt){
  if(!Array.isArray(rows))throw Error('Неизвестный формат OpenDota Live');
  const latest=Date.parse(fetchedAt);
@@ -25,6 +23,10 @@ export function parseDotaLive(rows, fetchedAt){
  });
 }
 
-export async function fetchDotaLive(fetchedAt){
- return parseDotaLive(await fetchJson('https://api.opendota.com/api/live',{retries:0}),fetchedAt);
+export async function fetchDotaLive(fetchedAt,request=fetch){
+ const response=await request('https://api.opendota.com/api/live',{
+  headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(12000)
+ });
+ if(!response.ok)throw Error('OpenDota Live HTTP '+response.status);
+ return parseDotaLive(await response.json(),fetchedAt);
 }
