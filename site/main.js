@@ -261,6 +261,39 @@ function drawMapInsight(root,f){
  if(Number.isFinite(record.seriesProbabilityA))root.append(el('div','help','Сценарная оценка MapModel для '+f.a+' — '+pct(record.seriesProbabilityA)+'. Модель может использовать эту оценку при совпадении состава данных и формата серии.'));
  root.append(paragraph('warn',record.caution||'Расчёт карт исследовательский.'));
 }
+function drawObservedCs2Lineups(root, fixture){
+ if(fixture.game!=='cs2'||!research?.cs2Lineups)return;
+ const sample=research.cs2Lineups;
+ const teams=(fixture.providerIds??[]).map(id=>sample.teams[String(id)]);
+ if(!teams.some(Boolean))return;
+ const details=el('details');
+ details.append(el('summary','','История составов и карт CS2'));
+ details.append(paragraph('muted','Архивная выборка. Вход и выход игрока означают отличие между двумя наблюдавшимися пятёрками.'));
+ for(const [index,name] of [fixture.a,fixture.b].entries()){
+  details.append(el('h3','analysis-head',name));
+  const team=teams[index];
+  if(!team){details.append(paragraph('muted','В выборке нет карт команды'));continue}
+  details.append(paragraph('muted','Серий с подтверждённой пятёркой · '+team.series));
+  for(const entry of [...team.lineups].reverse()){
+   const change=entry.joined.length?' Вошли: '+entry.joined.join(', ')+' · Вышли: '+entry.left.join(', '):'';
+   details.append(compBox(entry.first.slice(0,10)+' — '+entry.last.slice(0,10),entry.played+' карт',
+    'ID игроков · '+entry.players.join(', ')+'.'+change));
+  }
+  const stats=el('div','comp-grid');
+  for(const [map,{wins,played}] of Object.entries(team.maps).sort(([a],[b])=>a.localeCompare(b)))
+   stats.append(compBox(map,wins+' / '+played,'Победы / карты с известным составом'));
+  details.append(stats);
+  const individual=el('details');
+  individual.append(el('summary','','Карты и победы по игрокам'));
+  for(const [id,{wins,played}] of Object.entries(team.players))
+   individual.append(compBox('ID '+id,wins+' / '+played,'Победы команды на картах с игроком'));
+  details.append(individual);
+ }
+ const source=el('a','',sample.source);source.href=sample.url;
+ details.append(source);
+ root.append(details);
+}
+
 function renderAnalysis(){
  const root=$('match-detail');root.replaceChildren();
  if(!selected){root.append(errorBlock('Выбери игру из расписания','Подробный разбор сформируется по истории именно этих команд.'));return}
@@ -278,6 +311,7 @@ function renderAnalysis(){
    f.confirmed?metric+observed+' · '+f.source:'Подтверждение старта или результата ещё не поступило.'));
   root.append(live);
  }
+ drawObservedCs2Lineups(root,f);
  const saved=forecastFor(f);
  const r=assessment(f);
  if(!saved){
