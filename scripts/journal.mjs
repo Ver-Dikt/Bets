@@ -109,7 +109,7 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
     const previous=live.get(fixture.id), previousMaps=previous?.mapsPlayed??previous?.score?.reduce((sum,n)=>sum+n,0);
     if(pa===null||(previousMaps!=null&&mapsPlayed<=previousMaps))continue;
     events.push({type:'live',fixtureId:fixture.id,observedAt:recordedAt,source:fixture.source,
-      mapsPlayed,probabilityA:pa,version:'series-state-v2'});
+      mapsPlayed,score:fixture.score,forecastId:base.id,probabilityA:pa,version:'series-state-v2'});
   }
   return appendJournal(before,events.slice(before.events.length));
 }

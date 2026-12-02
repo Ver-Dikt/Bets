@@ -93,7 +93,8 @@ export function compareCs2Forecast(forecast){
  const group=!primary.team||!reference.team?'weak'
   :primary.team!==reference.team?'different'
   :Math.min(primary.probability,reference.probability)>=publishedChoiceThreshold?'agreement':'weak';
- return {primary,reference,group};
+ return {primary,reference,blend:{team:favorite((probabilityA+controlA)/2),
+  probability:Math.max((probabilityA+controlA)/2,1-(probabilityA+controlA)/2)},group};
 }
 
 export function cs2ReservePick(forecast){
@@ -235,6 +236,50 @@ export function pricedResults(rows){
   return price?[{...price,actual}]:[];
  });
  return {all:score(records),positive:score(records.filter(r=>r.expectedReturn>0))};
+}
+
+export function compareCs2Blend(rows){
+ const keys=['primary','control','blend'];
+ const totals=Object.fromEntries(keys.map(key=>[key,{correct:0,decided:0,brier:0}]));
+ let matches=0;
+ for(const {forecast,winner} of verifiedForecastRows(rows,'cs2')){
+  if(!compareCs2Forecast(forecast))continue;
+  const primary=forecast.probabilityA,control=forecast.control.probabilityA;
+  const probabilities=[primary,control,(primary+control)/2];
+  const actual=Number(winner===forecast.a);
+  matches++;
+  for(const [index,key] of keys.entries()){
+   const p=probabilities[index],stat=totals[key];
+   stat.decided+=Number(p!==.5);
+   stat.correct+=Number(p!==.5&&Number(p>.5)===actual);
+   stat.brier+=(p-actual)**2;
+  }
+ }
+ if(matches)for(const stat of Object.values(totals))stat.brier/=matches;
+ return {matches,totals};
+}
+
+export function compareCs2Live(rows,journal){
+ const finished=new Map(verifiedForecastRows(rows,'cs2').filter(({forecast})=>forecast.format==='Bo3')
+  .map(row=>[row.forecast.fixtureId,row]));
+ const seen=new Set(),stats=new Map();
+ for(const event of journal){
+  const row=finished.get(event.fixtureId);
+  if(event.type!=='live'||!row||event.version!=='series-state-v2'||![1,2].includes(event.mapsPlayed)||
+   !Number.isFinite(event.probabilityA)||event.probabilityA<0||event.probabilityA>1||
+   !(Date.parse(event.observedAt)>=Date.parse(row.forecast.kickoff))||
+   (event.forecastId&&event.forecastId!==row.forecast.id))continue;
+  const key=event.fixtureId+':'+event.mapsPlayed;
+  if(seen.has(key))continue;
+  seen.add(key);
+  const stat=stats.get(event.mapsPlayed)??{n:0,live:0,prematch:0};
+  const y=Number(row.winner===row.forecast.a);
+  stat.n++;
+  stat.live+=(event.probabilityA-y)**2;
+  stat.prematch+=(row.forecast.probabilityA-y)**2;
+  stats.set(event.mapsPlayed,stat);
+ }
+ return stats;
 }
 
 export function compareCs2Market(rows,journal=[]){

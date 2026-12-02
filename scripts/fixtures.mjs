@@ -88,8 +88,12 @@ const pollBookmakers=process.env.BETS_POLL_BOOKMAKERS!=='false';
 const boards=await externalBoards(fetchedAt,{oddsLinkKey:process.env.BETS_ODDSLINK_API_KEY,
  apiSportKey:process.env.BETS_API_SPORT_API_KEY,poll:pollBookmakers,previous:previous?.sources,games:['cs2']});
 Object.assign(status,boards.sources);
-const cachedPrices=pollBookmakers?[]:(previous?.fixtures??[]).filter(f=>f.bookPrice?.provider==='OddsLink'
- ?Boolean(process.env.BETS_ODDSLINK_API_KEY):Boolean(process.env.BETS_API_SPORT_API_KEY));
+const cachedPrices=(previous?.fixtures??[]).filter(f=>{
+ const provider=f.bookPrice?.provider;
+ if(provider==='OddsLink')return Boolean(process.env.BETS_ODDSLINK_API_KEY)&&(!pollBookmakers||!boards.sources.oddslink.ok);
+ if(provider==='API-SPORT')return Boolean(process.env.BETS_API_SPORT_API_KEY)&&(!pollBookmakers||!boards.sources.apiSport.ok);
+ return false;
+});
 const pricedFixtures=attachExternalPrices(joined.fixtures,boards.lines,cachedPrices,Date.now());
 const archive=await researchArchive(await readArchive(resolve(process.env.BETS_ARCHIVE_PATH??'data/private/matches.json')));
 async function atomicWrite(file,data){
