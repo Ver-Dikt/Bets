@@ -237,6 +237,28 @@ export function pricedResults(rows){
  return {all:score(records),positive:score(records.filter(r=>r.expectedReturn>0))};
 }
 
+export function compareCs2Market(rows){
+ const totals=Object.fromEntries(['primary','control','market'].map(name=>[name,{correct:0,decided:0,brier:0}]));
+ let matches=0;
+ for(const {forecast,winner} of verifiedForecastRows(rows,'cs2')){
+  const pair=compareCs2Forecast(forecast);
+  const price=forecastPrice(forecast);
+  const [a,b]=forecast.odds??[];
+  if(!pair||!price||![a,b].every(odd=>Number.isFinite(odd)&&odd>1))continue;
+  const actual=Number(winner===forecast.a);
+  const probabilities={primary:forecast.probabilityA,control:forecast.control.probabilityA,market:(1/a)/(1/a+1/b)};
+  matches++;
+  for(const [name,p] of Object.entries(probabilities)){
+   const stat=totals[name];
+   stat.decided+=Number(p!==.5);
+   stat.correct+=Number(p!==.5&&Number(p>.5)===actual);
+   stat.brier+=(p-actual)**2;
+  }
+ }
+ if(matches)for(const stat of Object.values(totals))stat.brier/=matches;
+ return {matches,totals};
+}
+
 export const cs2ConfidenceThreshold=.70;
 
 export function cs2ConfidenceBenchmark(research){

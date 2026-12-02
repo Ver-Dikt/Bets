@@ -1,5 +1,5 @@
 import {dailyRows,tally,reviewPeriod,totalTally,errorReview,compareJournalWinners,
- confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,forecastPrice,pricedResults,
+ confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,forecastPrice,pricedResults,compareCs2Market,
  qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections} from './daily.mjs';
 import {analyzeFixture,probabilitySteps} from './analysis.mjs';
 const modelNames={
@@ -608,9 +608,14 @@ function renderDaily(root){
  format.onchange=()=>{filters.reviewFormat=format.value;renderWorkspace()};
  const reload=el('button','tab','Обновить');reload.type='button';reload.onclick=load;
  const controls=el('div','tabs');controls.append(chooser,period,format,reload);root.append(controls);
- const rows=verifiedForecastRows(dailyRows({day:chooser.value,from:reviewPeriod(chooser.value,Number(period.value)),
-  fixtures:[],journal,matches,now:Date.now()}),'cs2')
-  .filter(({forecast})=>format.value==='all'||forecast.format===format.value);
+ const recordedRows=dailyRows({day:chooser.value,from:reviewPeriod(chooser.value,Number(period.value)),
+  fixtures:[],journal,matches,now:Date.now()}).filter(({forecast})=>forecast?.game==='cs2'&&
+   forecast.probabilityBasis!=='map'&&(format.value==='all'||forecast.format===format.value));
+ const rows=verifiedForecastRows(recordedRows,'cs2');
+ const status=tally(recordedRows);
+ root.append(paragraph('muted','Записано: '+status.total+' · Сверено: '+rows.length+
+  ' · До старта: '+status.upcoming+' · Ждут результата: '+status.pending+
+  (status.technical?' · Технический результат: '+status.technical:'')));
  const picks=rows.filter(({forecast})=>publishedWinnerPick(forecast));
  const t=tally(picks), grid=el('div','comp-grid');
  grid.append(compBox('Сверенные прогнозы победителя',t.total),compBox('Попадания',t.won),compBox('Промахи',t.lost),
@@ -656,6 +661,18 @@ function renderDaily(root){
  const activeWinner=research?.games?.cs2?.winner;
  const activeVersion=activeWinner?.approved&&research.version?activeWinner.selected+'@'+research.version:null;
  const currentModelRows=rows.filter(({forecast})=>forecast.model===activeVersion);
+ const marketComparison=compareCs2Market(currentModelRows);
+ const marketSection=el('details');
+ marketSection.append(el('summary','','CS2 · Лайт, Контролька и рынок'));
+ if(marketComparison.matches){
+  const grid=el('div','comp-grid');
+  for(const [key,label] of [['primary','Лайт'],['control','Контролька'],['market','Рынок']]){
+   const {correct,decided,brier}=marketComparison.totals[key];
+   grid.append(compBox(label,correct+' / '+decided,'Попадания · Brier '+brier.toFixed(3)));
+  }
+  marketSection.append(grid,paragraph('muted','Общая выборка · '+marketComparison.matches+' из '+currentModelRows.length+' завершённых серий текущей модели. Используем обе цены из записи прогноза до старта. Вероятности рынка нормализованы без маржи. При 50% фаворита нет. Меньше Brier — лучше.'));
+ }else marketSection.append(paragraph('muted','За этот период нет завершённых серий с обеими оценками и проверенной предматчевой линией.'));
+ root.append(marketSection);
  const coverage=cs2CoverageResults(currentModelRows);
  if(coverage.matches){
   const section=el('details');
