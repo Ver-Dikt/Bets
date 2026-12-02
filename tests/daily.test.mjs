@@ -14,6 +14,14 @@ test('market comparison uses the same completed matches and rejects post-start q
  assert.equal(result.totals.primary.correct,1);
  assert.equal(result.totals.control.correct,0);
  assert.deepEqual(result.totals.market,{correct:0,decided:0,brier:.25});
+ const current={...row,forecast:{...forecast,fixtureId:'bo3-1',odds:null,createdAt:'2026-12-02T09:30:00Z'}};
+ const earlier={...forecast,fixtureId:'bo3-1',odds:[1.5,3]};
+ const events=[{type:'forecast',record:earlier},
+  {type:'forecast',record:{...earlier,kickoff:'2026-12-02T11:00:00Z',odds:[3,1.5],oddsObservedAt:'2026-12-02T09:20:00Z',createdAt:'2026-12-02T09:21:00Z'}},
+  {type:'forecast',record:{...earlier,odds:[3,1.5],oddsObservedAt:'2026-12-02T09:40:00Z',createdAt:'2026-12-02T09:41:00Z'}}];
+ const recovered=compareCs2Market([current],events);
+ assert.equal(recovered.recovered,1);
+ assert.equal(recovered.totals.market.correct,1);
 });
 
 test('the published picks exclude near-equal winners and weak or exploratory totals',()=>{
