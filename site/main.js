@@ -698,7 +698,21 @@ function renderDaily(root){
    grid.append(compBox(label,stat.correct+' попаданий · '+(stat.decided-stat.correct)+' промахов',
     'Brier '+stat.brier.toFixed(3)+(blend.matches>stat.decided?' · Равные шансы: '+(blend.matches-stat.decided):'')));
   }
-  section.append(grid);root.append(section);
+  const calibration=el('details');
+  calibration.append(el('summary','','Уверенность и фактические попадания'),
+   paragraph('muted','Диапазон определяется оценкой каждой модели. Число серий внутри диапазона может различаться.'));
+  for(const [key,label] of [['primary','Лайт'],['control','Контролька'],['blend','Смесь 50/50']]){
+   const bands=el('div','comp-grid');
+   calibration.append(el('h3','analysis-head',label),bands);
+   for(const {min,max,n,correct,expected} of blend.totals[key].bands){
+    if(!n)continue;
+    const title=max===null?'От '+pct(min):pct(min)+' — менее '+pct(max);
+    bands.append(compBox(title,correct+' из '+n+' · '+pct(correct/n),
+     'Средний прогноз '+pct(expected/n)));
+   }
+   if(!bands.childElementCount)bands.append(paragraph('muted','В этом периоде были только оценки 50/50.'));
+  }
+  section.append(grid,calibration);root.append(section);
  }
  const liveComparison=compareCs2Live(rows,journal);
  const liveSection=el('details');

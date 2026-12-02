@@ -240,7 +240,9 @@ export function pricedResults(rows){
 
 export function compareCs2Blend(rows){
  const keys=['primary','control','blend'];
- const totals=Object.fromEntries(keys.map(key=>[key,{correct:0,decided:0,brier:0}]));
+ const totals=Object.fromEntries(keys.map(key=>[key,{correct:0,decided:0,brier:0,
+  bands:[.5,.6,.7,.8,.9].map((min,index,limits)=>({min,max:limits[index+1]??null,n:0,correct:0,expected:0}))
+ }]));
  let matches=0;
  for(const {forecast,winner} of verifiedForecastRows(rows,'cs2')){
   if(!compareCs2Forecast(forecast))continue;
@@ -250,9 +252,16 @@ export function compareCs2Blend(rows){
   matches++;
   for(const [index,key] of keys.entries()){
    const p=probabilities[index],stat=totals[key];
-   stat.decided+=Number(p!==.5);
-   stat.correct+=Number(p!==.5&&Number(p>.5)===actual);
    stat.brier+=(p-actual)**2;
+   if(p===.5)continue;
+   const hit=Number(Number(p>.5)===actual);
+   const confidence=Math.max(p,1-p);
+   const band=stat.bands.find(({max})=>max===null||confidence<max);
+   stat.decided++;
+   stat.correct+=hit;
+   band.n++;
+   band.correct+=hit;
+   band.expected+=confidence;
   }
  }
  if(matches)for(const stat of Object.values(totals))stat.brier/=matches;

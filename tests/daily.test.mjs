@@ -296,7 +296,11 @@ test('blend averages the two series probabilities and live checks use matching f
   kickoff:'2026-12-02T09:00:00Z',model:'lightGBM@v1',control:{probabilityA:.25},
   research:{approved:true,selected:'lightGBM',version:'v1'}};
  const rows=[{forecast,winner:'A',actual:1}];
- assert.deepEqual(compareCs2Blend(rows).totals.blend,{correct:0,decided:0,brier:.25});
+ const {primary,control,blend}=compareCs2Blend(rows).totals;
+ assert.deepEqual([blend.correct,blend.decided,blend.brier],[0,0,.25]);
+ assert.equal(blend.bands.reduce((n,band)=>n+band.n,0),0);
+ assert.deepEqual(primary.bands[2],{min:.7,max:.8,n:1,correct:1,expected:.75});
+ assert.deepEqual(control.bands[2],{min:.7,max:.8,n:1,correct:0,expected:.75});
  const live={type:'live',fixtureId:'bo3-7',forecastId:'p',version:'series-state-v2',
   observedAt:'2026-12-02T10:00:00Z',mapsPlayed:1,probabilityA:.875};
  const stats=compareCs2Live(rows,[{...live,forecastId:'other'},live,live,{...live,mapsPlayed:2}]);
