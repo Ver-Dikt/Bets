@@ -1,8 +1,20 @@
-import {completedToday} from '../src/daily.mjs';
+import {completedToday,compareCs2Market} from '../src/daily.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {dailyRows,tally,totalTally,confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,
  forecastPrice,pricedResults,qualifiesForPricedCs2Shortlist,inPlayFixtures,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections} from '../src/daily.mjs';
+
+test('market comparison uses the same completed matches and rejects post-start quotes',()=>{
+ const forecast={game:'cs2',a:'A',b:'B',pick:'A',probability:.7,probabilityA:.7,control:{probabilityA:.4},
+  model:'lightGBM@v1',research:{approved:true,selected:'lightGBM',version:'v1'},odds:[2,2],oddsSource:'PARI',
+  oddsObservedAt:'2026-12-02T09:00:00Z',createdAt:'2026-12-02T09:10:00Z',kickoff:'2026-12-02T10:00:00Z'};
+ const row={forecast,winner:'A',actual:1};
+ const result=compareCs2Market([row,{...row,forecast:{...forecast,oddsObservedAt:'2026-12-02T10:01:00Z'}}]);
+ assert.equal(result.matches,1);
+ assert.equal(result.totals.primary.correct,1);
+ assert.equal(result.totals.control.correct,0);
+ assert.deepEqual(result.totals.market,{correct:0,decided:0,brier:.25});
+});
 
 test('the published picks exclude near-equal winners and weak or exploratory totals',()=>{
  assert.equal(publishedWinnerPick({pick:'DENDELE',probability:.5276}),null);
