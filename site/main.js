@@ -661,7 +661,7 @@ function renderDaily(root){
  const activeWinner=research?.games?.cs2?.winner;
  const activeVersion=activeWinner?.approved&&research.version?activeWinner.selected+'@'+research.version:null;
  const currentModelRows=rows.filter(({forecast})=>forecast.model===activeVersion);
- const marketComparison=compareCs2Market(currentModelRows);
+ const marketComparison=compareCs2Market(currentModelRows,journal);
  const marketSection=el('details');
  marketSection.append(el('summary','','CS2 · Лайт, Контролька и рынок'));
  if(marketComparison.matches){
@@ -670,7 +670,10 @@ function renderDaily(root){
    const {correct,decided,brier}=marketComparison.totals[key];
    grid.append(compBox(label,correct+' / '+decided,'Попадания · Brier '+brier.toFixed(3)));
   }
-  marketSection.append(grid,paragraph('muted','Общая выборка · '+marketComparison.matches+' из '+currentModelRows.length+' завершённых серий текущей модели. Используем обе цены из записи прогноза до старта. Вероятности рынка нормализованы без маржи. При 50% фаворита нет. Меньше Brier — лучше.'));
+  const recovered=marketComparison.recovered;
+  marketSection.append(grid,paragraph('muted','Общая выборка · '+marketComparison.matches+' из '+currentModelRows.length+' завершённых серий текущей модели. '+
+   (recovered?'С более ранней линией из журнала: '+recovered+'. ':'')+
+   'Вероятности рынка нормализованы без маржи. При 50% фаворита нет. Меньше Brier — лучше.'));
  }else marketSection.append(paragraph('muted','За этот период нет завершённых серий с обеими оценками и проверенной предматчевой линией.'));
  root.append(marketSection);
  const coverage=cs2CoverageResults(currentModelRows);

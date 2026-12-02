@@ -237,14 +237,32 @@ export function pricedResults(rows){
  return {all:score(records),positive:score(records.filter(r=>r.expectedReturn>0))};
 }
 
-export function compareCs2Market(rows){
+export function compareCs2Market(rows,journal=[]){
+ const quotes=new Map();
+ const key=p=>JSON.stringify([p.fixtureId,p.game,p.a,p.b,p.format,p.kickoff]);
+ const usable=p=>forecastPrice(p)&&p.odds?.length===2&&p.odds.every(odd=>Number.isFinite(odd)&&odd>1);
+ for(const {type,record} of journal){
+  if(type!=='forecast'||record?.game!=='cs2'||record.probabilityBasis==='map'||!usable(record))continue;
+  const match=key(record);
+  const candidates=quotes.get(match)??[];
+  candidates.push(record);
+  quotes.set(match,candidates);
+ }
  const totals=Object.fromEntries(['primary','control','market'].map(name=>[name,{correct:0,decided:0,brier:0}]));
- let matches=0;
+ let matches=0,recovered=0;
  for(const {forecast,winner} of verifiedForecastRows(rows,'cs2')){
   const pair=compareCs2Forecast(forecast);
-  const price=forecastPrice(forecast);
-  const [a,b]=forecast.odds??[];
-  if(!pair||!price||![a,b].every(odd=>Number.isFinite(odd)&&odd>1))continue;
+  if(!pair)continue;
+  let quote=usable(forecast)?forecast:null;
+  if(!quote){
+   for(const candidate of quotes.get(key(forecast))??[]){
+    if(Date.parse(candidate.createdAt)>Date.parse(forecast.createdAt))continue;
+    if(!quote||Date.parse(candidate.oddsObservedAt)>Date.parse(quote.oddsObservedAt))quote=candidate;
+   }
+  }
+  if(!quote)continue;
+  const [a,b]=quote.odds;
+  recovered+=Number(quote!==forecast);
   const actual=Number(winner===forecast.a);
   const probabilities={primary:forecast.probabilityA,control:forecast.control.probabilityA,market:(1/a)/(1/a+1/b)};
   matches++;
@@ -256,7 +274,7 @@ export function compareCs2Market(rows){
   }
  }
  if(matches)for(const stat of Object.values(totals))stat.brier/=matches;
- return {matches,totals};
+ return {matches,recovered,totals};
 }
 
 export const cs2ConfidenceThreshold=.70;
