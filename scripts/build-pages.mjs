@@ -89,7 +89,7 @@ const readCito=path=>read('data/research/'+path+'.json').catch(error=>{
 const [lineupSample,vetoSample,playerSample]=await Promise.all(
   ['cs2-cito-lineups','cs2-cito-vetoes','cs2-cito-player-summary'].map(readCito));
 if(lineupSample)research.cs2Lineups=summarizeCs2Lineups(lineupSample.matches);
-if(vetoSample?.schemaVersion===1)research.cs2Veto={series:vetoSample.seriesCount,teams:vetoSample.teams};
+if(vetoSample?.schemaVersion===1)research.cs2Veto={series:vetoSample.seriesCount,teams:vetoSample.teams,byMatch:vetoSample.series,source:vetoSample.source};
 if(playerSample?.schemaVersion===1)research.cs2Players={maps:playerSample.maps,teams:playerSample.teams};
 await writeFile(resolve(dist,'research.json'),JSON.stringify(research)+'\n');
 const mapData=await read('data/public/map-insights.json').catch(()=>null);

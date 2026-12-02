@@ -96,6 +96,8 @@ test('scheduled forecasts, live and settlement append without changing existing 
  const live=updateJournal(original,[{...fixture,status:'live',fetchedAt:time,score:[1,0]}],history,[],time);
  assert.deepEqual(live.events.slice(0,1),original.events);
  assert.equal(live.events[1].type,'live');
+ assert.deepEqual(live.events[1].score,[1,0]);
+ assert.equal(live.events[1].forecastId,original.events[0].record.id);
  assert.deepEqual(updateJournal(live,[{...fixture,status:'live',fetchedAt:time,score:[1,0]}],history,[],time),live);
  const result={...history[0],id:'cs-1',date:kickoff,winner:'Wildcard'};
  const settled=updateJournal(live,[],[...history,result],[],'2026-11-24T08:00:00Z');

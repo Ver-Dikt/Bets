@@ -1,4 +1,4 @@
-import {completedToday,compareCs2Market} from '../src/daily.mjs';
+import {completedToday,compareCs2Market,compareCs2Blend,compareCs2Live} from '../src/daily.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {dailyRows,tally,totalTally,confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,
@@ -289,4 +289,17 @@ test('today rounds show independently finished series and respect Moscow day and
  assert.equal(row.status,'finished');
  assert.equal(row.winner,'A');
  assert.deepEqual(row.score,[0,2]);
+});
+
+test('blend averages the two series probabilities and live checks use matching forecasts',()=>{
+ const forecast={id:'p',fixtureId:'bo3-7',game:'cs2',format:'Bo3',a:'A',b:'B',pick:'A',probabilityA:.75,
+  kickoff:'2026-12-02T09:00:00Z',model:'lightGBM@v1',control:{probabilityA:.25},
+  research:{approved:true,selected:'lightGBM',version:'v1'}};
+ const rows=[{forecast,winner:'A',actual:1}];
+ assert.deepEqual(compareCs2Blend(rows).totals.blend,{correct:0,decided:0,brier:.25});
+ const live={type:'live',fixtureId:'bo3-7',forecastId:'p',version:'series-state-v2',
+  observedAt:'2026-12-02T10:00:00Z',mapsPlayed:1,probabilityA:.875};
+ const stats=compareCs2Live(rows,[{...live,forecastId:'other'},live,live,{...live,mapsPlayed:2}]);
+ assert.deepEqual(stats.get(1),{n:1,live:.015625,prematch:.0625});
+ assert.equal(stats.get(2).n,1);
 });
