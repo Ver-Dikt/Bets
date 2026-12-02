@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T10:20:21.794Z",
+  "updatedAt": "2026-12-02T02:51:11.305Z",
   "matches": [
     {
       "finishedAt": "2025-11-28T12:05:27.698Z",
@@ -399115,6 +399115,421 @@
       "providerTeamIds": [
         "655",
         "755"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T11:01:38.000Z",
+      "id": "cs-134431",
+      "discipline": "cs2",
+      "date": "2026-12-01T08:25:00.000Z",
+      "a": "100 Thieves",
+      "b": "FlyQuest",
+      "winner": "100 Thieves",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "PGL Major Singapore 2026 Stage 2",
+      "tier": "s",
+      "providerTeamIds": [
+        "464",
+        "10398"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T11:14:50.000Z",
+      "id": "cs-134982",
+      "discipline": "cs2",
+      "date": "2026-12-01T09:00:00.000Z",
+      "a": "Hype Tech",
+      "b": "BASEMENT BOYS",
+      "winner": "Hype Tech",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "CCT Europe 2026 Series 16",
+      "tier": "b",
+      "providerTeamIds": [
+        "25790",
+        "19881"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T11:22:42.000Z",
+      "id": "cs-134904",
+      "discipline": "cs2",
+      "date": "2026-12-01T09:10:00.000Z",
+      "a": "Spray and Slay",
+      "b": "ex-CPH Wolves",
+      "winner": "ex-CPH Wolves",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "United21 Season 59",
+      "tier": "c",
+      "providerTeamIds": [
+        "19879",
+        "25842"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T12:26:27.000Z",
+      "id": "cs-134865",
+      "discipline": "cs2",
+      "date": "2026-12-01T09:20:00.000Z",
+      "a": "Ryvex",
+      "b": "MAYBE",
+      "winner": "Ryvex",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "European Pro League Series 11 Play-In",
+      "tier": "c",
+      "providerTeamIds": [
+        "25028",
+        "24681"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T12:41:57.000Z",
+      "id": "cs-134595",
+      "discipline": "cs2",
+      "date": "2026-12-01T11:00:00.000Z",
+      "a": "Sangal",
+      "b": "Iberian Soul",
+      "winner": "Iberian Soul",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "Journey Winter 2026",
+      "tier": "b",
+      "providerTeamIds": [
+        "36",
+        "19100"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T13:42:55.000Z",
+      "id": "cs-134596",
+      "discipline": "cs2",
+      "date": "2026-12-01T11:00:00.000Z",
+      "a": "B8",
+      "b": "PURE",
+      "winner": "B8",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "Journey Winter 2026",
+      "tier": "b",
+      "providerTeamIds": [
+        "1539",
+        "23113"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T15:01:52.000Z",
+      "id": "cs-134430",
+      "discipline": "cs2",
+      "date": "2026-12-01T11:25:00.000Z",
+      "a": "The MongolZ",
+      "b": "Natus Vincere",
+      "winner": "Natus Vincere",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "PGL Major Singapore 2026 Stage 2",
+      "tier": "s",
+      "providerTeamIds": [
+        "736",
+        "787"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T14:07:09.000Z",
+      "id": "cs-134899",
+      "discipline": "cs2",
+      "date": "2026-12-01T11:45:00.000Z",
+      "a": "TheChampionGG",
+      "b": "Passion Academy",
+      "winner": "Passion Academy",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "United21 Season 59",
+      "tier": "c",
+      "providerTeamIds": [
+        "25374",
+        "22861"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T14:25:43.000Z",
+      "id": "cs-134983",
+      "discipline": "cs2",
+      "date": "2026-12-01T12:00:00.000Z",
+      "a": "ex-ASTRAL",
+      "b": "Leo",
+      "winner": "Leo",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "CCT Europe 2026 Series 16",
+      "tier": "b",
+      "providerTeamIds": [
+        "25939",
+        "5933"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T13:35:24.000Z",
+      "id": "cs-134538",
+      "discipline": "cs2",
+      "date": "2026-12-01T12:10:00.000Z",
+      "a": "Aces",
+      "b": "Drama",
+      "winner": "Drama",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": " CCT Europe 2026 Series 15",
+      "tier": "b",
+      "providerTeamIds": [
+        "25564",
+        "22812"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T15:29:50.000Z",
+      "id": "cs-134870",
+      "discipline": "cs2",
+      "date": "2026-12-01T13:05:00.000Z",
+      "a": "Young TigeRES",
+      "b": "Tulpar",
+      "winner": "Tulpar",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "European Pro League Series 11 Play-In",
+      "tier": "c",
+      "providerTeamIds": [
+        "21990",
+        "25749"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T16:53:23.000Z",
+      "id": "cs-134597",
+      "discipline": "cs2",
+      "date": "2026-12-01T14:15:00.000Z",
+      "a": "Sangal",
+      "b": "PURE",
+      "winner": "Sangal",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "Journey Winter 2026",
+      "tier": "b",
+      "providerTeamIds": [
+        "36",
+        "23113"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T16:56:30.000Z",
+      "id": "cs-134598",
+      "discipline": "cs2",
+      "date": "2026-12-01T14:15:00.000Z",
+      "a": "Iberian Soul",
+      "b": "B8",
+      "winner": "B8",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "Journey Winter 2026",
+      "tier": "b",
+      "providerTeamIds": [
+        "19100",
+        "1539"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T16:30:40.000Z",
+      "id": "cs-134984",
+      "discipline": "cs2",
+      "date": "2026-12-01T15:00:00.000Z",
+      "a": "ex-RUSTEC",
+      "b": "Spectre Esports",
+      "winner": "ex-RUSTEC",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "CCT Europe 2026 Series 16",
+      "tier": "b",
+      "providerTeamIds": [
+        "24857",
+        "25932"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T17:39:17.000Z",
+      "id": "cs-134539",
+      "discipline": "cs2",
+      "date": "2026-12-01T15:10:00.000Z",
+      "a": "aimclub",
+      "b": "MAYBE",
+      "winner": "MAYBE",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": " CCT Europe 2026 Series 15",
+      "tier": "b",
+      "providerTeamIds": [
+        "10014",
+        "24681"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T19:02:25.000Z",
+      "id": "cs-134599",
+      "discipline": "cs2",
+      "date": "2026-12-01T17:15:00.000Z",
+      "a": "Sangal",
+      "b": "Iberian Soul",
+      "winner": "Sangal",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "Journey Winter 2026",
+      "tier": "b",
+      "providerTeamIds": [
+        "36",
+        "19100"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T21:19:46.000Z",
+      "id": "cs-134540",
+      "discipline": "cs2",
+      "date": "2026-12-01T18:00:00.000Z",
+      "a": "BAKS",
+      "b": "Spectre Esports",
+      "winner": "Spectre Esports",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": " CCT Europe 2026 Series 15",
+      "tier": "b",
+      "providerTeamIds": [
+        "2924",
+        "25932"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-01T20:08:08.000Z",
+      "id": "cs-134985",
+      "discipline": "cs2",
+      "date": "2026-12-01T18:00:00.000Z",
+      "a": "NT",
+      "b": "DONSTU",
+      "winner": "DONSTU",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "CCT Europe 2026 Series 16",
+      "tier": "b",
+      "providerTeamIds": [
+        "25265",
+        "18843"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-02T09:00:01.000Z",
+      "id": "cs-134894",
+      "discipline": "cs2",
+      "date": "2026-12-02T09:00:00.000Z",
+      "a": "Prodigies",
+      "b": "EAC",
+      "winner": "EAC",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo1",
+      "resultKind": "technical",
+      "tournament": "United21 Season 59",
+      "tier": "c",
+      "providerTeamIds": [
+        "25882",
+        "23942"
       ]
     }
   ],
