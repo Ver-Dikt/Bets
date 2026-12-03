@@ -1,0 +1,34 @@
+name: BETS CS2 round form shadow
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/cs2-round-shadow.yml"]
+  workflow_run:
+    workflows: ["Bets Fixtures — CS2"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install lightgbm==4.6.0 numpy==2.3.5 scipy==1.17.0
+      - run: node scripts/cs2-round-shadow-input.mjs "$RUNNER_TEMP/round-input.json"
+      - run: python scripts/compare-cs2-round-form.py "$RUNNER_TEMP/round-input.json" "$RUNNER_TEMP/round-shadow.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cs2-round-shadow
+          path: ${{ runner.temp }}/round-shadow.json

@@ -1,7 +1,7 @@
 import {seriesUpdate} from './live.mjs';
 import {dailyRows,tally,reviewPeriod,totalTally,errorReview,compareJournalWinners,
  confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,forecastPrice,pricedResults,compareCs2Market,compareCs2Blend,compareCs2Live,
- qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections} from './daily.mjs';
+ qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist} from './daily.mjs';
 import {analyzeFixture,probabilitySteps} from './analysis.mjs';
 const modelNames={
  dynamicElo:'Dynamic Elo',glicko2:'Glicko-2',trueSkill:'TrueSkill',bradleyTerry:'Bradley–Terry',
@@ -322,6 +322,53 @@ function drawObservedCs2Lineups(root, fixture){
  root.append(details);
 }
 
+const paperLiveKey='bets-live-paper-v1';
+function paperLive(){
+ try{const saved=JSON.parse(localStorage.getItem(paperLiveKey)??'[]');return Array.isArray(saved)?saved:[]}catch{return []}
+}
+function renderPaperLiveForm(root,f){
+ if(!f.confirmed||f.game!=='cs2'||!f.liveScore)return;
+ const panel=el('details');
+ panel.append(el('summary','','Записать лайв для проверки'));
+ const form=el('form','tabs'),team=el('select'),odds=el('input'),rounds=el('input');
+ const message=paragraph('muted','Сохраняется в этом браузере. Счёт раундов введи в порядке команд.');
+ team.setAttribute('aria-label','Победитель серии');
+ team.append(new Option(f.a),new Option(f.b));
+ odds.type='number';odds.step='.01';odds.min='1.01';odds.required=true;
+ odds.placeholder='Коэффициент';odds.setAttribute('aria-label','Коэффициент на победу в серии');
+ rounds.placeholder='Раунды, например 3:6';rounds.setAttribute('aria-label','Счёт раундов');
+ rounds.pattern='[0-9]{1,2}:[0-9]{1,2}';rounds.required=true;
+ const submit=el('button','tab','Записать');submit.type='submit';
+ form.append(team,odds,rounds,submit);
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const entry={id:f.id,a:f.a,b:f.b,team:team.value,odds:Number(odds.value),maps:f.liveScore,
+   rounds:rounds.value,at:new Date().toISOString()};
+  try{
+   localStorage.setItem(paperLiveKey,JSON.stringify([...paperLive(),entry]));
+   message.textContent='Записано: '+entry.team+' · '+entry.odds+' · '+entry.rounds;
+   odds.value='';rounds.value='';
+  }catch{message.textContent='Не удалось сохранить запись в браузере'}
+ };
+ panel.append(form,message);root.append(panel);
+}
+function renderPaperLiveResults(root,day){
+ const entries=paperLive().filter(entry=>dayFmt.format(new Date(entry.at))===day);
+ if(!entries.length)return;
+ const panel=el('details');
+ panel.append(el('summary','','Лайв · мои наблюдения'));
+ for(const entry of entries){
+  const archiveId=entry.id.replace(/^bo3-/,'cs-');
+  const result=[...(fixtureStatus?.completed??[]),...matches].find(row=>
+   row.id===archiveId&&[row.a,row.b].includes(entry.a)&&[row.a,row.b].includes(entry.b));
+  const status=result?.resultKind==='technical'?'возврат':result?.winner?
+   (result.winner===entry.team?'попадание':'промах'):'ждём итог';
+  panel.append(compBox(entry.a+' — '+entry.b,entry.team+' · '+entry.odds.toFixed(2),
+   shortTime(entry.at)+' МСК · карты '+entry.maps.join(':')+' · раунды '+entry.rounds+' · '+status));
+ }
+ root.append(panel);
+}
+
 function renderAnalysis(){
  const root=$('match-detail');root.replaceChildren();
  if(!selected){root.append(errorBlock('Выбери игру из расписания','Подробный разбор сформируется по истории именно этих команд.'));return}
@@ -345,6 +392,7 @@ function renderAnalysis(){
   }
   if(!f.confirmed)live.append(paragraph('muted','Снимок расписания: '+shortTime(fixtureStatus?.generatedAt)+'.'));
   root.append(live);
+  renderPaperLiveForm(root,f);
  }
  if(isCompleted(f))root.append(compBox(f.status==='technical'?'Технический итог':'Итог серии',
   f.winner?f.winner+(f.score?' · '+f.a+' '+f.score.join(' : ')+' '+f.b:''):'Технический результат',f.resultSource??''));
@@ -353,8 +401,12 @@ function renderAnalysis(){
  const r=assessment(f);
  if(!saved){
   if(isCompleted(f))return;
-  if(r.status==='ok')root.append(errorBlock('Прогноз ещё не записан','Сохранённые предматчевые прогнозы появятся после обновления данных.'));
-  else explainMissing(root,r);
+  if(r.status==='ok'&&r.probabilityBasis==='series'&&Number.isFinite(r.result.pa)){
+   const grid=el('div','comp-grid');
+   grid.append(compBox(f.a,pct(r.result.pa)),compBox(f.b,pct(r.result.pb)));
+   root.append(el('h3','analysis-head','Предварительная рейтинговая оценка'),grid,
+    paragraph('muted','Сохранённый прогноз Лайта пока отсутствует. Эта оценка в итогах не учитывается.'));
+  }else explainMissing(root,r);
   return;
  }
  const a=saved.probabilityA,b=1-a;
@@ -558,6 +610,9 @@ function renderTodaySelection(){
  root.replaceChildren(title,paragraph('muted',
   new Intl.DateTimeFormat('ru-RU',{timeZone:moscow,day:'numeric',month:'long'}).format(now)+
   ' · PARI · до двух матчей · расчётный запас от +1%'));
+ const updated=Date.parse(fixtureStatus?.generatedAt);
+ if(Number.isFinite(updated))root.append(paragraph('muted',
+  (now-updated>90*60000?'Расписание устарело · ':'Расписание обновлено · ')+shortTime(fixtureStatus.generatedAt)+' МСК'));
  const grid=el('div','comp-grid');
  for(const pick of picks){
   const status=pick.state==='pending'&&Date.parse(pick.kickoff)>now?'до старта':selectionStatus[pick.state];
@@ -566,8 +621,22 @@ function renderTodaySelection(){
    (pick.screenshot?' · скрин PARI '+shortTime(new Date(pick.at).toISOString())+' МСК':'')));
  }
  if(picks.length)root.append(grid);
- else root.append(paragraph('muted',!fixtureStatus&&!journal.length?'Загружаем расписание и журнал…':
-  replay.covered?'Сегодня ни один прогноз с сохранённой ценой PARI не прошёл порог.':'В журнале пока нет подходящих предматчевых цен PARI на сегодня.'));
+ else{
+  const upcoming=todayWatchlist(rows,now);
+  root.append(paragraph('muted',!fixtureStatus&&!journal.length?'Загружаем расписание и журнал…':
+   replay.covered?'Ни одна сохранённая цена PARI не прошла порог +1%.':'Нет подходящих предматчевых цен PARI.'));
+  if(upcoming.length){
+   root.append(el('h3','analysis-head','Матчи для наблюдения'),
+    paragraph('muted','Предстоит по расписанию BETS: '+upcoming.length+'. Подтверждённого преимущества по цене нет.'));
+   for(const {event,pair,pick} of upcoming.slice(0,3)){
+    const prediction=pair?'Лайт: '+(pair.primary.team??'равные шансы')+' '+pct(pair.primary.probability)+
+     ' · Контролька: '+(pair.reference.team??'равные шансы')+' '+pct(pair.reference.probability):
+     pick?'Сохранённый выбор: '+pick:'Нет сохранённого выбора';
+    grid.append(compBox(shortTime(event.date)+' МСК',event.a+' — '+event.b,prediction));
+   }
+   root.append(grid);
+  }else if(fixtureStatus)root.append(paragraph('muted','По опубликованному расписанию на сегодня новых стартов нет.'));
+ }
  if(pariScreenshots.length){
   const archive=el('details');
   archive.append(el('summary','','Цены со скриншотов PARI · '+pariScreenshots.length+' матчей'));
@@ -651,9 +720,17 @@ function renderDaily(root){
  if(rows.length>picks.length)grid.append(compBox('Без выбора победителя',rows.length-picks.length,'Модельная вероятность ниже 55%'));
  root.append(grid);
  const priced=pricedResults(picks);
+ const control=forecast=>{
+  const ref=compareCs2Forecast(forecast)?.reference;
+  return ref?.probability>=.55?ref:null;
+ };
+ const controlCount=rows.filter(({forecast})=>control(forecast)).length;
+ const controlPriced=pricedResults(rows,control);
  const returns=el('div','comp-grid');
  returns.append(compBox('С предматчевым коэффициентом',priced.all.priced+' из '+t.total),
   compBox('ROI по всем прогнозам с ценой',pct(priced.all.roi),priced.all.priced?'Расчёт по 1 условной единице на прогноз':'Пока нет сверенных прогнозов с ценой'),
+  compBox('ROI Контрольки по сохранённой линии',pct(controlPriced.all.roi),
+   controlPriced.all.priced+' из '+controlCount+' прогнозов с ценой · 1 единица на выбор'),
   compBox('ROI при положительной оценке доходности',pct(priced.positive.roi),priced.positive.priced+' сверенных прогнозов'));
  root.append(returns);
  renderSelectionReplay(root,{day:chooser.value,game:'cs2',format:format.value,now:Date.now()});
@@ -723,6 +800,7 @@ function renderDaily(root){
    :paragraph('muted',label+' · пока нет сверенных записей.'));
  }
  root.append(liveSection);
+ renderPaperLiveResults(root,chooser.value);
  const marketComparison=compareCs2Market(currentModelRows,journal);
  const marketSection=el('details');
  marketSection.append(el('summary','','CS2 · Лайт, Контролька и рынок'));
