@@ -421,7 +421,7 @@ export function todayWatchlist(rows,now){
  return rows.filter(({event,forecast,winner,technical})=>event.game==='cs2'&&
   event.status==='upcoming'&&!winner&&!technical&&Date.parse(event.date)>now&&
   (!forecast||Date.parse(forecast.kickoff)>now))
-  .map(({event,forecast})=>({event,pair:compareCs2Forecast(forecast),pick:publishedWinnerPick(forecast)}))
+  .map(({event,forecast})=>({event,pair:compareCs2Forecast(forecast),pick:publishedWinnerPick(forecast),recorded:Boolean(forecast)}))
   .sort((a,b)=>Number(b.pair?.group==='agreement')-Number(a.pair?.group==='agreement')||
    Number(Boolean(b.pick))-Number(Boolean(a.pick))||
    Date.parse(a.event.date)-Date.parse(b.event.date));

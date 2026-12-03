@@ -34,7 +34,7 @@ h3{font-size:15px;margin:0;font-weight:680}.muted,.sub{color:#97aabe}small{font-
 .pill{border:1px solid #385066;background:#1b3046;color:#b8cddd;border-radius:24px;padding:5px 10px;font-size:11px;white-space:nowrap}
 .tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 17px}
 .tab{color:#adbece;padding:9px 15px;background:#0f1b2b;border:1px solid #31445a;border-radius:10px;font-size:13px}
-.section-nav{margin:14px 0}.filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.filter-grid select{width:100%;font:inherit;color:#e9f4ff;background:#0d1b2d;border:1px solid #41546a;border-radius:8px;padding:8px 5px}.source-row{flex-wrap:wrap}.tab.active{background:#176756;color:#e1fff4;border-color:#2f977c}
+.section-nav{margin:14px 0}.filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.filter-grid select{width:100%;font:inherit;color:#e9f4ff;background:#0d1b2d;border:1px solid #41546a;border-radius:8px;padding:8px 5px}.advanced-filters{margin-bottom:12px}.advanced-filters .filter-grid{grid-template-columns:minmax(0,320px);margin-top:8px}.source-row{flex-wrap:wrap}.tab.active{background:#176756;color:#e1fff4;border-color:#2f977c}
 .source-row{font-size:12px;color:#8ca7bd;display:flex;justify-content:space-between;gap:8px;margin:3px 0 9px}
 .source-warning{font-size:12px;border-left:2px solid #dfb17e;border-radius:4px;background:#30291f;color:#e9c59b;padding:10px 12px;margin-bottom:14px}
 .fixture{width:100%;text-align:left;border:1px solid #2b4057;border-radius:12px;background:#122034;color:inherit;display:block;padding:14px;margin:0 0 10px;transition:background .15s,border-color .15s}
@@ -109,8 +109,24 @@ details p{color:#92a9bf;font-size:12px;line-height:1.6}details h3{font-size:13px
    <div class="filter-grid" id="prematch-filters">
      <label>Период<select id="period"><option value="today">Сегодня</option><option value="live">В игре</option><option value="tomorrow">Завтра</option><option value="all">Все предстоящие</option></select></label>
      <label>Турнир<select id="tournament"><option value="all">Все турниры</option></select></label>
-     <label>Прогноз<select id="prematch-confidence"><option value="all">Всё расписание</option><option value="recorded">С оценкой модели</option><option value="picked">С выбором победителя</option><option value="cs2-expanded">CS2 · основной + резервный</option><option value="cs2-agreement">CS2 · обе модели от 55%</option><option value="cs2-shortlist">CS2 · от 70%</option><option value="cs2-agreement70">CS2 · обе модели от 70%</option><option value="cs2-priced">CS2 · от 70% + цена</option></select></label>
+     <label>Прогноз<select id="prematch-confidence">
+       <option value="all">Все матчи</option>
+       <option value="picked">С выбором победителя</option>
+       <option value="cs2-agreement">Модели согласны</option>
+       <option value="advanced" hidden>Дополнительный фильтр</option>
+     </select></label>
    </div>
+   <details class="advanced-filters" id="advanced-forecast">
+     <summary>Дополнительно</summary>
+     <div class="filter-grid"><label>Фильтр прогноза<select id="advanced-confidence">
+       <option value="">Не выбран</option>
+       <option value="recorded">С оценкой модели</option>
+       <option value="cs2-expanded">Основной + резервный</option>
+       <option value="cs2-shortlist">От 70%</option>
+       <option value="cs2-agreement70">Обе модели от 70%</option>
+       <option value="cs2-priced">От 70% + подходящая цена</option>
+     </select></label></div>
+   </details>
    <p id="confidence-note" class="muted" hidden></p>
    <div class="source-row"><span id="cs2-source">CS2: проверка…</span></div>
    <p id="schedule-count" class="muted" aria-live="polite" hidden></p>

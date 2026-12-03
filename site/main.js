@@ -128,6 +128,13 @@ function renderFixtures(){
   ?'На историческом тесте '+benchmark.correct+' из '+benchmark.count+' попаданий · охват '+pct(benchmark.coverage)+' всех проверенных серий CS2'
   :'Историческая проверка активной модели CS2 недоступна.';
  if(!items.length){
+  const showAll=()=>{
+   if(filters.confidence==='all')return;
+   const reset=el('button','tab','Показать все матчи');
+   reset.type='button';
+   reset.onclick=()=>setConfidence('all');
+   root.append(reset);
+  };
   if(filters.period==='live'){
    root.append(errorBlock('Нет матчей с подтверждённым live-статусом'));
    $('show-more').hidden=true;
@@ -136,6 +143,7 @@ function renderFixtures(){
   if(shortlist){
    root.append(errorBlock(priced?'Нет прогнозов CS2 с подходящей ценой':'Нет прогнозов CS2 от 70% для выбранного периода и турнира',
     priced?'Здесь появляются только матчи со свежим коэффициентом.':null));
+   showAll();
    $('show-more').hidden=true;
    return;
   }
@@ -144,7 +152,8 @@ function renderFixtures(){
   const title=expandedCs2Mode()?'Нет предстоящих матчей с основным или резервным выбором':threshold?'Нет предстоящих матчей, где обе модели согласны при этом пороге':filters.confidence==='picked'?'Нет матчей с выбором победителя'
    :onlyRecorded?'Нет предстоящих матчей с оценкой модели':'Нет предстоящих матчей';
   root.append(errorBlock(title,
-   broken?'Источник расписания сообщил об ошибке.':onlyRecorded?'Для просмотра остальных матчей выбери «Всё расписание».':null));
+   broken?'Источник расписания сообщил об ошибке.':null));
+  showAll();
   $('show-more').hidden=true;
   return;
  }
@@ -628,11 +637,22 @@ function renderTodaySelection(){
   if(upcoming.length){
    root.append(el('h3','analysis-head','Матчи для наблюдения'),
     paragraph('muted','Предстоит по расписанию BETS: '+upcoming.length+'. Подтверждённого преимущества по цене нет.'));
-   for(const {event,pair,pick} of upcoming.slice(0,3)){
+   for(const {event,pair,pick,recorded} of upcoming.slice(0,3)){
     const prediction=pair?'Лайт: '+(pair.primary.team??'равные шансы')+' '+pct(pair.primary.probability)+
      ' · Контролька: '+(pair.reference.team??'равные шансы')+' '+pct(pair.reference.probability):
-     pick?'Сохранённый выбор: '+pick:'Нет сохранённого выбора';
-    grid.append(compBox(shortTime(event.date)+' МСК',event.a+' — '+event.b,prediction));
+     pick?'Сохранённый выбор: '+pick:recorded?'Оценка записана, победитель не выбран':'Прогноз не записан';
+    const card=compBox(shortTime(event.date)+' МСК',event.a+' — '+event.b,
+     (pair?comparisonLabels[pair.group]+' · ':'')+prediction);
+    const open=el('button','tab','Разбор матча');
+    open.type='button';
+    open.onclick=()=>{
+     $('period').value=filters.period='today';
+     $('tournament').value=filters.tournament='all';
+     selected=fixtures.find(f=>f.id===event.id)??null;
+     setConfidence('all');
+     $('analysis-panel').scrollIntoView({block:'start'});
+    };
+    card.append(open);grid.append(card);
    }
    root.append(grid);
   }else if(fixtureStatus)root.append(paragraph('muted','По опубликованному расписанию на сегодня новых стартов нет.'));
@@ -910,10 +930,17 @@ for(const btn of document.querySelectorAll('[data-view]'))btn.onclick=()=>{
  updateFilters();
 };
 for(const key of ['period','tournament'])$(key).onchange=()=>{filters[key]=$(key).value;updateFilters()};
-$('prematch-confidence').onchange=()=>{
- filters.confidence=$('prematch-confidence').value;
+function setConfidence(value){
+ filters.confidence=value;
+ const basic=['all','picked','cs2-agreement'].includes(value);
+ $('prematch-confidence').value=basic?value:'advanced';
+ $('advanced-confidence').value=basic?'':value;
+ const summary=$('advanced-forecast').querySelector('summary');
+ summary.textContent=basic?'Дополнительно':'Дополнительно · '+$('advanced-confidence').selectedOptions[0].textContent;
  updateFilters();
-};
+}
+$('prematch-confidence').onchange=event=>setConfidence(event.target.value);
+$('advanced-confidence').onchange=event=>setConfidence(event.target.value||'all');
 load();
 let pwaRegistration;
 function refreshVisible(){
