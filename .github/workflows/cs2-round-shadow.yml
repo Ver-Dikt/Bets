@@ -1,6 +1,9 @@
 name: BETS CS2 round form shadow
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/cs2-round-shadow.yml"]
   workflow_run:
     workflows: ["Bets Fixtures — CS2"]
     types: [completed]
