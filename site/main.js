@@ -401,8 +401,12 @@ function renderAnalysis(){
  const r=assessment(f);
  if(!saved){
   if(isCompleted(f))return;
-  if(r.status==='ok')root.append(errorBlock('Прогноз ещё не записан','Сохранённые предматчевые прогнозы появятся после обновления данных.'));
-  else explainMissing(root,r);
+  if(r.status==='ok'&&r.probabilityBasis==='series'&&Number.isFinite(r.result.pa)){
+   const grid=el('div','comp-grid');
+   grid.append(compBox(f.a,pct(r.result.pa)),compBox(f.b,pct(r.result.pb)));
+   root.append(el('h3','analysis-head','Предварительная рейтинговая оценка'),grid,
+    paragraph('muted','Сохранённый прогноз Лайта пока отсутствует. Эта оценка в итогах не учитывается.'));
+  }else explainMissing(root,r);
   return;
  }
  const a=saved.probabilityA,b=1-a;
