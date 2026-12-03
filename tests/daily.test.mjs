@@ -1,4 +1,4 @@
-import {completedToday,compareCs2Market,compareCs2Blend,compareCs2Live} from '../src/daily.mjs';
+import {completedToday,compareCs2Market,compareCs2Blend,compareCs2Live,todayWatchlist} from '../src/daily.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {dailyRows,tally,totalTally,confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,
@@ -306,4 +306,14 @@ test('blend averages the two series probabilities and live checks use matching f
  const stats=compareCs2Live(rows,[{...live,forecastId:'other'},live,live,{...live,mapsPlayed:2}]);
  assert.deepEqual(stats.get(1),{n:1,live:.015625,prematch:.0625});
  assert.equal(stats.get(2).n,1);
+});
+
+test('daily watchlist excludes live, finished and already-started fixtures',()=>{
+ const now=Date.parse('2026-12-03T11:00:00Z');
+ const row=(id,status,date,extra={})=>({event:{id,game:'cs2',status,date},...extra});
+ const next='2026-12-03T12:00:00Z';
+ const rows=[row('live','live',next),row('settled','upcoming',next,{winner:'A'}),
+  row('started','upcoming','2026-12-03T10:00:00Z'),row('next','upcoming',next),
+  row('late-feed','upcoming',next,{forecast:{kickoff:'2026-12-03T10:00:00Z'}})];
+ assert.deepEqual(todayWatchlist(rows,now).map(({event})=>event.id),['next']);
 });

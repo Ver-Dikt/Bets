@@ -230,10 +230,12 @@ export function forecastPrice(forecast){
   bookmaker:forecast.oddsSource,provider:forecast.oddsProvider};
 }
 
-export function pricedResults(rows){
- const records=verifiedForecastRows(rows).flatMap(({forecast,actual})=>{
-  const price=forecastPrice(forecast);
-  return price?[{...price,actual}]:[];
+export function pricedResults(rows, choice){
+ const records=verifiedForecastRows(rows).flatMap(({forecast,actual,winner})=>{
+  const pick=choice?.(forecast);
+  if(choice&&!pick?.team)return [];
+  const price=forecastPrice(choice?{...forecast,pick:pick.team,probability:pick.probability}:forecast);
+  return price?[{...price,actual:choice?Number(winner===pick.team):actual}]:[];
  });
  return {all:score(records),positive:score(records.filter(r=>r.expectedReturn>0))};
 }
@@ -413,6 +415,16 @@ export function compareJournalWinners(rows) {
   }
  }
  return [...buckets].map(([name,result])=>({name,...result,brier:result.brier/result.settled}));
+}
+
+export function todayWatchlist(rows,now){
+ return rows.filter(({event,forecast,winner,technical})=>event.game==='cs2'&&
+  event.status==='upcoming'&&!winner&&!technical&&Date.parse(event.date)>now&&
+  (!forecast||Date.parse(forecast.kickoff)>now))
+  .map(({event,forecast})=>({event,pair:compareCs2Forecast(forecast),pick:publishedWinnerPick(forecast)}))
+  .sort((a,b)=>Number(b.pair?.group==='agreement')-Number(a.pair?.group==='agreement')||
+   Number(Boolean(b.pick))-Number(Boolean(a.pick))||
+   Date.parse(a.event.date)-Date.parse(b.event.date));
 }
 
 // A replay executes at each journal timestamp, while the quoted price is fresh.

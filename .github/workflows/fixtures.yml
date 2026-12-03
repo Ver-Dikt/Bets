@@ -1,6 +1,10 @@
 name: Bets Fixtures — CS2
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Bets Historical Match Archive", "Bets CS2 Map Intelligence"]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: "7 0-23/2 * * *"
     - cron: "7 1-23/2 * * *"
@@ -52,7 +56,7 @@ jobs:
           BETS_PARI_FEED_URL: ${{ secrets.BETS_PARI_FEED_URL }}
           BETS_ODDSLINK_API_KEY: ${{ secrets.BETS_ODDSLINK_API_KEY }}
           BETS_API_SPORT_API_KEY: ${{ secrets.BETS_API_SPORT_API_KEY }}
-          BETS_POLL_BOOKMAKERS: ${{ github.event_name != 'schedule' || github.event.schedule == '7 0-23/2 * * *' }}
+          BETS_POLL_BOOKMAKERS: ${{ (github.event_name != 'schedule' && github.event_name != 'workflow_run') || github.event.schedule == '7 0-23/2 * * *' }}
           BETS_FACEIT_TOKEN: ${{ secrets.BETS_FACEIT_TOKEN }}
           BETS_FACEIT_CHAMPIONSHIPS: ${{ vars.BETS_FACEIT_CHAMPIONSHIPS }}
           BETS_PANDASCORE_TOKEN: ${{ secrets.BETS_PANDASCORE_TOKEN }}
