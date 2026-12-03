@@ -91,3 +91,24 @@ On the journal cohort, the day-cluster bootstrap 95% interval for the Brier diff
 All 11 eligible after-freeze Dota 2 series came from BLAST SLAM IX. The winner and map-count checks matched the [organizer's published final scores](https://blast.tv/dota/tournaments/blast-slam-ix/match) in all 11. The scored Dota cohort now has an external outcome check. It covers one tournament and has limited power for judging model quality.
 
 On GitHub Pages, visible Today and Live views can fetch the public OpenDota feed directly every minute. A successful empty response clears the previous direct Live results. A failed request falls back to fresh published observations. Browser-origin probing verified OpenDota's CORS header; the tested bo3.gg endpoint responded to the server probe but omitted that header. CS2 therefore continues to use published snapshots on Pages.
+
+## CS2 round form experiment
+
+The experimental winner model adds three inputs from archived map scores. The inputs measure the difference in recent round share, the difference after adjusting for the pre-series Dynamic Elo estimate, and the smaller of the two teams' effective map counts. Map observations have a 45-day half-life and their contribution shrinks toward neutral with a six-map prior. A map enters the replay only after its parent series result is available and after any later recorded map observation.
+
+Both LightGBM variants used the same training settings and series. For each of September, October, and November 2026 (Moscow time), the preceding month was reserved for calibration, and training used results already available before that calibration month. The experiment changes neither the deployed forecast nor the active model bundle.
+
+| Test month | Series | Baseline hits | Round form hits | Baseline Brier | Round form Brier |
+|---|---:|---:|---:|---:|---:|
+| September | 1,084 | 676 | 699 | 0.22307 | 0.22046 |
+| October | 1,093 | 678 | 689 | 0.22447 | 0.22304 |
+| November | 892 | 547 | 548 | 0.22619 | 0.22686 |
+| Total | 3,069 | 1,901 | 1,936 | 0.22448 | 0.22324 |
+
+The paired difference in Brier was −0.00124. The 95% interval obtained by resampling whole match days was [−0.00281, +0.00042]. A new chronological holdout is needed to confirm the improvement. The archived lineup sample is too short to test replacement effects over these same three months.
+
+```sh
+node scripts/research-data.mjs /tmp/bets-round-baseline.json --cs2-only
+node scripts/cs2-round-study.mjs /tmp/bets-round-baseline.json /tmp/bets-round-study.json
+python scripts/compare-cs2-round-form.py /tmp/bets-round-study.json
+```
