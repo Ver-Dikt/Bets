@@ -60,7 +60,13 @@ jobs:
           BETS_FACEIT_TOKEN: ${{ secrets.BETS_FACEIT_TOKEN }}
           BETS_FACEIT_CHAMPIONSHIPS: ${{ vars.BETS_FACEIT_CHAMPIONSHIPS }}
           BETS_PANDASCORE_TOKEN: ${{ secrets.BETS_PANDASCORE_TOKEN }}
-        run: node scripts/fixtures.mjs
+        shell: bash
+        run: |
+          if ! node scripts/fixtures.mjs; then
+            echo "::warning::Fixture sync failed. Retrying once."
+            sleep 10
+            node scripts/fixtures.mjs
+          fi
       - name: Commit public fixtures snapshot
         shell: bash
         run: |

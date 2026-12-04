@@ -1,4 +1,4 @@
-import {completedToday,compareCs2Market,compareCs2Blend,compareCs2Live,todayWatchlist} from '../src/daily.mjs';
+import {completedToday,compareCs2Market,compareCs2Blend,compareCs2Live,todayWatchlist,newestSchedule} from '../src/daily.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {dailyRows,tally,totalTally,confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,
@@ -316,4 +316,14 @@ test('daily watchlist excludes live, finished and already-started fixtures',()=>
   row('started','upcoming','2026-12-03T10:00:00Z'),row('next','upcoming',next),
   row('late-feed','upcoming',next,{forecast:{kickoff:'2026-12-03T10:00:00Z'}})];
  assert.deepEqual(todayWatchlist(rows,now).map(({event})=>event.id),['next']);
+});
+
+test('a failed or older schedule response preserves the last good snapshot',()=>{
+ const make=generatedAt=>({schemaVersion:1,generatedAt,fixtures:[]});
+ const now=Date.parse('2026-12-04T15:00:00Z');
+ const current=make('2026-12-04T12:00:00Z'), newer=make('2026-12-04T14:00:00Z');
+ assert.equal(newestSchedule(current,null,now),current);
+ assert.equal(newestSchedule(newer,current,now),newer);
+ assert.equal(newestSchedule(current,newer,now),newer);
+ assert.equal(newestSchedule(newer,make('2026-12-04T16:00:00Z'),now),newer);
 });

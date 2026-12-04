@@ -1,7 +1,7 @@
 import {seriesUpdate} from './live.mjs';
 import {dailyRows,tally,reviewPeriod,totalTally,errorReview,compareJournalWinners,
  confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,forecastPrice,pricedResults,compareCs2Market,compareCs2Blend,compareCs2Live,
- qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist} from './daily.mjs';
+ qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist,newestSchedule} from './daily.mjs';
 import {analyzeFixture,probabilitySteps} from './analysis.mjs';
 const modelNames={
  dynamicElo:'Dynamic Elo',glicko2:'Glicko-2',trueSkill:'TrueSkill',bradleyTerry:'Bradley–Terry',
@@ -21,7 +21,7 @@ const asNum=x=>x==null?'—':Number(x).toFixed(1);
 let matches=[],fixtures=[],journal=[],pariScreenshots=[],report=null,research=null,mapInsights=null,filters={view:(['#brief','#daily'].includes(location.hash)||new URLSearchParams(location.search).has('selection'))?'daily':'today',period:'today',tournament:'all',confidence:'all'},selected=null,expanded=false,loading=false,fixtureStatus=null;
 const assessments=new Map();
 const published=new Map();
-let playing=[],finished=[];
+let playing=[],finished=[],scheduleResults=[];
 const cs2ShortlistMode=()=>['cs2-shortlist','cs2-priced'].includes(filters.confidence);
 const agreementThreshold=()=>({ 'cs2-agreement':.55, 'cs2-agreement70':.70 })[filters.confidence];
 const expandedCs2Mode=()=>filters.confidence==='cs2-expanded';
@@ -102,7 +102,7 @@ function renderSources(){
  root.append(details);
  if(Number.isFinite(Date.parse(fixtureStatus.generatedAt))){
   const mins=(Date.now()-Date.parse(fixtureStatus.generatedAt))/60000;
-  $('fixture-update').textContent=(mins>90?'Устаревший снимок · ':'Обновлено · ')+shortTime(fixtureStatus.generatedAt);
+  $('fixture-update').textContent=(mins>scheduleFreshness/60000?'Устаревший снимок · ':'Обновлено · ')+shortTime(fixtureStatus.generatedAt);
  }else $('fixture-update').textContent='Время обновления неизвестно';
 }
 function renderFixtures(){
@@ -519,15 +519,50 @@ function renderAnalysis(){
 
  detail.append(paragraph('muted','Данные встречи: '+f.source+'. Время получения: '+shortTime(f.fetchedAt)+'. Расчёт использует только исходы до старта этого матча.'));
 }
-async function load(){
- if(loading)return;loading=true;
- const read=async(name)=>{const r=await fetch('./'+name+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error(name+' HTTP '+r.status);return r.json()};
- const [matchesResult,fixtureResult,reportResult,mapResult,journalResult,researchResult,pariScreenshotsResult]=await Promise.allSettled([read('snapshot.json'),read('fixtures.json'),read('report.json'),read('map-insights.json'),read('journal.json'),read('research.json'),read('pari-screenshots.json')]);
+const scheduleFreshness=90*60_000;
+const backupSchedule='https://raw.githubusercontent.com/Ver-Dikt/Bets/main/data/public/fixtures.json';
+function reportRefresh(message){
+ const status=$('refresh-status');
+ status.hidden=!message;
+ status.textContent=message;
+}
+async function load({manual=false}={}){
+ if(loading){
+  if(manual)reportRefresh('Проверка уже идёт…');
+  return;
+ }
+ loading=true;
+ const button=$('refresh'),previous=fixtureStatus;
+ button.disabled=true;
+ if(manual)reportRefresh('Проверяем расписание…');
+ try{
+  await loadSnapshots(manual);
+ }catch{
+  if(manual)reportRefresh('Не удалось обновить страницу. Попробуй ещё раз.');
+ }finally{
+  loading=false;
+  button.disabled=false;
+  if(!manual&&previous!==fixtureStatus&&$('refresh-status').textContent)
+   reportRefresh('Расписание получено · '+shortTime(fixtureStatus.generatedAt)+' МСК.');
+ }
+}
+async function loadSnapshots(manual){
+ const read=async(name)=>{const r=await fetch(name+'?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12_000)});if(!r.ok)throw Error(name+' HTTP '+r.status);return r.json()};
+ const previous=fixtureStatus;
+ const [matchesResult,fixtureResult,reportResult,mapResult,journalResult,researchResult,pariScreenshotsResult]=await Promise.allSettled([read('./snapshot.json'),read('./fixtures.json'),read('./report.json'),read('./map-insights.json'),read('./journal.json'),read('./research.json'),read('./pari-screenshots.json')]);
+ const checkedAt=Date.now();
+ let incoming=newestSchedule(null,fixtureResult.value,checkedAt), fromBackup=false;
+ if(manual&&(!incoming||checkedAt-Date.parse(incoming.generatedAt)>scheduleFreshness)){
+  try{
+   const backup=newestSchedule(incoming,await read(backupSchedule),Date.now());
+   fromBackup=backup!==incoming;
+   incoming=backup;
+  }catch{}
+ }
+ fixtureStatus=newestSchedule(previous,incoming,Date.now());
+ if(fixtureStatus!==previous)fixtures=fixtureStatus.fixtures.filter(f=>f&&f.id&&f.a&&f.b&&Number.isFinite(Date.parse(f.date))&&f.game==='cs2');
  if(matchesResult.status==='fulfilled'&&matchesResult.value?.schemaVersion===1&&Array.isArray(matchesResult.value.matches))
   matches=matchesResult.value.matches.filter(m=>m&&m.id&&m.a&&m.b&&(m.winner===m.a||m.winner===m.b)&&Number.isFinite(Date.parse(m.date))).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
- if(fixtureResult.status==='fulfilled'&&fixtureResult.value?.schemaVersion===1&&Array.isArray(fixtureResult.value.fixtures)){
-  fixtureStatus=fixtureResult.value;fixtures=fixtureStatus.fixtures.filter(f=>f&&f.id&&f.a&&f.b&&Number.isFinite(Date.parse(f.date))&&f.game==='cs2');
- }else{fixtureStatus=null;fixtures=[]}
  if(reportResult.status==='fulfilled'&&reportResult.value?.games)report=reportResult.value;
  if(mapResult.status==='fulfilled'&&mapResult.value?.schemaVersion===1)mapInsights=mapResult.value;
  if(journalResult.status==='fulfilled'&&Array.isArray(journalResult.value?.events)){
@@ -545,7 +580,7 @@ async function load(){
  const freshResults=Array.isArray(fixtureStatus?.completed)?fixtureStatus.completed:[];
  const recentResults=new Map(matches.map(row=>[row.id,row]));
  for(const row of freshResults)if(row?.id)recentResults.set(row.id,row);
- const scheduleResults=[...recentResults.values()];
+ scheduleResults=[...recentResults.values()];
  finished=completedToday(fixtures,journal,scheduleResults,now);
  const finishedIds=new Set(finished.map(f=>f.id));
  playing=inPlayFixtures(fixtures,journal,scheduleResults,now).filter(f=>!finishedIds.has(f.id));
@@ -555,10 +590,18 @@ async function load(){
  if(!selected&&available.length)selected=available[0];
  if(selected&&!available.some(f=>f.id===selected.id))selected=available[0]||null;
  if(selected){const fresh=available.find(f=>f.id===selected.id);if(fresh)selected=fresh}
- renderFixtures();renderAnalysis();renderWorkspace();loading=false;
+ renderFixtures();renderAnalysis();renderWorkspace();
+ if(manual){
+  const age=now-Date.parse(fixtureStatus?.generatedAt);
+  const at=fixtureStatus?' · снимок '+shortTime(fixtureStatus.generatedAt)+' МСК.':'.';
+  if(!incoming)reportRefresh('Источник не ответил'+at);
+  else if(age>scheduleFreshness)reportRefresh('Более свежего снимка пока нет'+at);
+  else if(fixtureStatus!==previous)reportRefresh((fromBackup?'Расписание получено из репозитория':'Расписание обновлено')+at);
+  else reportRefresh('Новых данных нет'+at);
+ }
 }
 $('show-more').onclick=()=>{expanded=!expanded;renderFixtures()};
-$('refresh').onclick=load;
+$('refresh').onclick=()=>load({manual:true});
 function syncTournaments(){
  const select=$('tournament');
  const names=[...new Set([...fixtures,...playing,...finished].map(f=>f.tournament).filter(Boolean))].sort();
@@ -723,10 +766,10 @@ function renderDaily(root){
  format.replaceChildren(new Option('Все форматы','all'),...['Bo1','Bo3','Bo5','Bo7'].map(name=>new Option(name,name)));
  format.value=filters.reviewFormat??'all';
  format.onchange=()=>{filters.reviewFormat=format.value;renderWorkspace()};
- const reload=el('button','tab','Обновить');reload.type='button';reload.onclick=load;
+ const reload=el('button','tab','Обновить');reload.type='button';reload.onclick=()=>load({manual:true});
  const controls=el('div','tabs');controls.append(chooser,period,format,reload);root.append(controls);
  const recordedRows=dailyRows({day:chooser.value,from:reviewPeriod(chooser.value,Number(period.value)),
-  fixtures:[],journal,matches,now:Date.now()}).filter(({forecast})=>forecast?.game==='cs2'&&
+  fixtures:[],journal,matches:scheduleResults,now:Date.now()}).filter(({forecast})=>forecast?.game==='cs2'&&
    forecast.probabilityBasis!=='map'&&(format.value==='all'||forecast.format===format.value));
  const rows=verifiedForecastRows(recordedRows,'cs2');
  const status=tally(recordedRows);
