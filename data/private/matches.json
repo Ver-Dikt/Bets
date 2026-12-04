@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T07:39:00.415Z",
+  "updatedAt": "2026-12-04T09:12:19.597Z",
   "matches": [
     {
       "finishedAt": "2025-11-28T12:05:27.698Z",
@@ -400519,6 +400519,1449 @@
       "tier": "s",
       "providerTeamIds": [
         "654",
+        "655"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T08:06:52.000Z",
+      "id": "cs-134447",
+      "discipline": "cs2",
+      "date": "2026-12-03T06:30:00.000Z",
+      "a": "FUT",
+      "b": "G2",
+      "winner": "FUT",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "PGL Major Singapore 2026",
+      "tier": "s",
+      "providerTeamIds": [
+        "20832",
+        "793"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T10:24:48.000Z",
+      "id": "cs-134443",
+      "discipline": "cs2",
+      "date": "2026-12-03T07:15:00.000Z",
+      "a": "BetBoom",
+      "b": "Legacy",
+      "winner": "Legacy",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "PGL Major Singapore 2026",
+      "tier": "s",
+      "providerTeamIds": [
+        "7498",
+        "8118"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T11:01:34.000Z",
+      "id": "cs-134446",
+      "discipline": "cs2",
+      "date": "2026-12-03T08:30:00.000Z",
+      "a": "Falcons",
+      "b": "1win",
+      "winner": "1win",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "PGL Major Singapore 2026",
+      "tier": "s",
+      "providerTeamIds": [
+        "2713",
+        "238"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T11:29:23.000Z",
+      "id": "cs-134990",
+      "discipline": "cs2",
+      "date": "2026-12-03T09:00:00.000Z",
+      "a": "FORZE Reload",
+      "b": "MOUZ NXT",
+      "winner": "FORZE Reload",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "CCT Europe 2026 Series 16",
+      "tier": "b",
+      "providerTeamIds": [
+        "10703",
+        "1455"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T10:54:55.000Z",
+      "id": "cs-135540",
+      "discipline": "cs2",
+      "date": "2026-12-03T09:10:00.000Z",
+      "a": "Toobisie",
+      "b": "STATE",
+      "winner": "STATE",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "United21 Season 59",
+      "tier": "c",
+      "providerTeamIds": [
+        "24977",
+        "10493"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T12:09:10.000Z",
+      "id": "cs-134877",
+      "discipline": "cs2",
+      "date": "2026-12-03T09:25:00.000Z",
+      "a": "Bebop",
+      "b": "Tulpar",
+      "winner": "Tulpar",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "European Pro League Series 11 Play-In",
+      "tier": "c",
+      "providerTeamIds": [
+        "22169",
+        "25749"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T11:55:23.000Z",
+      "id": "cs-135403",
+      "discipline": "cs2",
+      "date": "2026-12-03T10:10:00.000Z",
+      "a": "Zylic",
+      "b": "Animus Victoria",
+      "winner": "Zylic",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: Oceania - Cup 4",
+      "tier": "c",
+      "providerTeamIds": [
+        "25947",
+        "21004"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T13:15:53.000Z",
+      "id": "cs-134440",
+      "discipline": "cs2",
+      "date": "2026-12-03T10:45:00.000Z",
+      "a": "Vitality",
+      "b": "Astralis",
+      "winner": "Vitality",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "PGL Major Singapore 2026",
+      "tier": "s",
+      "providerTeamIds": [
+        "667",
+        "794"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T12:57:37.000Z",
+      "id": "cs-134605",
+      "discipline": "cs2",
+      "date": "2026-12-03T11:00:00.000Z",
+      "a": "GamerLegion",
+      "b": "SAW",
+      "winner": "GamerLegion",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "Journey Winter 2026",
+      "tier": "b",
+      "providerTeamIds": [
+        "594",
+        "312"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T13:12:06.000Z",
+      "id": "cs-134606",
+      "discipline": "cs2",
+      "date": "2026-12-03T11:00:00.000Z",
+      "a": "BIG",
+      "b": "EYEBALLERS",
+      "winner": "BIG",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "Journey Winter 2026",
+      "tier": "b",
+      "providerTeamIds": [
+        "756",
+        "3254"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T14:20:59.000Z",
+      "id": "cs-134445",
+      "discipline": "cs2",
+      "date": "2026-12-03T11:30:00.000Z",
+      "a": "FURIA",
+      "b": "Natus Vincere",
+      "winner": "FURIA",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "PGL Major Singapore 2026",
+      "tier": "s",
+      "providerTeamIds": [
+        "648",
+        "787"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T14:15:17.000Z",
+      "id": "cs-135541",
+      "discipline": "cs2",
+      "date": "2026-12-03T11:40:00.000Z",
+      "a": "Inner Circle Academy",
+      "b": "EAC",
+      "winner": "EAC",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "United21 Season 59",
+      "tier": "c",
+      "providerTeamIds": [
+        "22737",
+        "23942"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T14:04:18.000Z",
+      "id": "cs-134991",
+      "discipline": "cs2",
+      "date": "2026-12-03T12:00:00.000Z",
+      "a": "BAKS",
+      "b": "BASEMENT BOYS",
+      "winner": "BASEMENT BOYS",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "CCT Europe 2026 Series 16",
+      "tier": "b",
+      "providerTeamIds": [
+        "2924",
+        "19881"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T14:58:50.000Z",
+      "id": "cs-134544",
+      "discipline": "cs2",
+      "date": "2026-12-03T12:20:00.000Z",
+      "a": "Lunacy",
+      "b": "Drama",
+      "winner": "Lunacy",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": " CCT Europe 2026 Series 15",
+      "tier": "b",
+      "providerTeamIds": [
+        "25636",
+        "22812"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T14:38:17.000Z",
+      "id": "cs-134878",
+      "discipline": "cs2",
+      "date": "2026-12-03T12:30:00.000Z",
+      "a": "DONSTU",
+      "b": "Ryvex",
+      "winner": "DONSTU",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "European Pro League Series 11 Play-In",
+      "tier": "c",
+      "providerTeamIds": [
+        "18843",
+        "25028"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T16:40:05.000Z",
+      "id": "cs-134442",
+      "discipline": "cs2",
+      "date": "2026-12-03T13:40:00.000Z",
+      "a": "Aurora",
+      "b": "Ninjas in Pyjamas",
+      "winner": "Ninjas in Pyjamas",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "PGL Major Singapore 2026",
+      "tier": "s",
+      "providerTeamIds": [
+        "3598",
+        "785"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T16:45:35.000Z",
+      "id": "cs-134607",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "EYEBALLERS",
+      "b": "SAW",
+      "winner": "SAW",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "Journey Winter 2026",
+      "tier": "b",
+      "providerTeamIds": [
+        "3254",
+        "312"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T16:35:24.000Z",
+      "id": "cs-134608",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "BIG",
+      "b": "GamerLegion",
+      "winner": "BIG",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "Journey Winter 2026",
+      "tier": "b",
+      "providerTeamIds": [
+        "756",
+        "594"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T16:44:24.000Z",
+      "id": "cs-135479",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "bLight NV",
+      "b": "NEXVOID",
+      "winner": "NEXVOID",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "ESL Challenger League Season 52: Asia - Cup 4",
+      "tier": "c",
+      "providerTeamIds": [
+        "25949",
+        "22560"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T15:35:19.000Z",
+      "id": "cs-135480",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "Morningstar",
+      "b": "Revenge",
+      "winner": "Morningstar",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: Asia - Cup 4",
+      "tier": "c",
+      "providerTeamIds": [
+        "22125",
+        "11159"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T15:36:28.000Z",
+      "id": "cs-135481",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "Legion",
+      "b": "Avengers",
+      "winner": "Avengers",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "ESL Challenger League Season 52: Asia - Cup 4",
+      "tier": "c",
+      "providerTeamIds": [
+        "20962",
+        "25948"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T14:00:01.000Z",
+      "id": "cs-135483",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "YOTA",
+      "b": "The Huns",
+      "winner": "The Huns",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo1",
+      "resultKind": "technical",
+      "tournament": "ESL Challenger League Season 52: Asia - Cup 4",
+      "tier": "c",
+      "providerTeamIds": [
+        "25950",
+        "9127"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T15:16:28.000Z",
+      "id": "cs-135485",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "Nas",
+      "b": "THE GRIT",
+      "winner": "Nas",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: Asia - Cup 4",
+      "tier": "c",
+      "providerTeamIds": [
+        "25197",
+        "25951"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T16:47:07.000Z",
+      "id": "cs-135512",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "NT",
+      "b": "mellren",
+      "winner": "mellren",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "25265",
+        "23102"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T16:04:42.000Z",
+      "id": "cs-135513",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "Acend",
+      "b": "Balkan Outlaws",
+      "winner": "Acend",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "21980",
+        "25676"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T15:54:10.000Z",
+      "id": "cs-135517",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "33",
+      "b": "G2 Ares",
+      "winner": "33",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "22191",
+        "10994"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T15:36:01.000Z",
+      "id": "cs-135518",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "INFINITE",
+      "b": "VELQOR",
+      "winner": "INFINITE",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "1024",
+        "25953"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T15:57:44.000Z",
+      "id": "cs-135522",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "Inner Circle Academy",
+      "b": "Lavked",
+      "winner": "Inner Circle Academy",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "22737",
+        "23078"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T15:35:00.000Z",
+      "id": "cs-135523",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "PRIVATE",
+      "b": "MOUZ NXT",
+      "winner": "PRIVATE",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "25382",
+        "1455"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T15:50:44.000Z",
+      "id": "cs-135527",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "Johnny Speeds",
+      "b": "PCIFIC",
+      "winner": "Johnny Speeds",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "9847",
+        "6255"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T15:52:06.000Z",
+      "id": "cs-135528",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:00:00.000Z",
+      "a": "magic",
+      "b": "SAW Youngsters",
+      "winner": "magic",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "22218",
+        "1582"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T15:37:17.000Z",
+      "id": "cs-135484",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:15:00.000Z",
+      "a": "Kaleido",
+      "b": "TCG",
+      "winner": "Kaleido",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: Asia - Cup 4",
+      "tier": "c",
+      "providerTeamIds": [
+        "21032",
+        "1148"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T16:37:19.000Z",
+      "id": "cs-135482",
+      "discipline": "cs2",
+      "date": "2026-12-03T14:25:00.000Z",
+      "a": "Alter Ego",
+      "b": "WXM",
+      "winner": "Alter Ego",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "ESL Challenger League Season 52: Asia - Cup 4",
+      "tier": "c",
+      "providerTeamIds": [
+        "4170",
+        "25531"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T16:45:24.000Z",
+      "id": "cs-134992",
+      "discipline": "cs2",
+      "date": "2026-12-03T15:10:00.000Z",
+      "a": "ex-RUSTEC",
+      "b": "Leo",
+      "winner": "ex-RUSTEC",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "CCT Europe 2026 Series 16",
+      "tier": "b",
+      "providerTeamIds": [
+        "24857",
+        "5933"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T17:46:27.000Z",
+      "id": "cs-134545",
+      "discipline": "cs2",
+      "date": "2026-12-03T15:30:00.000Z",
+      "a": "MAYBE",
+      "b": "Spectre Esports",
+      "winner": "MAYBE",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": " CCT Europe 2026 Series 15",
+      "tier": "b",
+      "providerTeamIds": [
+        "24681",
+        "25932"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T19:10:42.000Z",
+      "id": "cs-134609",
+      "discipline": "cs2",
+      "date": "2026-12-03T17:20:00.000Z",
+      "a": "GamerLegion",
+      "b": "SAW",
+      "winner": "SAW",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "Journey Winter 2026",
+      "tier": "b",
+      "providerTeamIds": [
+        "594",
+        "312"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T19:16:30.000Z",
+      "id": "cs-134993",
+      "discipline": "cs2",
+      "date": "2026-12-03T18:00:00.000Z",
+      "a": "ex-ASTRAL",
+      "b": "Spectre Esports",
+      "winner": "Spectre Esports",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "CCT Europe 2026 Series 16",
+      "tier": "b",
+      "providerTeamIds": [
+        "25939",
+        "25932"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T20:46:38.000Z",
+      "id": "cs-135514",
+      "discipline": "cs2",
+      "date": "2026-12-03T18:00:00.000Z",
+      "a": "Balkan Outlaws",
+      "b": "NT",
+      "winner": "NT",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "25676",
+        "25265"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T20:32:58.000Z",
+      "id": "cs-135520",
+      "discipline": "cs2",
+      "date": "2026-12-03T18:00:00.000Z",
+      "a": "33",
+      "b": "INFINITE",
+      "winner": "33",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "22191",
+        "1024"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T19:30:36.000Z",
+      "id": "cs-135524",
+      "discipline": "cs2",
+      "date": "2026-12-03T18:00:00.000Z",
+      "a": "MOUZ NXT",
+      "b": "Lavked",
+      "winner": "MOUZ NXT",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "1455",
+        "23078"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T19:53:14.000Z",
+      "id": "cs-135525",
+      "discipline": "cs2",
+      "date": "2026-12-03T18:00:00.000Z",
+      "a": "PRIVATE",
+      "b": "Inner Circle Academy",
+      "winner": "Inner Circle Academy",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "25382",
+        "22737"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T21:07:25.000Z",
+      "id": "cs-135529",
+      "discipline": "cs2",
+      "date": "2026-12-03T18:00:00.000Z",
+      "a": "SAW Youngsters",
+      "b": "PCIFIC",
+      "winner": "SAW Youngsters",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "1582",
+        "6255"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T20:48:54.000Z",
+      "id": "cs-135530",
+      "discipline": "cs2",
+      "date": "2026-12-03T18:00:00.000Z",
+      "a": "magic",
+      "b": "Johnny Speeds",
+      "winner": "magic",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "22218",
+        "9847"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T20:12:09.000Z",
+      "id": "cs-134546",
+      "discipline": "cs2",
+      "date": "2026-12-03T18:15:00.000Z",
+      "a": "Butterfly",
+      "b": "Noir Verse",
+      "winner": "Noir Verse",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": " CCT Europe 2026 Series 15",
+      "tier": "b",
+      "providerTeamIds": [
+        "24855",
+        "24506"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T18:15:01.000Z",
+      "id": "cs-135515",
+      "discipline": "cs2",
+      "date": "2026-12-03T18:15:00.000Z",
+      "a": "Acend",
+      "b": "mellren",
+      "winner": "Acend",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo1",
+      "resultKind": "technical",
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "21980",
+        "23102"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T20:53:46.000Z",
+      "id": "cs-135519",
+      "discipline": "cs2",
+      "date": "2026-12-03T18:15:00.000Z",
+      "a": "G2 Ares",
+      "b": "VELQOR",
+      "winner": "G2 Ares",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "ESL Challenger League Season 52: Europe - Cup 13",
+      "tier": "c",
+      "providerTeamIds": [
+        "10994",
+        "25953"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T20:37:17.000Z",
+      "id": "cs-135400",
+      "discipline": "cs2",
+      "date": "2026-12-03T19:15:00.000Z",
+      "a": "NOORG",
+      "b": "QUINTESSÊNCIA",
+      "winner": "QUINTESSÊNCIA",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo1",
+      "wins": [
+        0,
+        1
+      ],
+      "tournament": "Gamers Club Liga Série A: December 2026",
+      "tier": "c",
+      "providerTeamIds": [
+        "321",
+        "23217"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T20:53:39.000Z",
+      "id": "cs-135548",
+      "discipline": "cs2",
+      "date": "2026-12-03T19:15:00.000Z",
+      "a": "Ryvask",
+      "b": "RUSH",
+      "winner": "RUSH",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "Gamers Club Liga Série A: December 2026",
+      "tier": "c",
+      "providerTeamIds": [
+        "25945",
+        "24574"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T22:00:01.000Z",
+      "id": "cs-135419",
+      "discipline": "cs2",
+      "date": "2026-12-03T22:00:00.000Z",
+      "a": "MEIA NOITE",
+      "b": "BESTIA",
+      "winner": "BESTIA",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo1",
+      "resultKind": "technical",
+      "tournament": "ESL Challenger League Season 52: South America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "25011",
+        "5701"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T00:19:59.000Z",
+      "id": "cs-135421",
+      "discipline": "cs2",
+      "date": "2026-12-03T22:00:00.000Z",
+      "a": "Isurus",
+      "b": "Galorys",
+      "winner": "Galorys",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "ESL Challenger League Season 52: South America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "591",
+        "10049"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T00:38:40.000Z",
+      "id": "cs-135422",
+      "discipline": "cs2",
+      "date": "2026-12-03T22:00:00.000Z",
+      "a": "paiN",
+      "b": "RED Canids Academy",
+      "winner": "paiN",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "ESL Challenger League Season 52: South America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "637",
+        "16743"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T23:29:12.000Z",
+      "id": "cs-135423",
+      "discipline": "cs2",
+      "date": "2026-12-03T22:00:00.000Z",
+      "a": "ALKA",
+      "b": "BARCA",
+      "winner": "BARCA",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "ESL Challenger League Season 52: South America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "23043",
+        "25580"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T01:19:53.000Z",
+      "id": "cs-135425",
+      "discipline": "cs2",
+      "date": "2026-12-03T22:00:00.000Z",
+      "a": "AXORFY",
+      "b": "Procyon",
+      "winner": "Procyon",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        1,
+        2
+      ],
+      "tournament": "ESL Challenger League Season 52: South America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "25666",
+        "898"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T23:30:50.000Z",
+      "id": "cs-135426",
+      "discipline": "cs2",
+      "date": "2026-12-03T22:00:00.000Z",
+      "a": "DENDELE",
+      "b": "BTH",
+      "winner": "DENDELE",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: South America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "24956",
+        "1570"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T00:40:31.000Z",
+      "id": "cs-135420",
+      "discipline": "cs2",
+      "date": "2026-12-03T22:15:00.000Z",
+      "a": "Turma do Pagode",
+      "b": "Low Cortisol BR",
+      "winner": "Turma do Pagode",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "ESL Challenger League Season 52: South America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "4122",
+        "25343"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-03T23:36:57.000Z",
+      "id": "cs-135424",
+      "discipline": "cs2",
+      "date": "2026-12-03T22:15:00.000Z",
+      "a": "ShindeN",
+      "b": "BORRACHEIROS",
+      "winner": "ShindeN",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: South America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "11174",
+        "24668"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T03:56:17.000Z",
+      "id": "cs-135449",
+      "discipline": "cs2",
+      "date": "2026-12-04T02:00:00.000Z",
+      "a": "Club 333",
+      "b": "Without a Roof",
+      "winner": "Without a Roof",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "ESL Challenger League Season 52: North America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "22924",
+        "4077"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T03:37:09.000Z",
+      "id": "cs-135450",
+      "discipline": "cs2",
+      "date": "2026-12-04T02:00:00.000Z",
+      "a": "Desi Boyz",
+      "b": "EMPIRE",
+      "winner": "Desi Boyz",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: North America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "22599",
+        "331"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T03:35:26.000Z",
+      "id": "cs-135451",
+      "discipline": "cs2",
+      "date": "2026-12-04T02:00:00.000Z",
+      "a": "Kodex",
+      "b": "regain",
+      "winner": "regain",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "ESL Challenger League Season 52: North America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "25112",
+        "9655"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T05:31:01.000Z",
+      "id": "cs-135452",
+      "discipline": "cs2",
+      "date": "2026-12-04T02:00:00.000Z",
+      "a": "LAG",
+      "b": "NuTorious",
+      "winner": "LAG",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "ESL Challenger League Season 52: North America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "5345",
+        "9018"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T03:16:55.000Z",
+      "id": "cs-135453",
+      "discipline": "cs2",
+      "date": "2026-12-04T02:00:00.000Z",
+      "a": "FarmVille",
+      "b": "Marsborne",
+      "winner": "Marsborne",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        0,
+        2
+      ],
+      "tournament": "ESL Challenger League Season 52: North America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "22120",
+        "19187"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T04:35:09.000Z",
+      "id": "cs-135454",
+      "discipline": "cs2",
+      "date": "2026-12-04T02:00:00.000Z",
+      "a": "Overtake Sector",
+      "b": "Villainous",
+      "winner": "Overtake Sector",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "ESL Challenger League Season 52: North America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "23579",
+        "1475"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T03:59:29.000Z",
+      "id": "cs-135455",
+      "discipline": "cs2",
+      "date": "2026-12-04T02:00:00.000Z",
+      "a": "DETONATE",
+      "b": "Iowa Stormboar",
+      "winner": "DETONATE",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: North America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "1618",
+        "24126"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T03:15:53.000Z",
+      "id": "cs-135456",
+      "discipline": "cs2",
+      "date": "2026-12-04T02:00:00.000Z",
+      "a": "Voca",
+      "b": "Wanted Goons",
+      "winner": "Voca",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        0
+      ],
+      "tournament": "ESL Challenger League Season 52: North America - Cup 4",
+      "tier": "b",
+      "providerTeamIds": [
+        "21840",
+        "7536"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T07:29:09.000Z",
+      "id": "cs-134451",
+      "discipline": "cs2",
+      "date": "2026-12-04T04:00:00.000Z",
+      "a": "G2",
+      "b": "Legacy",
+      "winner": "G2",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "PGL Major Singapore 2026",
+      "tier": "s",
+      "providerTeamIds": [
+        "793",
+        "8118"
+      ]
+    },
+    {
+      "finishedAt": "2026-12-04T06:50:49.000Z",
+      "id": "cs-134452",
+      "discipline": "cs2",
+      "date": "2026-12-04T04:00:00.000Z",
+      "a": "MOUZ",
+      "b": "Nemiga",
+      "winner": "MOUZ",
+      "source": "bo3.gg (unofficial)",
+      "kind": "series",
+      "format": "Bo3",
+      "wins": [
+        2,
+        1
+      ],
+      "tournament": "PGL Major Singapore 2026",
+      "tier": "s",
+      "providerTeamIds": [
+        "765",
         "655"
       ]
     }
