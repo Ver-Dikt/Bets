@@ -10,6 +10,12 @@ const recordedMus={
  'bo3-133422':'FlyQuest'
 };
 
+export function newestSchedule(current,candidate,now){
+ const timestamp=Date.parse(candidate?.generatedAt);
+ if(candidate?.schemaVersion!==1||!Array.isArray(candidate.fixtures)||!Number.isFinite(timestamp)||timestamp>now+60_000)return current;
+ return !current||timestamp>Date.parse(current.generatedAt)?candidate:current;
+}
+
 export function dailyRows({day,from=day,fixtures,journal,matches,brief,mus={},now}){
  const inPeriod=value=>{
   const key=moscowDay(value);

@@ -105,7 +105,8 @@ details p{color:#92a9bf;font-size:12px;line-height:1.6}details h3{font-size:13px
 <div class="content" id="workspace-matches">
  <section class="left">
   <div class="panel"><div class="panel-heading"><h2>Расписание матчей</h2><span class="pill" id="fixture-update">Проверка источников</span></div>
-   <div class="tabs" aria-label="Расписание"><button class="tab" id="refresh" title="Проверить последний опубликованный снимок">↻</button></div>
+   <div class="tabs" aria-label="Расписание"><button class="tab" id="refresh" type="button">Обновить расписание</button></div>
+   <p class="muted" id="refresh-status" role="status" hidden></p>
    <div class="filter-grid" id="prematch-filters">
      <label>Период<select id="period"><option value="today">Сегодня</option><option value="live">В игре</option><option value="tomorrow">Завтра</option><option value="all">Все предстоящие</option></select></label>
      <label>Турнир<select id="tournament"><option value="all">Все турниры</option></select></label>
