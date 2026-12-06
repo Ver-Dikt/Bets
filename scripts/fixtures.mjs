@@ -145,9 +145,16 @@ const recent=await Promise.allSettled([
 const latest=[];
 for(const [index,entry] of recent.entries()){
  const key=['cs2-results','cs2-results-by-id'][index];
- status[key]={ok:entry.status==='fulfilled',checkedAt:new Date().toISOString(),source:'bo3.gg'};
- if(entry.status==='fulfilled')latest.push(...entry.value);
- else console.warn(key,entry.reason?.message);
+ const checkedAt=new Date().toISOString();
+ const ok=entry.status==='fulfilled';
+ const prior=previous?.sources?.[key];
+ const lastSuccessAt=ok?checkedAt:prior?.lastSuccessAt??(prior?.ok?prior.checkedAt:null);
+ status[key]={ok,checkedAt,lastSuccessAt,source:'bo3.gg'};
+ if(ok)latest.push(...entry.value);
+ else {
+  status[key].error=String(entry.reason?.message??'Источник недоступен');
+  console.warn(key,status[key].error);
+ }
 }
 const receivedAt=new Date().toISOString();
 const earlierResults=Array.isArray(previous?.completed)?previous.completed:[];
@@ -157,11 +164,16 @@ const history=mergedHistory.archive.matches.filter(row=>row.discipline==='cs2');
 const finished=[...results,...latest.filter(row=>row.discipline==='cs2').map(row=>({...row,status:'finished'}))];
 const forecastAt=new Date().toISOString();
 let reviewed=[];
-if(process.env.BETS_RESULT_REVIEW_PATH){
- const entries=JSON.parse(await readFile(resolve(process.env.BETS_RESULT_REVIEW_PATH),'utf8'));
- if(!Array.isArray(entries))throw Error('Invalid manual results manifest');
- reviewed=entries.map(entry=>auditResult(entry,tracked.find(r=>r.fixtureId===entry.fixtureId),Date.parse(forecastAt))).filter(Boolean);
- status.reviewed={ok:true,source:'Ручная сверка',results:reviewed.length,rejected:entries.length-reviewed.length};
+const reviewPath=process.env.BETS_RESULT_REVIEW_PATH;
+const entries=reviewPath
+ ?JSON.parse(await readFile(resolve(reviewPath),'utf8'))
+ :JSON.parse(await readFile(resolve('data/public/reviewed-results.json'),'utf8'));
+if(!Array.isArray(entries))throw Error('Invalid manual results manifest');
+if(entries.length){
+ const trackedById=new Map(tracked.map(row=>[row.fixtureId,row]));
+ const candidates=entries.filter(entry=>trackedById.has(entry.fixtureId));
+ reviewed=candidates.map(entry=>auditResult(entry,trackedById.get(entry.fixtureId),Date.parse(forecastAt))).filter(Boolean);
+ status.reviewed={ok:true,source:'Ручная сверка',checkedAt:forecastAt,results:reviewed.length,rejected:candidates.length-reviewed.length};
 }
 try{
  const external=await faceitResults(tracked,Date.parse(forecastAt),{token:process.env.BETS_FACEIT_TOKEN,championships:process.env.BETS_FACEIT_CHAMPIONSHIPS});

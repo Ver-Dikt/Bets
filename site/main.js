@@ -89,6 +89,13 @@ function renderSources(){
  const root=$('source-warning');root.replaceChildren();
  if(!fixtureStatus){root.append(el('div','source-warning','Нет опубликованного снимка расписания. Придумывать матчи нельзя.'));return}
  if(fixtureStatus.sources?.cs2?.ok===false)root.append(el('div','source-warning','Расписание CS2 может быть неполным.'));
+ const byDate=fixtureStatus.sources?.['cs2-results'];
+ const byId=fixtureStatus.sources?.['cs2-results-by-id'];
+ if(byDate?.ok===false&&byId?.ok===false){
+  const last=[byDate.lastSuccessAt,byId.lastSuccessAt].filter(Boolean).sort().at(-1);
+  root.append(el('div','source-warning','bo3.gg не обновил результаты.'+
+   (last?' Последняя успешная загрузка · '+shortTime(last):' Время последней успешной загрузки неизвестно.')));
+ }
  const now=Date.now();
  const upcoming=fixtures.filter(f=>f.status==='upcoming'&&Date.parse(f.date)>now);
  const priced=upcoming.filter(f=>[f.bookPrice,f.pari].some(board=>board?.mode==='feed'&&Date.parse(board.freshUntil)>now));

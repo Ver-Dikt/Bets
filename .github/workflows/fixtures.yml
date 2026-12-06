@@ -24,6 +24,7 @@ on:
       - "src/result-sources.mjs"
       - "data/private/research-models.json"
       - "scripts/fixtures.mjs"
+      - "data/public/reviewed-results.json"
       - ".github/workflows/fixtures.yml"
 permissions:
   contents: write
