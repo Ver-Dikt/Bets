@@ -295,5 +295,159 @@
     "observedAt": "2026-12-06T03:51:51.404Z",
     "mapCount": 2,
     "url": "https://www.hltv.org/matches/2400996/wanted-goons-vs-iowa-stormboar-esl-challenger-league-season-52-north-america-cup-4"
+  },
+  {
+    "fixtureId": "agenda-cs2-1817173",
+    "format": "Bo3",
+    "a": "MOUZ",
+    "b": "Spirit",
+    "winner": "Spirit",
+    "startedAt": "2026-12-06T12:20:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 3,
+    "url": "https://www.hltv.org/matches/2400788/mouz-vs-spirit-pgl-major-singapore-2026"
+  },
+  {
+    "fixtureId": "agenda-cs2-1818320",
+    "format": "Bo3",
+    "a": "Nuclear TigeRES",
+    "b": "33",
+    "winner": "Nuclear TigeRES",
+    "startedAt": "2026-12-06T16:35:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 2,
+    "url": "https://www.hltv.org/matches/2400696/nuclear-tigeres-vs-33-cct-2026-europe-series-15"
+  },
+  {
+    "fixtureId": "bo3-135295",
+    "format": "Bo3",
+    "a": "Fire Flux",
+    "b": "Spirit Academy Green",
+    "winner": "Fire Flux",
+    "startedAt": "2026-12-06T16:30:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 2,
+    "url": "https://www.hltv.org/matches/2401072/fire-flux-vs-spirit-academy-green-esea-advanced-season-59-europe"
+  },
+  {
+    "fixtureId": "bo3-135004",
+    "format": "Bo3",
+    "a": "Phantom",
+    "b": "Hype Tech",
+    "winner": "Phantom",
+    "startedAt": "2026-12-06T15:00:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 2,
+    "url": "https://www.hltv.org/matches/2400844/phantom-vs-hype-tech-cct-2026-europe-series-16"
+  },
+  {
+    "fixtureId": "bo3-135500",
+    "format": "Bo3",
+    "a": "TYLOO",
+    "b": "Kaleido",
+    "winner": "TYLOO",
+    "startedAt": "2026-12-06T14:00:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 2,
+    "url": "https://www.hltv.org/matches/2401025/tyloo-vs-kaleido-esl-challenger-league-season-52-asia-pacific-cup-4"
+  },
+  {
+    "fixtureId": "bo3-135629",
+    "format": "Bo3",
+    "a": "Vexar",
+    "b": "DONSTU",
+    "winner": "Vexar",
+    "startedAt": "2026-12-06T11:30:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 3,
+    "url": "https://www.hltv.org/matches/2401082/vexar-vs-donstu-european-pro-league-series-11"
+  },
+  {
+    "fixtureId": "bo3-135003",
+    "format": "Bo3",
+    "a": "Johnny Speeds",
+    "b": "Leo",
+    "winner": "Leo",
+    "startedAt": "2026-12-06T12:00:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 2,
+    "url": "https://www.hltv.org/matches/2400843/johnny-speeds-vs-leo-cct-2026-europe-series-16"
+  },
+  {
+    "fixtureId": "bo3-135411",
+    "format": "Bo3",
+    "a": "Rooster",
+    "b": "Ground Zero",
+    "winner": "Ground Zero",
+    "startedAt": "2026-12-06T10:00:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 3,
+    "url": "https://www.hltv.org/matches/2400945/rooster-vs-ground-zero-esl-challenger-league-season-52-oceania-cup-4"
+  },
+  {
+    "fixtureId": "bo3-135412",
+    "format": "Bo3",
+    "a": "Abyssal",
+    "b": "MARKandLARRY",
+    "winner": "Abyssal",
+    "startedAt": "2026-12-06T10:00:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 3,
+    "url": "https://www.hltv.org/matches/2400944/abyssal-vs-markandlarry-esl-challenger-league-season-52-oceania-cup-4"
+  },
+  {
+    "fixtureId": "bo3-135628",
+    "format": "Bo3",
+    "a": "Leo",
+    "b": "Drama",
+    "winner": "Drama",
+    "startedAt": "2026-12-06T09:00:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 3,
+    "url": "https://www.hltv.org/matches/2401081/leo-vs-drama-european-pro-league-series-11"
+  },
+  {
+    "fixtureId": "bo3-135002",
+    "format": "Bo3",
+    "a": "NT",
+    "b": "Lunacy",
+    "winner": "NT",
+    "startedAt": "2026-12-06T09:00:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 2,
+    "url": "https://www.hltv.org/matches/2400842/nt-vs-lunacy-cct-2026-europe-series-16"
+  },
+  {
+    "fixtureId": "agenda-cs2-1848680",
+    "format": "Bo3",
+    "a": "regain",
+    "b": "Villainous",
+    "winner": "regain",
+    "startedAt": "2026-12-06T02:00:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 2,
+    "url": "https://www.hltv.org/matches/2401001/regain-vs-villainous-esl-challenger-league-season-52-north-america-cup-4"
+  },
+  {
+    "fixtureId": "bo3-135557",
+    "format": "Bo3",
+    "a": "EAC",
+    "b": "STATE",
+    "winner": "STATE",
+    "startedAt": "2026-12-06T09:15:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 2,
+    "url": "https://bo3.gg/matches/state-vs-esport-academy-copenhagen-06-12-2026"
+  },
+  {
+    "fixtureId": "bo3-135578",
+    "format": "Bo3",
+    "a": "BESTIA Academy",
+    "b": "QUINTESSÊNCIA",
+    "winner": "QUINTESSÊNCIA",
+    "startedAt": "2026-12-05T21:00:00.000Z",
+    "observedAt": "2026-12-06T18:58:20.569Z",
+    "mapCount": 3,
+    "url": "https://bo3.gg/pl/matches/bestia-academy-vs-quintessencia-05-12-2026"
   }
 ]
