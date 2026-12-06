@@ -1,25 +1,91 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T20:41:54.206734+00:00",
+  "generatedAt": "2026-12-06T07:48:43.196180+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
   "historicalMaps": 34155,
   "insights": {
-    "agenda-cs2-1853330": {
+    "agenda-cs2-1817171": {
       "status": "missing-team-identifiers"
     },
-    "agenda-cs2-1848597": {
+    "agenda-cs2-1817172": {
       "status": "missing-team-identifiers"
     },
-    "agenda-cs2-1848598": {
+    "agenda-cs2-1818321": {
       "status": "missing-team-identifiers"
     },
-    "agenda-cs2-1848599": {
+    "agenda-cs2-1832139": {
       "status": "missing-team-identifiers"
     },
-    "agenda-cs2-1848600": {
+    "agenda-cs2-1852547": {
       "status": "missing-team-identifiers"
     },
-    "agenda-cs2-1822932": {
+    "agenda-cs2-1854536": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1848555": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1848556": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1848559": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1848560": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1817173": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1852548": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1854537": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1818323": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1832140": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1848627": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1848628": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1848637": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1848638": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1818320": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1832141": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1846626": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1818322": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1832142": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1848590": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1848591": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1848601": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1848602": {
       "status": "missing-team-identifiers"
     }
   }
