@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {polymarketFixtures,polymarketResults} from '../src/polymarket-cs2.mjs';
+import {polymarketFixtures,polymarketResults,restoreLiveForecastFixtures} from '../src/polymarket-cs2.mjs';
 import {linkSupplementalSchedule} from '../src/oddslink-schedule.mjs';
 import {inPlayFixtures} from '../src/daily.mjs';
 import {reconcilePaper} from '../src/settlement.mjs';
@@ -40,6 +40,14 @@ test('the open page refreshes an identified match and waits for settlement when 
  assert.equal(refreshPolymarketStatus([current],{id:'10310',events:[ended]},at)[0].awaitingResult,true);
  assert.deepEqual(refreshPolymarketStatus(base,{id:'10310',events:[event]},at+15*60000),base);
  assert.deepEqual(refreshPolymarketStatus([scheduled],{id:'10310',events:[event]},at),[scheduled]);
+});
+
+test('a provider switch keeps the forecast ID and removes the duplicate live card',()=>{
+ const observations=polymarketFixtures([event],at);
+ const previous=[{...observations[0],status:'upcoming'}];
+ const canonical=restoreLiveForecastFixtures(previous,observations,[record]);
+ const live=linkSupplementalSchedule(canonical,observations);
+ assert.deepEqual(live.map(x=>[x.id,x.a,x.b,x.status]),[[record.fixtureId,record.a,record.b,'live']]);
 });
 
 test('settlement requires agreement between full map scores and the resolved series market',()=>{

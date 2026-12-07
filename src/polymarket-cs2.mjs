@@ -8,6 +8,10 @@ const hour=3600000;
 const jsonArray=value=>{
  try{const x=JSON.parse(value);return Array.isArray(x)?x:[];}catch{return [];}
 };
+const sameSeries=(a,b)=>a.format===b.format&&sameTeams(a,b)&&
+ Math.abs(Date.parse(a.date)-Date.parse(b.date))<=30*60000;
+const matchingForecasts=(match,records)=>records.filter(r=>sameSeries(match,{...r,date:r.kickoff})&&
+ Date.parse(r.createdAt)<Date.parse(match.date));
 
 function identity(event){
  const title=/^Counter-Strike: (.+?) vs (.+?) \(BO([1357])\) - (.+)$/i.exec(event?.title??'');
@@ -32,6 +36,26 @@ export function polymarketFixtures(events,at){
    status:live?'live':'upcoming',liveSource:live?polymarketSource:undefined,
    fetchedAt:new Date(live?Date.parse(event.updatedAt):at).toISOString()}];
  });
+}
+
+export function restoreLiveForecastFixtures(fixtures,observations,records){
+ const current=new Map(fixtures.map(row=>[row.id,row]));
+ for(const observation of observations){
+  if(observation.status!=='live')continue;
+  const saved=matchingForecasts(observation,records);
+  if(saved.length!==1||observations.filter(other=>sameSeries(observation,other)).length!==1)continue;
+  const [record]=saved;
+  const canonical=current.get(record.fixtureId);
+  if(canonical){
+   if(canonical.id!==observation.id)current.delete(observation.id);
+   continue;
+  }
+  if([...current.values()].some(row=>row.source!==polymarketSource&&sameSeries(row,observation)))continue;
+  current.delete(observation.id);
+  current.set(record.fixtureId,{...observation,id:record.fixtureId,a:record.a,b:record.b,date:record.kickoff,
+   tournament:record.tournament,source:record.source,status:'upcoming',providerIds:record.providerIds});
+ }
+ return [...current.values()];
 }
 
 export function polymarketResults(events,records,at){
@@ -64,8 +88,7 @@ export function polymarketResults(events,records,at){
    mapWins[rounds[0]>rounds[1]?0:1]++;
   }
   if(mapWins[0]!==wins[0]||mapWins[1]!==wins[1])return [];
-  const candidates=records.filter(r=>r.game==='cs2'&&r.format===match.format&&sameTeams(r,match)&&
-   Math.abs(Date.parse(r.kickoff)-Date.parse(match.date))<=30*60000&&Date.parse(r.createdAt)<Date.parse(match.date));
+  const candidates=matchingForecasts(match,records);
   if(candidates.length!==1)return [];
   const [record]=candidates;
   const result=auditResult({...match,fixtureId:record.fixtureId,startedAt:match.date,observedAt:offer.closedTime,
