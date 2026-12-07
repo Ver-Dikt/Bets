@@ -4,6 +4,7 @@ import {polymarketFixtures,polymarketResults} from '../src/polymarket-cs2.mjs';
 import {linkSupplementalSchedule} from '../src/oddslink-schedule.mjs';
 import {inPlayFixtures} from '../src/daily.mjs';
 import {reconcilePaper} from '../src/settlement.mjs';
+import {refreshPolymarketStatus} from '../src/polymarket-live.mjs';
 
 const start='2026-12-07T18:30:00Z';
 const at=Date.parse('2026-12-07T20:01:00Z');
@@ -25,6 +26,20 @@ test('a current live observation attaches to the existing fixture and expires af
  assert.equal(linked.score,undefined);
  assert.ok(inPlayFixtures([linked],[],[],at)[0].confirmed);
  assert.equal(inPlayFixtures([linked],[],[],at+15*60000)[0].confirmed,false);
+});
+
+test('the open page refreshes an identified match and waits for settlement when it ends',()=>{
+ const scheduleAt=Date.parse(start)-60000;
+ const prematch=polymarketFixtures([{...event,live:null}],scheduleAt);
+ const base=linkSupplementalSchedule([scheduled],prematch);
+ const [current]=refreshPolymarketStatus(base,{id:'10310',events:[event]},at);
+ assert.equal(current.id,scheduled.id);
+ assert.equal(current.status,'live');
+ assert.equal(current.polymarketSlug,event.slug);
+ const ended={...event,live:false,ended:true};
+ assert.equal(refreshPolymarketStatus([current],{id:'10310',events:[ended]},at)[0].awaitingResult,true);
+ assert.deepEqual(refreshPolymarketStatus(base,{id:'10310',events:[event]},at+15*60000),base);
+ assert.deepEqual(refreshPolymarketStatus([scheduled],{id:'10310',events:[event]},at),[scheduled]);
 });
 
 test('settlement requires agreement between full map scores and the resolved series market',()=>{

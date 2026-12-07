@@ -18,6 +18,7 @@ on:
       - "src/bookmaker-feeds.mjs"
       - "src/oddslink-schedule.mjs"
       - "src/polymarket-cs2.mjs"
+      - "src/polymarket-live.mjs"
       - "src/reviewed-schedule.mjs"
       - "src/schedule-identities.mjs"
       - "data/public/reviewed-schedule.json"

@@ -1,4 +1,5 @@
 import {seriesUpdate} from './live.mjs';
+import {polymarketSeriesURL,refreshPolymarketStatus} from './polymarket-live.mjs';
 import {dailyRows,tally,reviewPeriod,totalTally,errorReview,compareJournalWinners,
  confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,forecastPrice,pricedResults,compareCs2Market,compareCs2Blend,compareCs2Live,
  qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist,newestSchedule} from './daily.mjs';
@@ -403,8 +404,8 @@ function renderAnalysis(){
   const score=mapScore||kills;
   const metric=mapScore?'Счёт по картам · ':kills?'Убийства на текущей карте · ':'';
   live.append(compBox(f.confirmed?'Последний снимок матча':'Статус матча',
-   score?f.a+' '+score.join(' : ')+' '+f.b:f.confirmed?'В игре':'Время старта прошло',
-   f.confirmed?metric+observed+' · '+(f.liveSource??f.source):'Подтверждение старта или результата ещё не поступило.'));
+   score?f.a+' '+score.join(' : ')+' '+f.b:f.confirmed?'В игре':f.awaitingResult?'Матч завершён':'Время старта прошло',
+   f.confirmed?metric+observed+' · '+(f.liveSource??f.source):f.awaitingResult?'Ждём проверенный итог.':'Подтверждение старта или результата ещё не поступило.'));
   const liveUrl=f.liveSourceUrl??f.sourceUrl;
   if(f.confirmed&&f.liveSource==='Polymarket'&&/^https:\/\/polymarket\.com\/event\/cs2-[a-z\d-]+$/.test(liveUrl??'')){
    const link=el('a','','Счёт и статус на Polymarket');
@@ -567,6 +568,7 @@ async function load({manual=false}={}){
 async function loadSnapshots(manual){
  const read=async(name)=>{const r=await fetch(name+'?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12_000)});if(!r.ok)throw Error(name+' HTTP '+r.status);return r.json()};
  const previous=fixtureStatus;
+ const live=fetch(polymarketSeriesURL,{signal:AbortSignal.timeout(4500)}).then(response=>response.ok?response.json():null).catch(()=>null);
  const [matchesResult,fixtureResult,reportResult,mapResult,journalResult,researchResult,pariScreenshotsResult]=await Promise.allSettled([read('./snapshot.json'),read('./fixtures.json'),read('./report.json'),read('./map-insights.json'),read('./journal.json'),read('./research.json'),read('./pari-screenshots.json')]);
  const checkedAt=Date.now();
  let incoming=newestSchedule(null,fixtureResult.value,checkedAt), fromBackup=false;
@@ -579,7 +581,8 @@ async function loadSnapshots(manual){
   }catch{}
  }
  fixtureStatus=newestSchedule(previous,incoming,Date.now());
- if(fixtureStatus!==previous)fixtures=fixtureStatus.fixtures.filter(f=>f&&f.id&&f.a&&f.b&&Number.isFinite(Date.parse(f.date))&&f.game==='cs2');
+ const base=(fixtureStatus?.fixtures??[]).filter(f=>f&&f.id&&f.a&&f.b&&Number.isFinite(Date.parse(f.date))&&f.game==='cs2');
+ fixtures=refreshPolymarketStatus(base,await live,Date.now());
  if(matchesResult.status==='fulfilled'&&matchesResult.value?.schemaVersion===1&&Array.isArray(matchesResult.value.matches))
   matches=matchesResult.value.matches.filter(m=>m&&m.id&&m.a&&m.b&&(m.winner===m.a||m.winner===m.b)&&Number.isFinite(Date.parse(m.date))).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
  if(reportResult.status==='fulfilled'&&reportResult.value?.games)report=reportResult.value;

@@ -1,9 +1,9 @@
 import {fetchJson} from './collect.mjs';
 import {sameTeams,teamKey} from './pari.mjs';
 import {auditResult} from './result-sources.mjs';
+import {currentPolymarketEvent,polymarketSeriesURL,polymarketSource} from './polymarket-live.mjs';
 
 const api='https://gamma-api.polymarket.com';
-export const polymarketSource='Polymarket';
 const hour=3600000;
 const jsonArray=value=>{
  try{const x=JSON.parse(value);return Array.isArray(x)?x:[];}catch{return [];}
@@ -24,14 +24,13 @@ export function polymarketFixtures(events,at){
  return events.flatMap(event=>{
   const match=identity(event);
   if(!match||event.closed===true||event.ended===true)return [];
-  const start=Date.parse(match.date),updated=Date.parse(event.updatedAt);
-  const live=event.live===true&&event.ended===false&&start<=at&&at-start<8*hour&&
-   updated>=start&&updated<=at&&at-updated<15*60000;
+  const start=Date.parse(match.date);
+  const live=event.live===true&&event.ended===false&&currentPolymarketEvent(event,at);
   if(!live&&(event.live===true||start<=at||start-at>72*hour))return [];
   // The event score can be in a different team order from the title.
-  return [{...match,id:'polymarket-cs2-'+event.slug,source:polymarketSource,providerIds:null,
+  return [{...match,id:'polymarket-cs2-'+event.slug,source:polymarketSource,providerIds:null,polymarketSlug:event.slug,
    status:live?'live':'upcoming',liveSource:live?polymarketSource:undefined,
-   fetchedAt:new Date(live?updated:at).toISOString()}];
+   fetchedAt:new Date(live?Date.parse(event.updatedAt):at).toISOString()}];
  });
 }
 
@@ -78,7 +77,7 @@ export function polymarketResults(events,records,at){
 export async function collectPolymarket({request=fetchJson,at=Date.now()}={}){
  const get=url=>request(url,{retries:0});
  const [series,closed]=await Promise.allSettled([
-  get(api+'/series/10310').then(data=>{
+  get(polymarketSeriesURL).then(data=>{
    if(String(data?.id)!=='10310'||!Array.isArray(data.events))throw Error('Неожиданный формат календаря');
    return data.events;
   }),
