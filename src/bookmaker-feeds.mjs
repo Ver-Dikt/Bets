@@ -1,4 +1,4 @@
-import {fetchJson} from './collect.mjs';
+import {fetchJson,sleep} from './collect.mjs';
 import {sameTeams, teamKey} from './pari.mjs';
 
 const maxAge=45*60000;
@@ -71,8 +71,20 @@ export function apiSportLines(payload,at,coverage={}){
 }
 
 async function requestBoard(url,header,key){
- return fetchJson(url,{retries:0,request:(address,options)=>fetch(address,{...options,redirect:'error',
-  headers:{...options.headers,[header]:key}})});
+ return fetchJson(url,{retries:0,request:async(address,options)=>{
+  const load=()=>fetch(address,{...options,redirect:'error',headers:{...options.headers,[header]:key}});
+  const response=await load();
+  if(header!=='X-API-Key'||response.status!==429)return response;
+  const code=(await response.json().catch(()=>null))?.error?.code;
+  const delay=Number(response.headers.get('retry-after'));
+  if(code==='ALLOWANCE_SPENT')throw Error('HTTP 429 ALLOWANCE_SPENT');
+  if(code==='SPEED_LIMIT'&&delay>0&&delay<=5){
+   await sleep(delay*1000);
+   return load();
+  }
+  if(code==='SPEED_LIMIT')throw Error('HTTP 429 SPEED_LIMIT');
+  return response;
+ }});
 }
 
 export function apiSportResearchCoverage(payload){
@@ -129,8 +141,8 @@ export async function externalBoards(fetchedAt,{oddsLinkKey,apiSportKey,poll=tru
    return [id,lines,{ok:true,source,checkedAt:fetchedAt,quotes:lines.length,...(partial?{partial:true}:{}),
     ...(coverage?{coverage}:{}),...(research?{research}:{})}];
   }catch(error){
-   const code=/HTTP (\d{3})/.exec(error.message)?.[1];
-   return [id,[],{ok:false,source,checkedAt:fetchedAt,error:code?'HTTP '+code:'Источник недоступен или вернул неожиданный формат'}];
+   const code=/HTTP \d{3}(?: (?:ALLOWANCE_SPENT|SPEED_LIMIT))?/.exec(error.message)?.[0];
+   return [id,[],{ok:false,source,checkedAt:fetchedAt,error:code??'Источник недоступен или вернул неожиданный формат'}];
   }
  }));
  return {lines:responses.flatMap(([,lines])=>lines),sources:Object.fromEntries(responses.map(([id,,value])=>[id,value]))};

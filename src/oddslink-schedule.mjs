@@ -68,7 +68,8 @@ export function linkSupplementalSchedule(primary,fallback){
   const [base]=found;
   const current=byId.get(base.id);
   if(row.status==='live'&&current.status!=='live'&&Date.parse(row.date)<=Date.parse(base.date)+30*60000){
-   byId.set(base.id,{...base,date:row.date,status:'live',liveSource:'OddsLink',fetchedAt:row.fetchedAt,confirmation:[...new Set([...(base.confirmation??[]),'OddsLink'])]});
+   byId.set(base.id,{...base,date:row.date,status:'live',liveSource:row.liveSource??row.source,
+    liveSourceUrl:row.sourceUrl,fetchedAt:row.fetchedAt,confirmation:[...new Set([...(base.confirmation??[]),row.source])]});
   }else if(!current.format&&row.format){
    byId.set(base.id,{...current,format:row.format,confirmation:[...new Set([...(current.confirmation??[]),row.source])]});
   }

@@ -47,7 +47,7 @@ function assessment(fixture) {
 const errorBlock=(title,sub)=>{const root=el('div','empty');root.append(el('strong','',title));if(sub){root.append(el('p','',sub))}return root};
 function sourceText(){
  const sources=fixtureStatus?.sources;
- const backup=sources?.['oddslink-events']?.ok||sources?.['agenda-cs2']?.ok;
+ const backup=sources?.['oddslink-events']?.ok||sources?.['agenda-cs2']?.ok||sources?.['polymarket-fixtures']?.ok;
  const source=sources?.cs2;
  if(!source)return 'CS2: данные не получены';
  return source.ok?'CS2: '+source.fixtures+' матчей · снимок':backup?'CS2: резервное расписание':'CS2: источник недоступен';
@@ -103,10 +103,11 @@ function renderSources(){
  const priced=upcoming.filter(f=>[f.bookPrice,f.pari].some(board=>board?.mode==='feed'&&Date.parse(board.freshUntil)>now));
  const details=el('details');
  details.append(el('summary','','Свежая линия · '+priced.length+' из '+upcoming.length+' предстоящих серий'));
- for(const key of ['pari','oddslink','oddslink-events','oddslink-scores','reviewed-schedule','apiSport','cs2-results']){
+ for(const key of ['pari','oddslink','oddslink-events','oddslink-scores','polymarket-fixtures','polymarket-results','reviewed-schedule','apiSport','cs2-results']){
   const status=fixtureStatus.sources?.[key];
   if(status)details.append(paragraph('muted',(status.source??key)+' · '+shortTime(status.checkedAt)+' · '+
-   (status.ok?(Number.isInteger(status.fixtures)?status.fixtures+' матчей':'Данные получены'):status.error??'Источник недоступен')));
+   (status.ok?(Number.isInteger(status.fixtures)?status.fixtures+' матчей'+(Number.isInteger(status.live)?', в лайве '+status.live:'')
+    :Number.isInteger(status.results)?status.results+' подтверждённых результатов':'Данные получены'):status.error??'Источник недоступен')));
  }
  root.append(details);
  if(Number.isFinite(Date.parse(fixtureStatus.generatedAt))){
@@ -145,9 +146,9 @@ function renderFixtures(){
    root.append(reset);
   };
   if(filters.period==='live'){
-   const feed=fixtureStatus?.sources?.['oddslink-scores'];
+   const feed=fixtureStatus?.sources?.['polymarket-fixtures'];
    root.append(errorBlock('Нет матчей с подтверждённым live-статусом',
-    feed?.ok===false?'Лайв OddsLink · '+feed.error:null));
+    feed?.ok===false?'Лайв Polymarket · '+feed.error:null));
    $('show-more').hidden=true;
    return;
   }
@@ -403,7 +404,13 @@ function renderAnalysis(){
   const metric=mapScore?'Счёт по картам · ':kills?'Убийства на текущей карте · ':'';
   live.append(compBox(f.confirmed?'Последний снимок матча':'Статус матча',
    score?f.a+' '+score.join(' : ')+' '+f.b:f.confirmed?'В игре':'Время старта прошло',
-   f.confirmed?metric+observed+' · '+f.source:'Подтверждение старта или результата ещё не поступило.'));
+   f.confirmed?metric+observed+' · '+(f.liveSource??f.source):'Подтверждение старта или результата ещё не поступило.'));
+  const liveUrl=f.liveSourceUrl??f.sourceUrl;
+  if(f.confirmed&&f.liveSource==='Polymarket'&&/^https:\/\/polymarket\.com\/event\/cs2-[a-z\d-]+$/.test(liveUrl??'')){
+   const link=el('a','','Счёт и статус на Polymarket');
+   link.href=liveUrl;
+   live.append(link);
+  }
   const saved=forecastFor(f);
   if(mapScore&&mapScore.some(n=>n>0)&&saved&&saved.probabilityBasis==='series'){
    const pa=seriesUpdate(saved.probabilityA,f.format,mapScore);
