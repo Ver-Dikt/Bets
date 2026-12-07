@@ -2,6 +2,7 @@
 // Public GitHub Pages data collector. This is a periodically refreshed snapshot,
 // NOT a streaming live API. Sources are unofficial and may fail/rate-limit.
 import {fetchJson,fetchCsDay,sleep} from '../src/collect.mjs';
+import {identifyScheduledCs2Teams} from '../src/schedule-identities.mjs';
 import {enrichRosters} from '../src/rosters.mjs';
 import {agendaFixtures} from '../src/esportagenda.mjs';
 import {linkSupplementalSchedule,oddsLinkSchedule} from '../src/oddslink-schedule.mjs';
@@ -120,7 +121,8 @@ async function atomicWrite(file,data){
  await writeFile(temporary,JSON.stringify(data)+'\n',{flag:'wx'});
  await rename(temporary,file);
 }
-const fixtures=await enrichRosters(mergeFixtures(pricedFixtures).slice(0,300),archive.matches,previous?.fixtures??[],fetchedAt);
+const identified=identifyScheduledCs2Teams(mergeFixtures(pricedFixtures).slice(0,300),archive.matches,fetchedAt);
+const fixtures=await enrichRosters(identified,archive.matches,previous?.fixtures??[],fetchedAt);
 for(const id of ['apiSport','oddslink']){
  const source=status[id];
  const published=fixtures.filter(f=>f.bookPrice?.provider===source.source).length;
