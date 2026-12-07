@@ -20,9 +20,10 @@ test('schedule includes tomorrow without odds and excludes unknown teams',()=>{
 });
 
 test('calendar deduplicates equivalent nearby starts without merging a different tournament',()=>{
- const first={...tomorrow,home_team:'Acend',away_team:'Infinite',best_of:undefined};
+ const first={...tomorrow,home_team:'Acend',away_team:'Infinite',best_of:undefined,
+  tournament:{title:'ESL Challenger League'}};
  const alias={...first,id:'alias',home_team:'Infinite Gaming',away_team:'Acend',
-  commence_time:'2026-12-08T12:00:57Z',best_of:3};
+  commence_time:'2026-12-08T12:00:57Z',best_of:3,tournament:{title:'ESL Challenger: EU'}};
  const other={...alias,id:'separate',tournament:{title:'Different Cup'}};
  const rows=parseOddsLinkSchedule([alias,other,first],'events',at);
  assert.deepEqual(rows.map(row=>[decodeURIComponent(row.id),row.format]),[
