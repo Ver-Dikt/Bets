@@ -58,7 +58,7 @@ export async function recentDotaResults(records, page=fetchDotaPage, wait=sleep)
 const manualHosts={
  'faceit.com':'FACEIT','blast.tv':'BLAST','hltv.org':'HLTV','cybersport.ru':'Cybersport.ru',
  'escorenews.com':'Escorenews','liquipedia.net':'Liquipedia','bo3.gg':'bo3.gg',
- 'opendota.com':'OpenDota','stratz.com':'STRATZ','pari.ru':'PARI'
+ 'opendota.com':'OpenDota','stratz.com':'STRATZ','pari.ru':'PARI','polymarket.com':'Polymarket'
 };
 
 export function auditResult(entry,record,at){

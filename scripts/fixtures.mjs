@@ -8,6 +8,7 @@ import {agendaFixtures} from '../src/esportagenda.mjs';
 import {linkSupplementalSchedule,oddsLinkSchedule} from '../src/oddslink-schedule.mjs';
 import {reviewedSchedule,reviewedScheduleSource} from '../src/reviewed-schedule.mjs';
 import {pandaFixtures} from '../src/pandascore.mjs';
+import {collectPolymarket,polymarketFixtures,polymarketResults,polymarketSource} from '../src/polymarket-cs2.mjs';
 import {auditResult,csResultsById,faceitResults,latestUnresolved} from '../src/result-sources.mjs';
 import {readJournal, updateJournal} from './journal.mjs';
 import {projectResearch} from '../src/research-inference.mjs';
@@ -50,6 +51,7 @@ for(const src of config){
 
  }
 }
+const marketFeed=collectPolymarket();
 const [agenda,panda,schedule]=await Promise.allSettled([agendaFixtures('cs2',fetchedAt),pandaFixtures('cs2',fetchedAt),
  oddsLinkSchedule(fetchedAt,process.env.BETS_ODDSLINK_API_KEY)]);
 if(schedule.status==='fulfilled')Object.assign(status,schedule.value.sources);
@@ -71,6 +73,13 @@ if(panda.status==='rejected'){
 }else status['panda-cs2']={ok:false,source:'PandaScore',error:'Ключ не настроен'};
 const pari=await loadPari({fetchedAt});
 status.pari=pari.source;
+const market=await marketFeed;
+const marketChecked=Date.now();
+const marketFixtures=polymarketFixtures(market.series.value??[],marketChecked);
+status['polymarket-fixtures']=market.series.status==='fulfilled'
+ ?{ok:true,source:polymarketSource,checkedAt:new Date(marketChecked).toISOString(),
+   fixtures:marketFixtures.length,live:marketFixtures.filter(row=>row.status==='live').length}
+ :{ok:false,source:polymarketSource,error:'Календарь недоступен'};
 const merged=mergeFixtures(...feeds).filter(row=>row.game==='cs2');
 const secondary=merged.filter(row=>row.source==='Esport Agenda'||row.source==='PandaScore');
 const excluded=new Set();
@@ -88,7 +97,8 @@ for(const item of secondary){
 const previousRows=previous?.fixtures??[];
 const retained=previousRows.filter(row=>{
  const at=Date.parse(fetchedAt),age=at-Date.parse(row.date),freshness=at-Date.parse(row.fetchedAt);
- const key={'Esport Agenda':'agenda-cs2','bo3.gg (unofficial)':'cs2','PandaScore':'panda-cs2','OddsLink':'oddslink-events'}[row.source];
+ const key={'Esport Agenda':'agenda-cs2','bo3.gg (unofficial)':'cs2','PandaScore':'panda-cs2','OddsLink':'oddslink-events',
+  [polymarketSource]:'polymarket-fixtures'}[row.source];
  return row.game==='cs2'&&row.status==='upcoming'&&freshness>=0&&(
   age>=0&&age<8*3600000||age<0&&freshness<4*3600000&&status[key]?.ok===false);
 });
@@ -103,8 +113,11 @@ const automatic=linkSupplementalSchedule(canonical,fallback);
 const reviewedFixtures=reviewedSchedule(JSON.parse(await readFile(resolve('data/public/reviewed-schedule.json'),'utf8')),fetchedAt);
 const linked=linkSupplementalSchedule(automatic,reviewedFixtures);
 status['reviewed-schedule']={ok:true,source:reviewedScheduleSource,checkedAt:fetchedAt,fixtures:reviewedFixtures.length};
-const joined=joinPari(linked,pari.lines,new Date().toISOString());
+const selected=linkSupplementalSchedule(linked,marketFixtures);
+const joined=joinPari(selected,pari.lines,new Date().toISOString());
 const pollBookmakers=process.env.BETS_POLL_BOOKMAKERS!=='false';
+// OddsLink's free plan permits two calls per second. Events and scores use the same key.
+if(pollBookmakers&&process.env.BETS_ODDSLINK_API_KEY)await sleep(1100);
 const boards=await externalBoards(fetchedAt,{oddsLinkKey:process.env.BETS_ODDSLINK_API_KEY,
  apiSportKey:process.env.BETS_API_SPORT_API_KEY,poll:pollBookmakers,previous:previous?.sources,games:['cs2']});
 Object.assign(status,boards.sources);
@@ -196,6 +209,11 @@ if(entries.length){
  reviewed=candidates.map(entry=>auditResult(entry,trackedById.get(entry.fixtureId),Date.parse(forecastAt))).filter(Boolean);
  status.reviewed={ok:true,source:'Ручная сверка',checkedAt:forecastAt,results:reviewed.length,rejected:candidates.length-reviewed.length};
 }
+const marketResults=polymarketResults(market.closed.value??[],tracked,Date.parse(forecastAt));
+reviewed.push(...marketResults);
+status['polymarket-results']=market.closed.status==='fulfilled'
+ ?{ok:true,source:polymarketSource,checkedAt:forecastAt,results:marketResults.length}
+ :{ok:false,source:polymarketSource,error:'Результаты недоступны'};
 try{
  const external=await faceitResults(tracked,Date.parse(forecastAt),{token:process.env.BETS_FACEIT_TOKEN,championships:process.env.BETS_FACEIT_CHAMPIONSHIPS});
  if(external){
