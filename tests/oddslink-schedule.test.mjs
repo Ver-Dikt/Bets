@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parseOddsLinkSchedule,linkSupplementalSchedule,oddsLinkSchedule} from '../src/oddslink-schedule.mjs';
+import {identifyScheduledCs2Teams} from '../src/schedule-identities.mjs';
 import {reviewedSchedule} from '../src/reviewed-schedule.mjs';
 import {inPlayFixtures} from '../src/daily.mjs';
 import {reconcilePaper} from '../src/settlement.mjs';
@@ -62,4 +63,15 @@ test('reviewed Bo3 format enriches the existing scheduled match without replacin
  assert.equal(listed.length,1);
  const merged=linkSupplementalSchedule([fixture],listed);
  assert.deepEqual(merged.map(row=>[row.id,row.format]),[[fixture.id,'Bo3']]);
+});
+
+test('team aliases link only to unique identities verifiable at the snapshot time',()=>{
+ const fixture={...parseOddsLinkSchedule([tomorrow],'events',at)[0],a:'ALKA GAMING',b:'DONSTU Esports'};
+ const verified={discipline:'cs2',kind:'series',date:'2026-12-06T09:00:00Z',finishedAt:'2026-12-06T11:00:00Z',
+  a:'ALKA',b:'DONSTU',providerTeamIds:[101,202]};
+ const future={...verified,providerTeamIds:[999,202],resultObservedAt:'2026-12-08T11:00:00Z'};
+ const conflict={...verified,providerTeamIds:[102,202]};
+ assert.deepEqual(identifyScheduledCs2Teams([fixture],[verified,future],at)[0].providerIds,['101','202']);
+ assert.deepEqual(identifyScheduledCs2Teams([fixture],[verified,conflict],at)[0].providerIds,[null,'202']);
+ assert.deepEqual(identifyScheduledCs2Teams([{...fixture,providerIds:['400',null]}],[verified],at)[0].providerIds,['400','202']);
 });
