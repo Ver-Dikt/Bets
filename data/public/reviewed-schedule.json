@@ -1,0 +1,138 @@
+[
+  {
+    "url": "https://www.hltv.org/matches/2400978/alka-vs-dendele-esl-challenger-league-season-52-south-america-cup-4",
+    "date": "2026-12-07T22:00:00Z",
+    "a": "ALKA",
+    "b": "DENDELE",
+    "tournament": "ESL Challenger League 52 South America Cup 4",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2400979/turma-do-pagode-vs-barca-esl-challenger-league-season-52-south-america-cup-4",
+    "date": "2026-12-07T22:00:00Z",
+    "a": "Turma do Pagode",
+    "b": "BARCA",
+    "tournament": "ESL Challenger League 52 South America Cup 4",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2401008/regain-vs-overtake-sector-esl-challenger-league-season-52-north-america-cup-4",
+    "date": "2026-12-08T02:00:00Z",
+    "a": "regain",
+    "b": "Overtake Sector",
+    "tournament": "ESL Challenger League 52 North America Cup 4",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2401009/marsborne-vs-without-a-roof-esl-challenger-league-season-52-north-america-cup-4",
+    "date": "2026-12-08T02:00:00Z",
+    "a": "Marsborne",
+    "b": "Without a Roof",
+    "tournament": "ESL Challenger League 52 North America Cup 4",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2401159/swole-patrol-vs-detonate-crossfire-season-7",
+    "date": "2026-12-08T02:00:00Z",
+    "a": "Swole Patrol",
+    "b": "DETONATE",
+    "tournament": "CROSSFIRE Season 7",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2401155/omega-vs-vpfuture-bro-cyber-league-season-3",
+    "date": "2026-12-08T07:00:00Z",
+    "a": "Omega",
+    "b": "VP.Future",
+    "tournament": "BRO Cyber League Season 3",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2401156/tulpar-vs-orda-bro-cyber-league-season-3",
+    "date": "2026-12-08T07:00:00Z",
+    "a": "TulpaR",
+    "b": "Orda",
+    "tournament": "BRO Cyber League Season 3",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2401085/g2-ares-vs-spirit-academy-green-european-pro-league-series-11",
+    "date": "2026-12-08T09:00:00Z",
+    "a": "G2 Ares",
+    "b": "Spirit Academy Green",
+    "tournament": "European Pro League Series 11",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2400950/abyssal-vs-ground-zero-esl-challenger-league-season-52-oceania-cup-4",
+    "date": "2026-12-08T10:00:00Z",
+    "a": "Abyssal",
+    "b": "Ground Zero",
+    "tournament": "ESL Challenger League 52 Oceania Cup 4",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2400951/rooster-vs-markandlarry-esl-challenger-league-season-52-oceania-cup-4",
+    "date": "2026-12-08T10:00:00Z",
+    "a": "Rooster",
+    "b": "MARKandLARRY",
+    "tournament": "ESL Challenger League 52 Oceania Cup 4",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2401086/navi-junior-vs-prestige-european-pro-league-series-11",
+    "date": "2026-12-08T11:30:00Z",
+    "a": "NAVI Junior",
+    "b": "Prestige",
+    "tournament": "European Pro League Series 11",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2400849/nt-vs-leo-cct-2026-europe-series-16",
+    "date": "2026-12-08T12:00:00Z",
+    "a": "NT",
+    "b": "Leo",
+    "tournament": "CCT Europe Series 16",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2401031/tyloo-vs-avengers-esl-challenger-league-season-52-asia-pacific-cup-4",
+    "date": "2026-12-08T14:00:00Z",
+    "a": "TYLOO",
+    "b": "Avengers",
+    "tournament": "ESL Challenger League 52 Asia-Pacific Cup 4",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2401032/wxm-vs-kaleido-esl-challenger-league-season-52-asia-pacific-cup-4",
+    "date": "2026-12-08T14:00:00Z",
+    "a": "WXM",
+    "b": "Kaleido",
+    "tournament": "ESL Challenger League 52 Asia-Pacific Cup 4",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2400850/hype-tech-vs-spectre-cct-2026-europe-series-16",
+    "date": "2026-12-08T15:00:00Z",
+    "a": "Hype Tech",
+    "b": "Spectre",
+    "tournament": "CCT Europe Series 16",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2400851/butterfly-vs-donstu-cct-2026-europe-series-16",
+    "date": "2026-12-08T18:00:00Z",
+    "a": "Butterfly",
+    "b": "DONSTU",
+    "tournament": "CCT Europe Series 16",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2401070/oldboys-fr-vs-b8-academy-esea-advanced-season-59-europe",
+    "date": "2026-12-08T19:00:00Z",
+    "a": "OldBoys FR",
+    "b": "B8 Academy",
+    "tournament": "ESEA Advanced Season 59 Europe",
+    "format": "Bo3"
+  }
+]

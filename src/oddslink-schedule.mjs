@@ -42,7 +42,7 @@ export async function oddsLinkSchedule(at,token,request=fetchJson){
  return {fixtures,sources};
 }
 
-export function linkOddsLinkSchedule(primary,fallback){
+export function linkSupplementalSchedule(primary,fallback){
  const byId=new Map(primary.map(row=>[row.id,row]));
  const matches=(a,b)=>a.id!==b.id&&sameTeams(a,b)&&(!a.format||!b.format||a.format===b.format)&&
   Math.abs(Date.parse(a.date)-Date.parse(b.date))<=30*60000;
@@ -54,8 +54,8 @@ export function linkOddsLinkSchedule(primary,fallback){
   const current=byId.get(base.id);
   if(row.status==='live'&&current.status!=='live'&&Date.parse(row.date)<=Date.parse(base.date)+30*60000){
    byId.set(base.id,{...base,date:row.date,status:'live',liveSource:'OddsLink',fetchedAt:row.fetchedAt,confirmation:[...new Set([...(base.confirmation??[]),'OddsLink'])]});
-  }else if(!base.format&&row.format){
-   byId.set(base.id,{...base,format:row.format,confirmation:['OddsLink']});
+  }else if(!current.format&&row.format){
+   byId.set(base.id,{...current,format:row.format,confirmation:[...new Set([...(current.confirmation??[]),row.source])]});
   }
  }
  return [...byId.values()];
