@@ -66,13 +66,13 @@ export function linkSupplementalSchedule(primary,fallback){
   if(found.length===0){byId.set(row.id,row);continue;}
   if(found.length!==1||fallback.filter(other=>other.id!==row.id&&matches(found[0],other)).length)continue;
   const [base]=found;
-  const current=byId.get(base.id);
+  const current={...byId.get(base.id),...(row.polymarketSlug?{polymarketSlug:row.polymarketSlug}:{})};
   if(row.status==='live'&&current.status!=='live'&&Date.parse(row.date)<=Date.parse(base.date)+30*60000){
-   byId.set(base.id,{...base,date:row.date,status:'live',liveSource:row.liveSource??row.source,
+   byId.set(base.id,{...current,date:row.date,status:'live',liveSource:row.liveSource??row.source,
     liveSourceUrl:row.sourceUrl,fetchedAt:row.fetchedAt,confirmation:[...new Set([...(base.confirmation??[]),row.source])]});
   }else if(!current.format&&row.format){
    byId.set(base.id,{...current,format:row.format,confirmation:[...new Set([...(current.confirmation??[]),row.source])]});
-  }
+  }else if(row.polymarketSlug)byId.set(base.id,current);
  }
  return [...byId.values()];
 }
