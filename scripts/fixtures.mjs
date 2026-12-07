@@ -8,7 +8,7 @@ import {agendaFixtures} from '../src/esportagenda.mjs';
 import {linkSupplementalSchedule,oddsLinkSchedule} from '../src/oddslink-schedule.mjs';
 import {reviewedSchedule,reviewedScheduleSource} from '../src/reviewed-schedule.mjs';
 import {pandaFixtures} from '../src/pandascore.mjs';
-import {collectPolymarket,polymarketFixtures,polymarketResults} from '../src/polymarket-cs2.mjs';
+import {collectPolymarket,polymarketFixtures,polymarketResults,restoreLiveForecastFixtures} from '../src/polymarket-cs2.mjs';
 import {polymarketSource} from '../src/polymarket-live.mjs';
 import {auditResult,csResultsById,faceitResults,latestUnresolved} from '../src/result-sources.mjs';
 import {readJournal, updateJournal} from './journal.mjs';
@@ -23,9 +23,11 @@ import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 
 const dest=resolve(process.env.BETS_FIXTURES_PATH??'data/public/fixtures.json');
+const journalPath=resolve(process.env.BETS_JOURNAL_PATH??'data/public/journal.json');
 let previous=null;
 try{previous=JSON.parse(await readFile(dest,'utf8'))}catch{}
 const fetchedAt=new Date().toISOString();
+const before=await readJournal(journalPath);
 const feeds=[],errors=[],status={};
 const config=[
  {key:'cs2',source:'bo3.gg (unofficial)',url:'https://api.bo3.gg/api/v1/matches?scope=widget-matches&page%5Boffset%5D=0&page%5Blimit%5D=100&sort=start_date&filter%5Bmatches.status%5D%5Bin%5D=upcoming%2Ccurrent&filter%5Bmatches.discipline_id%5D%5Beq%5D=1&with=teams%2Ctournament%2Cgames%2Cstreams',parser:normalizeCSFixtures}
@@ -114,7 +116,8 @@ const automatic=linkSupplementalSchedule(canonical,fallback);
 const reviewedFixtures=reviewedSchedule(JSON.parse(await readFile(resolve('data/public/reviewed-schedule.json'),'utf8')),fetchedAt);
 const linked=linkSupplementalSchedule(automatic,reviewedFixtures);
 status['reviewed-schedule']={ok:true,source:reviewedScheduleSource,checkedAt:fetchedAt,fixtures:reviewedFixtures.length};
-const selected=linkSupplementalSchedule(linked,marketFixtures);
+const tracked=latestUnresolved(before.events,Date.now()).filter(row=>row.game==='cs2');
+const selected=linkSupplementalSchedule(restoreLiveForecastFixtures(linked,marketFixtures,tracked),marketFixtures);
 const joined=joinPari(selected,pari.lines,new Date().toISOString());
 const pollBookmakers=process.env.BETS_POLL_BOOKMAKERS!=='false';
 // OddsLink's free plan permits two calls per second. Events and scores use the same key.
@@ -152,8 +155,6 @@ const snapshot={schemaVersion:1,generatedAt:recordedAt,fixtures:fixtures.map(({s
  ?{...row,liveScore:score}:row),sources:status,pariCoverage:joined.coverage,
   label:'Source-labeled fixture and bookmaker snapshots.'};
 await mkdir(dirname(dest),{recursive:true});
-const journalPath=resolve(process.env.BETS_JOURNAL_PATH??'data/public/journal.json');
-const before=await readJournal(journalPath);
 const optionalJson=async file=>JSON.parse(await readFile(file,'utf8').catch(error=>{
  if(error.code==='ENOENT')return '{}';
  throw error;
@@ -162,7 +163,6 @@ const mapInsights=await optionalJson('data/public/map-insights.json');
 const report=await optionalJson('data/private/report.json');
 const research=await optionalJson('data/private/research-models.json');
 const maps=await optionalJson('data/private/maps.json');
-const tracked=latestUnresolved(before.events,Date.now()).filter(row=>row.game==='cs2');
 const recentCutoff=Date.now()-8*3600000;
 const started=[...fixtures,...(previous?.fixtures??[])].filter(f=>f.game==='cs2'&&
  /^bo3-\d+$/.test(f.id)&&Date.parse(f.date)>=recentCutoff&&Date.parse(f.date)<=Date.now())
