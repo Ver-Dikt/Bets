@@ -41,9 +41,19 @@ test('an outage in the scores route leaves the next-day calendar intact',async()
  const result=await oddsLinkSchedule(at,'test-key',async url=>{
   if(url.endsWith('/scores'))throw Error('Источник HTTP 403');
   return [tomorrow];
- });
+ },()=>Date.parse(at));
  assert.equal(result.fixtures.length,1);
  assert.equal(result.sources['oddslink-scores'].error,'HTTP 403');
+});
+
+test('a live score updated during the request is valid when the response arrives',async()=>{
+ const checkedAt='2026-12-07T20:00:03.000Z';
+ const updatedAt='2026-12-07T20:00:02.000Z';
+ const result=await oddsLinkSchedule(at,'test-key',async url=>url.endsWith('/scores')
+  ?[{...live,score:{...live.score,updated_at:updatedAt}}]:[],
+ ()=>Date.parse(checkedAt));
+ assert.equal(result.sources['oddslink-scores'].checkedAt,checkedAt);
+ assert.deepEqual(result.fixtures.map(row=>[row.status,row.fetchedAt]),[['live',updatedAt]]);
 });
 
 test('an OddsLink fixture settles only with an independently reviewed outcome',()=>{
