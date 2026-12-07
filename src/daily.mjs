@@ -175,7 +175,7 @@ export function inPlayFixtures(fixtures,journal,matches,now){
   const age=now-Date.parse(f.date);
   if(ended.has(f.id)||!['upcoming','live'].includes(f.status)||!(age>=0&&age<window))return [];
   const elapsed=now-Date.parse(f.fetchedAt);
-  const snapshotAge=(f.source==='OpenDota Live'?12:45)*60000;
+  const snapshotAge=(f.source==='OpenDota Live'?12:f.liveSource==='OddsLink'?15:45)*60000;
   const confirmed=f.status==='live'&&elapsed>=0&&elapsed<snapshotAge;
   const p=records.get(f.id);
   const compatible=p&&p.game===f.game&&p.a===f.a&&p.b===f.b&&p.format===f.format&&

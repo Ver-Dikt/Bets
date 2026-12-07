@@ -46,9 +46,11 @@ function assessment(fixture) {
 }
 const errorBlock=(title,sub)=>{const root=el('div','empty');root.append(el('strong','',title));if(sub){root.append(el('p','',sub))}return root};
 function sourceText(){
- const source=fixtureStatus?.sources?.cs2;
+ const sources=fixtureStatus?.sources;
+ const backup=sources?.['oddslink-events']?.ok||sources?.['agenda-cs2']?.ok;
+ const source=sources?.cs2;
  if(!source)return 'CS2: данные не получены';
- return source.ok?'CS2: '+source.fixtures+' матчей · снимок':'CS2: источник недоступен';
+ return source.ok?'CS2: '+source.fixtures+' матчей · снимок':backup?'CS2: резервное расписание':'CS2: источник недоступен';
 }
 function activeFixtures(){
  const now=Date.now(), today=dayFmt.format(now), tomorrow=dayFmt.format(now+86400000);
@@ -101,10 +103,10 @@ function renderSources(){
  const priced=upcoming.filter(f=>[f.bookPrice,f.pari].some(board=>board?.mode==='feed'&&Date.parse(board.freshUntil)>now));
  const details=el('details');
  details.append(el('summary','','Свежая линия · '+priced.length+' из '+upcoming.length+' предстоящих серий'));
- for(const key of ['pari','oddslink','apiSport','cs2-results']){
+ for(const key of ['pari','oddslink','oddslink-events','oddslink-scores','apiSport','cs2-results']){
   const status=fixtureStatus.sources?.[key];
   if(status)details.append(paragraph('muted',(status.source??key)+' · '+shortTime(status.checkedAt)+' · '+
-   (status.ok?'Данные получены':status.error??'Источник недоступен')));
+   (status.ok?(Number.isInteger(status.fixtures)?status.fixtures+' матчей':'Данные получены'):status.error??'Источник недоступен')));
  }
  root.append(details);
  if(Number.isFinite(Date.parse(fixtureStatus.generatedAt))){
@@ -143,7 +145,9 @@ function renderFixtures(){
    root.append(reset);
   };
   if(filters.period==='live'){
-   root.append(errorBlock('Нет матчей с подтверждённым live-статусом'));
+   const feed=fixtureStatus?.sources?.['oddslink-scores'];
+   root.append(errorBlock('Нет матчей с подтверждённым live-статусом',
+    feed?.ok===false?'Лайв OddsLink · '+feed.error:null));
    $('show-more').hidden=true;
    return;
   }
@@ -559,7 +563,8 @@ async function loadSnapshots(manual){
  const [matchesResult,fixtureResult,reportResult,mapResult,journalResult,researchResult,pariScreenshotsResult]=await Promise.allSettled([read('./snapshot.json'),read('./fixtures.json'),read('./report.json'),read('./map-insights.json'),read('./journal.json'),read('./research.json'),read('./pari-screenshots.json')]);
  const checkedAt=Date.now();
  let incoming=newestSchedule(null,fixtureResult.value,checkedAt), fromBackup=false;
- if(manual&&(!incoming||checkedAt-Date.parse(incoming.generatedAt)>scheduleFreshness)){
+ if(!incoming||checkedAt-Date.parse(incoming.generatedAt)>40*60000||
+  manual&&(!previous||Date.parse(incoming.generatedAt)<=Date.parse(previous.generatedAt))){
   try{
    const backup=newestSchedule(incoming,await read(backupSchedule),Date.now());
    fromBackup=backup!==incoming;
