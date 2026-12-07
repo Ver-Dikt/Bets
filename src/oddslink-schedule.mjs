@@ -3,6 +3,7 @@ import {sameTeams,teamKey} from './pari.mjs';
 
 const origin='https://oddslink.app/v1/sports/cs2/';
 const liveFreshness=15*60000;
+const tournamentKey=title=>title==='ESL Challenger: EU'?'ESL Challenger League':title;
 
 export function parseOddsLinkSchedule(rows,kind,at){
  if(!Array.isArray(rows))throw Error('Неизвестный формат расписания OddsLink');
@@ -27,7 +28,7 @@ export function parseOddsLinkSchedule(rows,kind,at){
  const unique=[];
  for(const row of fixtures){
   const duplicate=unique.find(other=>Math.abs(Date.parse(row.date)-Date.parse(other.date))<=2*60000&&
-   (!row.tournament||!other.tournament||row.tournament===other.tournament)&&
+   (!row.tournament||!other.tournament||tournamentKey(row.tournament)===tournamentKey(other.tournament))&&
    (!row.format||!other.format||row.format===other.format)&&sameTeams(row,other));
   if(duplicate){
    duplicate.format??=row.format;
