@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseOddsLinkSchedule,linkOddsLinkSchedule,oddsLinkSchedule} from '../src/oddslink-schedule.mjs';
+import {inPlayFixtures} from '../src/daily.mjs';
+import {reconcilePaper} from '../src/settlement.mjs';
+
+const at='2026-12-07T20:00:00Z';
+const tomorrow={id:'cs2:alpha-bravo:2026-12-08',sport_key:'cs2',home_team:'Alpha',away_team:'Bravo',
+ commence_time:'2026-12-08T12:00:00Z',status:'scheduled',best_of:3,tournament:{title:'Cup'}};
+const live={...tomorrow,commence_time:'2026-12-07T19:00:00Z',status:'live',
+ score:{home:8,away:2,updated_at:'2026-12-07T19:58:00Z'}};
+
+test('schedule includes tomorrow without odds and excludes unknown teams',()=>{
+ const rows=parseOddsLinkSchedule([tomorrow,{...tomorrow,away_team:'TBD'}],'events',at);
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].format,'Bo3');
+ assert.equal(rows[0].tournament,'Cup');
+});
+
+test('scores require a fresh timestamp and never become a maps score',()=>{
+ const rows=parseOddsLinkSchedule([live,{...live,score:{...live.score,final:true}},
+  {...live,score:{...live.score,updated_at:'2026-12-07T19:42:00Z'}},{...live,score:null}],'scores',at);
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].status,'live');
+ assert.equal(rows[0].score,undefined);
+ assert.ok(inPlayFixtures(rows,[],[],Date.parse(at))[0].confirmed);
+ assert.equal(inPlayFixtures(rows,[],[],Date.parse(at)+16*60000)[0].confirmed,false);
+});
+
+test('a live observation links to the existing match without creating a duplicate',()=>{
+ const [observation]=parseOddsLinkSchedule([live],'scores',at);
+ const base={...observation,id:'agenda-cs2-11',source:'Esport Agenda',status:'upcoming',a:'Bravo',b:'Alpha'};
+ const linked=linkOddsLinkSchedule([base],[observation]);
+ assert.deepEqual(linked.map(row=>[row.id,row.a,row.status,row.liveSource]),[[base.id,'Bravo','live','OddsLink']]);
+ assert.equal(linkOddsLinkSchedule([base,{...base,id:'agenda-cs2-12'}],[observation]).length,2);
+});
+
+test('an outage in the scores route leaves the next-day calendar intact',async()=>{
+ const result=await oddsLinkSchedule(at,'test-key',async url=>{
+  if(url.endsWith('/scores'))throw Error('Источник HTTP 403');
+  return [tomorrow];
+ });
+ assert.equal(result.fixtures.length,1);
+ assert.equal(result.sources['oddslink-scores'].error,'HTTP 403');
+});
+
+test('an OddsLink fixture settles only with an independently reviewed outcome',()=>{
+ const [fixture]=parseOddsLinkSchedule([tomorrow],'events',at);
+ const forecast={fixtureId:fixture.id,game:'cs2',a:fixture.a,b:fixture.b,pick:fixture.a,createdAt:at,kickoff:fixture.date};
+ const match={...fixture,discipline:'cs2',kind:'series',winner:fixture.a};
+ const checkedAt='2026-12-08T16:00:00Z';
+ assert.equal(reconcilePaper([forecast],[match],checkedAt).resolvedNew,0);
+ assert.equal(reconcilePaper([forecast],[{...match,verifiedReview:true}],checkedAt).resolvedNew,1);
+});

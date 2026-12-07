@@ -4,6 +4,7 @@
 import {fetchJson,fetchCsDay,sleep} from '../src/collect.mjs';
 import {enrichRosters} from '../src/rosters.mjs';
 import {agendaFixtures} from '../src/esportagenda.mjs';
+import {linkOddsLinkSchedule,oddsLinkSchedule} from '../src/oddslink-schedule.mjs';
 import {pandaFixtures} from '../src/pandascore.mjs';
 import {auditResult,csResultsById,faceitResults,latestUnresolved} from '../src/result-sources.mjs';
 import {readJournal, updateJournal} from './journal.mjs';
@@ -44,13 +45,12 @@ for(const src of config){
   errors.push(src.key+': '+error);
   status[src.key]={ok:false,source:src.source,checkedAt:fetchedAt,error};
   console.error('SOURCE ERROR: '+src.key+': '+error);
-  // Reuse recently fetched upcoming fixtures ONLY, clearly mark as stale.
-  // Never show old LIVE as a current live match.
-  const last=previous?.fixtures?.filter(x=>x.game===src.key&&x.status==='upcoming')||[];
-  feeds.push(last.filter(row=>Date.parse(row.date)>Date.now()&&Date.now()-Date.parse(row.fetchedAt)<4*3600000));
+
  }
 }
-const [agenda,panda]=await Promise.allSettled([agendaFixtures('cs2',fetchedAt),pandaFixtures('cs2',fetchedAt)]);
+const [agenda,panda,schedule]=await Promise.allSettled([agendaFixtures('cs2',fetchedAt),pandaFixtures('cs2',fetchedAt),
+ oddsLinkSchedule(fetchedAt,process.env.BETS_ODDSLINK_API_KEY)]);
+if(schedule.status==='fulfilled')Object.assign(status,schedule.value.sources);
 if(agenda.status==='fulfilled'){
  feeds.push(agenda.value);
  status['agenda-cs2']={ok:true,source:'Esport Agenda · cs2',checkedAt:fetchedAt,fixtures:agenda.value.length};
@@ -83,7 +83,22 @@ for(const item of secondary){
   excluded.add(item.id);
  }
 }
-const joined=joinPari(merged.filter(row=>!excluded.has(row.id)),pari.lines,new Date().toISOString());
+const previousRows=previous?.fixtures??[];
+const retained=previousRows.filter(row=>{
+ const at=Date.parse(fetchedAt),age=at-Date.parse(row.date),freshness=at-Date.parse(row.fetchedAt);
+ const key={'Esport Agenda':'agenda-cs2','bo3.gg (unofficial)':'cs2','PandaScore':'panda-cs2','OddsLink':'oddslink-events'}[row.source];
+ return row.game==='cs2'&&row.status==='upcoming'&&freshness>=0&&(
+  age>=0&&age<8*3600000||age<0&&freshness<4*3600000&&status[key]?.ok===false);
+});
+const discovered=merged.filter(row=>!excluded.has(row.id));
+const cached=retained.filter(row=>row.source!=='OddsLink'&&!discovered.some(current=>
+ current.id!==row.id&&current.source!==row.source&&
+ Math.abs(Date.parse(current.date)-Date.parse(row.date))<=30*60000&&
+ (!current.format||!row.format||current.format===row.format)&&sameTeams(current,row)));
+const canonical=mergeFixtures(cached,discovered);
+const fallback=mergeFixtures(retained.filter(row=>row.source==='OddsLink'),schedule.value?.fixtures??[]);
+const linked=linkOddsLinkSchedule(canonical,fallback);
+const joined=joinPari(linked,pari.lines,new Date().toISOString());
 const pollBookmakers=process.env.BETS_POLL_BOOKMAKERS!=='false';
 const boards=await externalBoards(fetchedAt,{oddsLinkKey:process.env.BETS_ODDSLINK_API_KEY,
  apiSportKey:process.env.BETS_API_SPORT_API_KEY,poll:pollBookmakers,previous:previous?.sources,games:['cs2']});
