@@ -570,5 +570,16 @@
     "observedAt": "2026-12-07T18:17:47.240Z",
     "mapCount": 3,
     "url": "https://www.hltv.org/matches/2400845/butterfly-vs-ex-rustec-cct-2026-europe-series-16"
+  },
+  {
+    "fixtureId": "agenda-cs2-1832145",
+    "format": "Bo3",
+    "a": "FORZE Reload",
+    "b": "BASEMENT BOYS",
+    "winner": "BASEMENT BOYS",
+    "startedAt": "2026-12-07T18:30:00.000Z",
+    "observedAt": "2026-12-07T22:16:58.826Z",
+    "mapCount": 3,
+    "url": "https://www.hltv.org/matches/2400848/forze-reload-vs-basement-boys-cct-2026-europe-series-16"
   }
 ]

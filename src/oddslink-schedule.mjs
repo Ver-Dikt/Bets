@@ -24,7 +24,7 @@ export function parseOddsLinkSchedule(rows,kind,at){
  });
 }
 
-export async function oddsLinkSchedule(at,token,request=fetchJson){
+export async function oddsLinkSchedule(at,token,request=fetchJson,now=Date.now){
  const sources={},fixtures=[];
  for(const [kind,label] of [['events','Расписание OddsLink'],['scores','Лайв OddsLink']]){
   const key='oddslink-'+kind;
@@ -32,8 +32,9 @@ export async function oddsLinkSchedule(at,token,request=fetchJson){
   try{
    const payload=await request(origin+kind,{retries:0,request:(url,opts)=>fetch(url,{...opts,redirect:'error',
     headers:{...opts.headers,'X-API-Key':token}})});
-   const rows=parseOddsLinkSchedule(payload,kind,at);
-   fixtures.push(...rows);sources[key]={ok:true,source:label,checkedAt:at,fixtures:rows.length};
+   const checkedAt=new Date(now()).toISOString();
+   const rows=parseOddsLinkSchedule(payload,kind,checkedAt);
+   fixtures.push(...rows);sources[key]={ok:true,source:label,checkedAt,fixtures:rows.length};
   }catch(error){
    sources[key]={ok:false,source:label,checkedAt:at,
     error:/HTTP \d{3}/.exec(error.message)?.[0]??'Источник недоступен или вернул неожиданный формат'};

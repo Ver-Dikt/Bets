@@ -68,7 +68,7 @@ if(panda.status==='rejected'){
   results.push({...row,discipline:row.game,kind:'series',wins:row.score,
    winner:row.winnerIndex===0?row.a:row.b});
  }
-}
+}else status['panda-cs2']={ok:false,source:'PandaScore',error:'Ключ не настроен'};
 const pari=await loadPari({fetchedAt});
 status.pari=pari.source;
 const merged=mergeFixtures(...feeds).filter(row=>row.game==='cs2');
