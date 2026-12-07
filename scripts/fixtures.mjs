@@ -4,7 +4,8 @@
 import {fetchJson,fetchCsDay,sleep} from '../src/collect.mjs';
 import {enrichRosters} from '../src/rosters.mjs';
 import {agendaFixtures} from '../src/esportagenda.mjs';
-import {linkOddsLinkSchedule,oddsLinkSchedule} from '../src/oddslink-schedule.mjs';
+import {linkSupplementalSchedule,oddsLinkSchedule} from '../src/oddslink-schedule.mjs';
+import {reviewedSchedule,reviewedScheduleSource} from '../src/reviewed-schedule.mjs';
 import {pandaFixtures} from '../src/pandascore.mjs';
 import {auditResult,csResultsById,faceitResults,latestUnresolved} from '../src/result-sources.mjs';
 import {readJournal, updateJournal} from './journal.mjs';
@@ -97,7 +98,10 @@ const cached=retained.filter(row=>row.source!=='OddsLink'&&!discovered.some(curr
  (!current.format||!row.format||current.format===row.format)&&sameTeams(current,row)));
 const canonical=mergeFixtures(cached,discovered);
 const fallback=mergeFixtures(retained.filter(row=>row.source==='OddsLink'),schedule.value?.fixtures??[]);
-const linked=linkOddsLinkSchedule(canonical,fallback);
+const automatic=linkSupplementalSchedule(canonical,fallback);
+const reviewedFixtures=reviewedSchedule(JSON.parse(await readFile(resolve('data/public/reviewed-schedule.json'),'utf8')),fetchedAt);
+const linked=linkSupplementalSchedule(automatic,reviewedFixtures);
+status['reviewed-schedule']={ok:true,source:reviewedScheduleSource,checkedAt:fetchedAt,fixtures:reviewedFixtures.length};
 const joined=joinPari(linked,pari.lines,new Date().toISOString());
 const pollBookmakers=process.env.BETS_POLL_BOOKMAKERS!=='false';
 const boards=await externalBoards(fetchedAt,{oddsLinkKey:process.env.BETS_ODDSLINK_API_KEY,

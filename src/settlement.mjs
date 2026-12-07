@@ -34,8 +34,8 @@ export function reconcilePaper(records,finished,checkedAt=new Date().toISOString
   const isPanda=['cs2','dota'].includes(rec.game)&&new RegExp('^panda-'+rec.game+'-[0-9]+$').test(rec.fixtureId);
   const isDotaSeries=rec.game==='dota'&&/^(agenda-dota-|dota-schedule-)/.test(rec.fixtureId);
   const isAgendaCs=rec.game==='cs2'&&/^agenda-cs2-/.test(rec.fixtureId);
-  const isOddsLink=rec.game==='cs2'&&rec.fixtureId.startsWith('oddslink-cs2-');
-  if(!isBo3&&!isPanda&&!isDotaSeries&&!isAgendaCs&&!isOddsLink)return rec;
+  const isReviewedCs=rec.game==='cs2'&&/^(oddslink|reviewed)-cs2-/.test(rec.fixtureId);
+  if(!isBo3&&!isPanda&&!isDotaSeries&&!isAgendaCs&&!isReviewedCs)return rec;
   const match=byId.get(isBo3?'cs-'+rec.fixtureId.slice(4):rec.fixtureId);
   if(!match||conflicts.has(match.id)||match.discipline!==rec.game||!Number.isFinite(Date.parse(match.date))||Date.parse(match.date)<=from)return rec;
   if(Date.parse(match.date)>=Date.parse(checkedAt))return rec;
@@ -45,7 +45,7 @@ export function reconcilePaper(records,finished,checkedAt=new Date().toISOString
    const ordered=match.a===rec.a?match.providerTeamIds:[...match.providerTeamIds].reverse();
    if(ordered.some((id,i)=>String(id)!==String(rec.providerIds[i])))return rec;
   }
-  if(isOddsLink&&!match.verifiedReview)return rec;
+  if(isReviewedCs&&!match.verifiedReview)return rec;
   if(isAgendaCs&&((!/^cs-\d+$/.test(match.matchedProviderId??'')||!match.source?.startsWith('bo3.gg'))&&!match.verifiedReview))return rec;
   if(isDotaSeries&&!(match.source==='OpenDota series'&&match.seriesId&&match.kind==='series')&&!match.verifiedReview)return rec;
   if(![match.a,match.b].includes(rec.a)||![match.a,match.b].includes(rec.b)||rec.a===rec.b)return rec;

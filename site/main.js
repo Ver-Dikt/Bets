@@ -103,7 +103,7 @@ function renderSources(){
  const priced=upcoming.filter(f=>[f.bookPrice,f.pari].some(board=>board?.mode==='feed'&&Date.parse(board.freshUntil)>now));
  const details=el('details');
  details.append(el('summary','','Свежая линия · '+priced.length+' из '+upcoming.length+' предстоящих серий'));
- for(const key of ['pari','oddslink','oddslink-events','oddslink-scores','apiSport','cs2-results']){
+ for(const key of ['pari','oddslink','oddslink-events','oddslink-scores','reviewed-schedule','apiSport','cs2-results']){
   const status=fixtureStatus.sources?.[key];
   if(status)details.append(paragraph('muted',(status.source??key)+' · '+shortTime(status.checkedAt)+' · '+
    (status.ok?(Number.isInteger(status.fixtures)?status.fixtures+' матчей':'Данные получены'):status.error??'Источник недоступен')));

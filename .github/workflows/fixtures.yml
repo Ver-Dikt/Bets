@@ -17,6 +17,8 @@ on:
       - "src/pari.mjs"
       - "src/bookmaker-feeds.mjs"
       - "src/oddslink-schedule.mjs"
+      - "src/reviewed-schedule.mjs"
+      - "data/public/reviewed-schedule.json"
       - "scripts/journal.mjs"
       - "scripts/journal-integrity.mjs"
       - "src/research*.mjs"

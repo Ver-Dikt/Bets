@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseOddsLinkSchedule,linkOddsLinkSchedule,oddsLinkSchedule} from '../src/oddslink-schedule.mjs';
+import {parseOddsLinkSchedule,linkSupplementalSchedule,oddsLinkSchedule} from '../src/oddslink-schedule.mjs';
+import {reviewedSchedule} from '../src/reviewed-schedule.mjs';
 import {inPlayFixtures} from '../src/daily.mjs';
 import {reconcilePaper} from '../src/settlement.mjs';
 
@@ -30,9 +31,9 @@ test('scores require a fresh timestamp and never become a maps score',()=>{
 test('a live observation links to the existing match without creating a duplicate',()=>{
  const [observation]=parseOddsLinkSchedule([live],'scores',at);
  const base={...observation,id:'agenda-cs2-11',source:'Esport Agenda',status:'upcoming',a:'Bravo',b:'Alpha'};
- const linked=linkOddsLinkSchedule([base],[observation]);
+ const linked=linkSupplementalSchedule([base],[observation]);
  assert.deepEqual(linked.map(row=>[row.id,row.a,row.status,row.liveSource]),[[base.id,'Bravo','live','OddsLink']]);
- assert.equal(linkOddsLinkSchedule([base,{...base,id:'agenda-cs2-12'}],[observation]).length,2);
+ assert.equal(linkSupplementalSchedule([base,{...base,id:'agenda-cs2-12'}],[observation]).length,2);
 });
 
 test('an outage in the scores route leaves the next-day calendar intact',async()=>{
@@ -51,4 +52,14 @@ test('an OddsLink fixture settles only with an independently reviewed outcome',(
  const checkedAt='2026-12-08T16:00:00Z';
  assert.equal(reconcilePaper([forecast],[match],checkedAt).resolvedNew,0);
  assert.equal(reconcilePaper([forecast],[{...match,verifiedReview:true}],checkedAt).resolvedNew,1);
+});
+
+test('reviewed Bo3 format enriches the existing scheduled match without replacing its source ID',()=>{
+ const manuallyVerified={a:'DENDELE',b:'ALKA',date:tomorrow.commence_time,tournament:'ESL Challenger League',
+  format:'Bo3',url:'https://www.hltv.org/matches/42/alka-vs-dendele'};
+ const [fixture]=parseOddsLinkSchedule([{...tomorrow,home_team:'ALKA GAMING',away_team:'DENDELE CS',best_of:undefined}],'events',at);
+ const listed=reviewedSchedule([manuallyVerified,{...manuallyVerified,url:'https://hltv.org.example/matches/42/alka'}],at);
+ assert.equal(listed.length,1);
+ const merged=linkSupplementalSchedule([fixture],listed);
+ assert.deepEqual(merged.map(row=>[row.id,row.format]),[[fixture.id,'Bo3']]);
 });
