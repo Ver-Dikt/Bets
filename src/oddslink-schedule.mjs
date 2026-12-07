@@ -7,7 +7,7 @@ const liveFreshness=15*60000;
 export function parseOddsLinkSchedule(rows,kind,at){
  if(!Array.isArray(rows))throw Error('Неизвестный формат расписания OddsLink');
  const now=Date.parse(at);
- return rows.flatMap(row=>{
+ const fixtures=rows.flatMap(row=>{
   const {id,sport_key,home_team:a,away_team:b,commence_time:date,best_of,score,status}=row??{};
   const start=Date.parse(date);
   if(sport_key!=='cs2'||typeof id!=='string'||!id||id.length>200||
@@ -22,6 +22,19 @@ export function parseOddsLinkSchedule(rows,kind,at){
    format:[1,3,5,7].includes(best_of)?'Bo'+best_of:null,providerIds:null,source:'OddsLink',
    fetchedAt:live?new Date(observed).toISOString():at}];
  });
+ if(kind!=='events')return fixtures;
+ fixtures.sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)||a.id.localeCompare(b.id));
+ const unique=[];
+ for(const row of fixtures){
+  const duplicate=unique.find(other=>Math.abs(Date.parse(row.date)-Date.parse(other.date))<=2*60000&&
+   (!row.tournament||!other.tournament||row.tournament===other.tournament)&&
+   (!row.format||!other.format||row.format===other.format)&&sameTeams(row,other));
+  if(duplicate){
+   duplicate.format??=row.format;
+   duplicate.tournament??=row.tournament;
+  }else unique.push(row);
+ }
+ return unique;
 }
 
 export async function oddsLinkSchedule(at,token,request=fetchJson,now=Date.now){

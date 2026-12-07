@@ -134,5 +134,29 @@
     "b": "B8 Academy",
     "tournament": "ESEA Advanced Season 59 Europe",
     "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2401133/infinite-vs-acend-esl-challenger-league-season-52-europe-cup-14",
+    "date": "2026-12-08T14:00:00Z",
+    "a": "INFINITE",
+    "b": "Acend",
+    "tournament": "ESL Challenger League 52 Europe Cup 14",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2401134/nemesis-vs-inner-circle-academy-esl-challenger-league-season-52-europe-cup-14",
+    "date": "2026-12-08T14:00:00Z",
+    "a": "Nemesis",
+    "b": "Inner Circle Academy",
+    "tournament": "ESL Challenger League 52 Europe Cup 14",
+    "format": "Bo3"
+  },
+  {
+    "url": "https://www.hltv.org/matches/2401136/private-vs-33-esl-challenger-league-season-52-europe-cup-14",
+    "date": "2026-12-08T14:00:00Z",
+    "a": "PRIVATE",
+    "b": "33",
+    "tournament": "ESL Challenger League 52 Europe Cup 14",
+    "format": "Bo3"
   }
 ]

@@ -16,6 +16,7 @@ const aliases = {
     ['leoteam','leo'], ['nicetry','nt'], ['weptxyloidmelancholy','wxm'],
     ['kaleidogaming','kaleido'], ['spectreesports','spectre'], ['oldboysfr','oldboys'],
     ['lunacyteam','lunacy'], ['nordicpartnersgaming','nordicpartners'], ['gremioesports','gremio'],
+    ['infinitegaming','infinite'], ['teamnemesis','nemesis'],
   ]),
   dota: new Map([['aurora','auroragaming'],['spiritacademy','teamspiritacademy'],
     ['innercirclexinsanity','innercircle'],['liquid','teamliquid']]),
