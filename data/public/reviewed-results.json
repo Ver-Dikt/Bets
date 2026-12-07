@@ -449,5 +449,126 @@
     "observedAt": "2026-12-06T18:58:20.569Z",
     "mapCount": 3,
     "url": "https://bo3.gg/pl/matches/bestia-academy-vs-quintessencia-05-12-2026"
+  },
+  {
+    "fixtureId": "bo3-135442",
+    "format": "Bo3",
+    "a": "DENDELE",
+    "b": "ShindeN",
+    "winner": "ShindeN",
+    "startedAt": "2026-12-06T22:00:00.000Z",
+    "observedAt": "2026-12-07T18:17:47.240Z",
+    "mapCount": 3,
+    "url": "https://www.hltv.org/matches/2400974/dendele-vs-shinden-esl-challenger-league-season-52-south-america-cup-4"
+  },
+  {
+    "fixtureId": "bo3-135441",
+    "format": "Bo3",
+    "a": "paiN",
+    "b": "Turma do Pagode",
+    "winner": "paiN",
+    "startedAt": "2026-12-06T22:00:00.000Z",
+    "observedAt": "2026-12-07T18:17:47.240Z",
+    "mapCount": 3,
+    "url": "https://www.hltv.org/matches/2400975/pain-vs-turma-do-pagode-esl-challenger-league-season-52-south-america-cup-4"
+  },
+  {
+    "fixtureId": "bo3-134754",
+    "format": "Bo3",
+    "a": "Marsborne",
+    "b": "regain",
+    "winner": "regain",
+    "startedAt": "2026-12-06T23:00:00.000Z",
+    "observedAt": "2026-12-07T18:17:47.240Z",
+    "mapCount": 3,
+    "url": "https://www.hltv.org/matches/2401079/marsborne-vs-regain-crossfire-season-7"
+  },
+  {
+    "fixtureId": "agenda-cs2-1848672",
+    "format": "Bo3",
+    "a": "Voca",
+    "b": "Overtake Sector",
+    "winner": "Voca",
+    "startedAt": "2026-12-07T02:00:00.000Z",
+    "observedAt": "2026-12-07T18:17:47.240Z",
+    "mapCount": 3,
+    "url": "https://www.hltv.org/matches/2401004/voca-vs-overtake-sector-esl-challenger-league-season-52-north-america-cup-4"
+  },
+  {
+    "fixtureId": "agenda-cs2-1848683",
+    "format": "Bo3",
+    "a": "Iowa Stormboar",
+    "b": "regain",
+    "winner": "regain",
+    "startedAt": "2026-12-07T02:00:00.000Z",
+    "observedAt": "2026-12-07T18:17:47.240Z",
+    "mapCount": 2,
+    "url": "https://www.hltv.org/matches/2401006/iowa-stormboar-vs-regain-esl-challenger-league-season-52-north-america-cup-4"
+  },
+  {
+    "fixtureId": "bo3-135633",
+    "format": "Bo3",
+    "a": "Walczaki",
+    "b": "Noir Verse",
+    "winner": "Noir Verse",
+    "startedAt": "2026-12-07T09:00:00.000Z",
+    "observedAt": "2026-12-07T18:17:47.240Z",
+    "resultKind": "technical",
+    "url": "https://www.hltv.org/matches/2401083/walczaki-vs-noir-verse-european-pro-league-series-11"
+  },
+  {
+    "fixtureId": "agenda-cs2-1858417",
+    "format": "Bo3",
+    "a": "Virtus.pro",
+    "b": "Johnny Speeds",
+    "winner": "Virtus.pro",
+    "startedAt": "2026-12-07T14:00:00.000Z",
+    "observedAt": "2026-12-07T18:17:47.240Z",
+    "mapCount": 2,
+    "url": "https://www.hltv.org/matches/2401117/virtuspro-vs-johnny-speeds-esl-challenger-league-season-52-europe-cup-14"
+  },
+  {
+    "fixtureId": "agenda-cs2-1858427",
+    "format": "Bo3",
+    "a": "magic",
+    "b": "WBT Academy",
+    "winner": "magic",
+    "startedAt": "2026-12-07T14:00:00.000Z",
+    "observedAt": "2026-12-07T18:17:47.240Z",
+    "mapCount": 3,
+    "url": "https://www.hltv.org/matches/2401121/magic-vs-wbt-academy-esl-challenger-league-season-52-europe-cup-14"
+  },
+  {
+    "fixtureId": "agenda-cs2-1858428",
+    "format": "Bo3",
+    "a": "Lazer Cats",
+    "b": "Alliance",
+    "winner": "Lazer Cats",
+    "startedAt": "2026-12-07T14:00:00.000Z",
+    "observedAt": "2026-12-07T18:17:47.240Z",
+    "mapCount": 2,
+    "url": "https://www.hltv.org/matches/2401122/lazer-cats-vs-alliance-esl-challenger-league-season-52-europe-cup-14"
+  },
+  {
+    "fixtureId": "agenda-cs2-1858432",
+    "format": "Bo3",
+    "a": "PRIVATE",
+    "b": "33",
+    "winner": "PRIVATE",
+    "startedAt": "2026-12-07T14:00:00.000Z",
+    "observedAt": "2026-12-07T18:17:47.240Z",
+    "mapCount": 2,
+    "url": "https://www.hltv.org/matches/2401123/private-vs-33-esl-challenger-league-season-52-europe-cup-14"
+  },
+  {
+    "fixtureId": "bo3-135005",
+    "format": "Bo3",
+    "a": "Butterfly",
+    "b": "ex-RUSTEC",
+    "winner": "ex-RUSTEC",
+    "startedAt": "2026-12-06T18:00:00.000Z",
+    "observedAt": "2026-12-07T18:17:47.240Z",
+    "mapCount": 3,
+    "url": "https://www.hltv.org/matches/2400845/butterfly-vs-ex-rustec-cct-2026-europe-series-16"
   }
 ]
