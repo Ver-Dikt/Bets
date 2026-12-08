@@ -1,6 +1,7 @@
 import {reconcilePaper} from './settlement.mjs';
 import {forecastTotal} from './live.mjs';
 import {score} from './engine.mjs';
+import {sameTeams} from './team-names.mjs';
 
 const dayFormat=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'});
 export const moscowDay=value=>Number.isFinite(Date.parse(value))?dayFormat.format(new Date(value)):null;
@@ -19,6 +20,9 @@ export function newestSchedule(current,candidate,now){
 function matchingCs2ReportEntries(a,b){
  if(a.game!=='cs2'||b.game!=='cs2'||(a.format&&b.format&&a.format!==b.format))return false;
  const first=Date.parse(a.kickoff),second=Date.parse(b.kickoff);
+ const ids=[a.fixtureId,b.fixtureId];
+ const agendaOddsLink=ids.some(id=>id.startsWith('agenda-cs2-'))&&ids.some(id=>id.startsWith('oddslink-cs2-'));
+ if(agendaOddsLink&&Number.isFinite(first)&&first===second&&sameTeams(a,b))return true;
  const pairIds=({providerIds})=>Array.isArray(providerIds)&&providerIds.length===2&&providerIds.every(Boolean)
   ?providerIds.map(String).sort().join('|'):null;
  const idsA=pairIds(a),idsB=pairIds(b);
@@ -83,12 +87,19 @@ export function dailyRows({day,from=day,fixtures,journal,matches,brief,mus={},no
    error:technical?null:settlement?.error, actualMaps, source:technicalResult?.source??settlement?.source??archive?.resolvedFrom, localMus:Object.hasOwn(mus,event.id)});
  }
  const activeIds=new Set(fixtures.map(row=>row.id));
- const authoritative=rows.filter(row=>row.forecast?.game==='cs2'&&
+ const matchIdentity=({event,forecast})=>forecast??{...event,fixtureId:event.id,kickoff:event.date};
+ const authoritative=rows.filter(row=>row.event.game==='cs2'&&
   (row.technical||row.winner||activeIds.has(row.event.id)));
  return rows.filter(row=>{
-  if(row.forecast?.game!=='cs2'||row.technical||row.winner||activeIds.has(row.event.id))return true;
-  const links=authoritative.filter(other=>matchingCs2ReportEntries(row.forecast,other.forecast));
-  return links.length!==1;
+  if(row.event.game!=='cs2'||row.technical||row.winner||activeIds.has(row.event.id))return true;
+  const links=authoritative.filter(other=>(!row.forecast||other.forecast)&&
+   matchingCs2ReportEntries(matchIdentity(row),matchIdentity(other)));
+  if(links.length)return links.length!==1;
+  // Both provider rows may outlive the schedule after the day rolls over.
+  if(!row.event.id.startsWith('oddslink-cs2-'))return true;
+  const matchingAgenda=rows.filter(other=>other.event.id.startsWith('agenda-cs2-')&&
+   (!row.forecast||other.forecast)&&matchingCs2ReportEntries(matchIdentity(row),matchIdentity(other)));
+  return matchingAgenda.length!==1;
  }).sort((a,b)=>Date.parse(a.event.date)-Date.parse(b.event.date));
 }
 
