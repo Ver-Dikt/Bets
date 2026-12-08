@@ -1,4 +1,4 @@
-import {completedToday,compareCs2Market,compareCs2Blend,compareCs2Live,todayWatchlist,newestSchedule} from '../src/daily.mjs';
+import {completedToday,compareCs2Market,compareCs2Blend,compareCs2Live,todayWatchlist,newestSchedule,losingStreaks} from '../src/daily.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {dailyRows,tally,totalTally,confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,
@@ -125,6 +125,48 @@ test('daily totals use one pre-match prediction per fixture and preserve the PAR
  assert.deepEqual(rows[0].price.odds,[1.58,2.38]);
  assert.deepEqual(tally(rows),{total:1,won:0,lost:1,upcoming:0,pending:0});
  assert.deepEqual(tally(rows,row=>row.musPick),{total:1,won:1,lost:0,upcoming:0,pending:0});
+});
+
+test('daily report omits an unresolved copy of a verified series and keeps unrelated matches',()=>{
+ const kickoff='2026-12-05T11:00:00Z';
+ const base={game:'cs2',a:'G2',b:'Spirit',pick:'G2',kickoff,createdAt:'2026-12-05T09:00:00Z',format:'Bo3'};
+ const record=(fixtureId,fields={})=>({type:'forecast',record:{...base,fixtureId,id:fixtureId+'@before',...fields}});
+ const resolved=record('bo3-134457',{tournament:'PGL Major Singapore 2026'});
+ const journal=[resolved,record('agenda-cs2-1817165',{a:'Spirit',b:'G2',tournament:'PGL Major'}),
+  record('agenda-cs2-different',{tournament:'Another tournament'}),
+  record('agenda-cs2-later',{tournament:'PGL Major',kickoff:'2026-12-05T17:00:00Z'}),
+  {type:'settlement',forecastId:resolved.record.id,fixtureId:resolved.record.fixtureId,result:1}];
+ const rows=dailyRows({day:'2026-12-05',fixtures:[],journal,matches:[],now:Date.parse('2026-12-05T20:00:00Z')});
+ assert.deepEqual(rows.map(row=>row.event.id),['bo3-134457','agenda-cs2-different','agenda-cs2-later']);
+ assert.deepEqual(tally(rows),{total:3,won:1,lost:0,upcoming:0,pending:2});
+});
+
+test('daily report prefers a current schedule identity over an orphaned forecast with the same provider teams',()=>{
+ const kickoff='2026-12-08T14:00:00Z';
+ const base={game:'cs2',a:'Acend',b:'Infinite',pick:'Acend',kickoff,createdAt:'2026-12-08T09:00:00Z',format:'Bo3',
+  providerIds:['21980','1024']};
+ const current={...base,id:'oddslink-cs2-acend-infinite',date:kickoff};
+ const journal=[
+  {type:'forecast',record:{...base,fixtureId:current.id,id:'main'}},
+  {type:'forecast',record:{...base,a:'Infinite Gaming',b:'Acend',providerIds:['1024','21980'],
+   kickoff:'2026-12-08T14:00:57Z',format:null,fixtureId:'oddslink-cs2-alias',id:'alias'}},
+  {type:'forecast',record:{...base,kickoff:'2026-12-08T17:00:00Z',fixtureId:'oddslink-cs2-rematch',id:'rematch'}}
+ ];
+ const rows=dailyRows({day:'2026-12-08',fixtures:[current],journal,matches:[],now:Date.parse('2026-12-08T12:00:00Z')});
+ assert.deepEqual(rows.map(row=>row.forecast.id),['main','rematch']);
+});
+
+test('loss streaks use chronological settled picks and count each run once per threshold',()=>{
+ const forecast={game:'cs2',a:'A',b:'B',pick:'A'};
+ const row=(i,actual,probability=.65)=>({
+  forecast:{...forecast,probability,fixtureId:'cs2-'+i,kickoff:new Date(Date.UTC(2026,11,7,i)).toISOString()},
+  actual,winner:actual===0?'B':actual===1?'A':null
+ });
+ const rows=[row(7,0),row(1,0),row(2,null),row(3,0),row(4,1),row(5,0),row(6,1,.51),row(8,0),
+  {...row(9,1),technical:true}];
+ assert.deepEqual(losingStreaks(rows,r=>publishedWinnerPick(r.forecast)),{
+  settled:6,losses:5,current:3,longest:3,runsOfAtLeast:{2:2,3:1,4:0,5:0}
+ });
 });
 
 

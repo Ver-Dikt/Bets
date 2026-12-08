@@ -2,7 +2,7 @@ import {seriesUpdate} from './live.mjs';
 import {polymarketSeriesURL,refreshPolymarketStatus} from './polymarket-live.mjs';
 import {dailyRows,tally,reviewPeriod,totalTally,errorReview,compareJournalWinners,
  confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,forecastPrice,pricedResults,compareCs2Market,compareCs2Blend,compareCs2Live,
- qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist,newestSchedule} from './daily.mjs';
+ qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist,newestSchedule,losingStreaks} from './daily.mjs';
 import {analyzeFixture,probabilitySteps} from './analysis.mjs';
 const modelNames={
  dynamicElo:'Dynamic Elo',glicko2:'Glicko-2',trueSkill:'TrueSkill',bradleyTerry:'Bradley–Terry',
@@ -791,7 +791,7 @@ function renderDaily(root){
  const reload=el('button','tab','Обновить');reload.type='button';reload.onclick=()=>load({manual:true});
  const controls=el('div','tabs');controls.append(chooser,period,format,reload);root.append(controls);
  const recordedRows=dailyRows({day:chooser.value,from:reviewPeriod(chooser.value,Number(period.value)),
-  fixtures:[],journal,matches:scheduleResults,now:Date.now()}).filter(({forecast})=>forecast?.game==='cs2'&&
+  fixtures,journal,matches:scheduleResults,now:Date.now()}).filter(({forecast})=>forecast?.game==='cs2'&&
    forecast.probabilityBasis!=='map'&&(format.value==='all'||forecast.format===format.value));
  const rows=verifiedForecastRows(recordedRows,'cs2');
  const status=tally(recordedRows);
@@ -809,6 +809,26 @@ function renderDaily(root){
   const ref=compareCs2Forecast(forecast)?.reference;
   return ref?.probability>=.55?ref:null;
  };
+ if(rows.length){
+  const streaks=el('details'),streakCards=el('div','comp-grid');
+  streaks.append(el('summary','','Промахи подряд'),
+   paragraph('muted','Сверенные выборы от 55% в выбранном периоде. Порядок по времени старта, при одинаковом старте — по ID серии.'));
+  for(const [label,pick] of [
+   ['Лайт',row=>publishedWinnerPick(row.forecast)],
+   ['Контролька',row=>control(row.forecast)?.team],
+   ['Смесь 50/50',row=>{
+    const mixed=compareCs2Forecast(row.forecast)?.blend;
+    return mixed?.probability>=.55?mixed.team:null;
+   }]
+  ]){
+   const {settled,losses,current,longest,runsOfAtLeast}=losingStreaks(rows,pick);
+   if(!settled)continue;
+   streakCards.append(compBox(label,'Максимум подряд · '+longest,
+    losses+' промахов из '+settled+' · текущая серия '+current+' · 2+ подряд '+runsOfAtLeast[2]+
+    ' · 3+ подряд '+runsOfAtLeast[3]+' · 4+ подряд '+runsOfAtLeast[4]+' · 5+ подряд '+runsOfAtLeast[5]));
+  }
+  if(streakCards.childElementCount){streaks.append(streakCards);root.append(streaks);}
+ }
  const controlCount=rows.filter(({forecast})=>control(forecast)).length;
  const controlPriced=pricedResults(rows,control);
  const returns=el('div','comp-grid');
