@@ -16,6 +16,24 @@ export function newestSchedule(current,candidate,now){
  return !current||timestamp>Date.parse(current.generatedAt)?candidate:current;
 }
 
+function matchingCs2ReportEntries(a,b){
+ if(a.game!=='cs2'||b.game!=='cs2'||(a.format&&b.format&&a.format!==b.format))return false;
+ const first=Date.parse(a.kickoff),second=Date.parse(b.kickoff);
+ const pairIds=({providerIds})=>Array.isArray(providerIds)&&providerIds.length===2&&providerIds.every(Boolean)
+  ?providerIds.map(String).sort().join('|'):null;
+ const idsA=pairIds(a),idsB=pairIds(b);
+ if(idsA&&idsB)return idsA===idsB&&Math.abs(first-second)<=60000&&moscowDay(a.kickoff)===moscowDay(b.kickoff);
+ // Historical Agenda records lack provider IDs. Match only a complementary
+ // bo3.gg record at the exact same kickoff, in the same format and competition.
+ const sources=new Set([a.fixtureId,b.fixtureId].map(id=>id.startsWith('bo3-')?'bo3':id.startsWith('agenda-cs2-')?'agenda':null));
+ if(!sources.has('bo3')||!sources.has('agenda')||first!==second||!a.format||a.format!==b.format)return false;
+ const key=value=>String(value??'').normalize('NFKD').toLowerCase().replace(/\p{Mark}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const pair=record=>[record.a,record.b].map(key).sort().join('|');
+ const competition=value=>key(value).replace(/^rog journey\b/,'journey');
+ const tA=competition(a.tournament),tB=competition(b.tournament);
+ return pair(a)===pair(b)&&Boolean(tA&&tB&&(tA===tB||tA.startsWith(tB+' ')||tB.startsWith(tA+' ')));
+}
+
 export function dailyRows({day,from=day,fixtures,journal,matches,brief,mus={},now}){
  const inPeriod=value=>{
   const key=moscowDay(value);
@@ -64,7 +82,14 @@ export function dailyRows({day,from=day,fixtures,journal,matches,brief,mus={},no
    upcoming:Date.parse(forecast?.kickoff??event.date)>now,
    error:technical?null:settlement?.error, actualMaps, source:technicalResult?.source??settlement?.source??archive?.resolvedFrom, localMus:Object.hasOwn(mus,event.id)});
  }
- return rows.sort((a,b)=>Date.parse(a.event.date)-Date.parse(b.event.date));
+ const activeIds=new Set(fixtures.map(row=>row.id));
+ const authoritative=rows.filter(row=>row.forecast?.game==='cs2'&&
+  (row.technical||row.winner||activeIds.has(row.event.id)));
+ return rows.filter(row=>{
+  if(row.forecast?.game!=='cs2'||row.technical||row.winner||activeIds.has(row.event.id))return true;
+  const links=authoritative.filter(other=>matchingCs2ReportEntries(row.forecast,other.forecast));
+  return links.length!==1;
+ }).sort((a,b)=>Date.parse(a.event.date)-Date.parse(b.event.date));
 }
 
 export function tally(rows, pick=row=>row.forecast?.pick){
@@ -79,6 +104,28 @@ export function tally(rows, pick=row=>row.forecast?.pick){
 export function verifiedForecastRows(rows, game='all'){
  return rows.filter(({forecast,winner,actual,technical})=>forecast?.pick&&forecast.probabilityBasis!=='map'&&
   (game==='all'||forecast.game===game)&&!technical&&Boolean(winner)&&(actual===0||actual===1));
+}
+
+export function losingStreaks(rows,pick){
+ const ordered=verifiedForecastRows(rows,'cs2').sort((a,b)=>
+  Date.parse(a.forecast.kickoff)-Date.parse(b.forecast.kickoff)||a.forecast.fixtureId.localeCompare(b.forecast.fixtureId));
+ const runs=[];
+ let current=0,settled=0,losses=0;
+ for(const row of ordered){
+  const team=pick(row);
+  if(team!==row.forecast.a&&team!==row.forecast.b)continue;
+  settled++;
+  if(team===row.winner){
+   if(current)runs.push(current);
+   current=0;
+  }else{
+   current++;
+   losses++;
+  }
+ }
+ if(current)runs.push(current);
+ return {settled,losses,current,longest:Math.max(0,...runs),
+  runsOfAtLeast:Object.fromEntries([2,3,4,5].map(count=>[count,runs.filter(n=>n>=count).length]))};
 }
 
 const publishedChoiceThreshold=.55;
