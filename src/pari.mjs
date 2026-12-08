@@ -1,33 +1,12 @@
 import {readFile} from 'node:fs/promises';
 import {fetchJson} from './collect.mjs';
+import {sameTeams,teamKey} from './team-names.mjs';
+export {sameTeams,teamKey} from './team-names.mjs';
 
 const MAX_OFFSET = 45 * 60000;
 const MAX_PRICE_AGE = 45 * 60000;
 const BOOK = 'PARI';
 const instant=value=>typeof value==='string'&&/T.*(?:Z|[+-]\d{2}:\d{2})$/i.test(value)&&Number.isFinite(Date.parse(value));
-const aliases = {
-  cs2: new Map([
-    ['teamliquid', 'liquid'], ['bcg', 'bcgame'], ['fazeclan', 'faze'],
-    ['donstuesports', 'donstu'], ['misaesports', 'misa'], ['dramaesports', 'drama'],
-    ['havugaming', 'havu'], ['kuusamogg', 'kuusamo'], ['dendelecs','dendele'], ['pvision','parivision'],
-    ['nip','ninjasinpyjamas'], ['gosh','bcgame'], ['firefluxesports','fireflux'],
-    ['alkagaming','alka'], ['overtake','overtakesector'], ['exg2ares','g2ares'],
-    ['teamspiritacademygreen','spiritacademygreen'], ['natusvincerejunior','navijunior'],
-    ['leoteam','leo'], ['nicetry','nt'], ['weptxyloidmelancholy','wxm'],
-    ['kaleidogaming','kaleido'], ['spectreesports','spectre'], ['oldboysfr','oldboys'],
-    ['lunacyteam','lunacy'], ['nordicpartnersgaming','nordicpartners'], ['gremioesports','gremio'],
-    ['infinitegaming','infinite'], ['teamnemesis','nemesis'],
-  ]),
-  dota: new Map([['aurora','auroragaming'],['spiritacademy','teamspiritacademy'],
-    ['innercirclexinsanity','innercircle'],['liquid','teamliquid']]),
-};
-
-const key = value => value.normalize('NFKD').toLowerCase().replace(/\p{Mark}/gu,'').replace(/[^\p{L}\p{N}]/gu,'');
-export const teamKey = (game, value) => {
-  const normalized = key(value);
-  return aliases[game].get(normalized) ?? normalized;
-};
-
 export function parsePari(payload, {fetchedAt, mode}) {
   if (payload?.schemaVersion !== 1 || payload.bookmaker !== BOOK || !Array.isArray(payload.events)) {
     throw Error('Нераспознанный формат линии PARI');
@@ -53,14 +32,6 @@ export function parsePari(payload, {fetchedAt, mode}) {
       status,observedAt:payload.observedAt,mode};
   });
 }
-
-export const sameTeams = (fixture,line) => {
-  if (fixture.game !== line.game) return 0;
-  const team = name => teamKey(fixture.game,name);
-  if (team(fixture.a)===team(line.a) && team(fixture.b)===team(line.b)) return 1;
-  if (team(fixture.a)===team(line.b) && team(fixture.b)===team(line.a)) return -1;
-  return 0;
-};
 
 export function joinPari(fixtures, lines, fetchedAt) {
   const now = Date.parse(fetchedAt);
