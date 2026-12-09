@@ -369,3 +369,18 @@ test('a failed or older schedule response preserves the last good snapshot',()=>
  assert.equal(newestSchedule(current,newer,now),newer);
  assert.equal(newestSchedule(newer,make('2026-12-04T16:00:00Z'),now),newer);
 });
+
+test('daily report counts matching Agenda and OddsLink forecasts once',()=>{
+ const kickoff='2026-12-08T09:00:00Z',createdAt='2026-12-08T06:00:00Z';
+ const agenda={fixtureId:'agenda-cs2-1854546',game:'cs2',a:'G2 Ares',b:'Spirit Academy Green',
+  pick:'G2 Ares',probability:.56,kickoff,createdAt,format:'Bo3'};
+ const odds={...agenda,fixtureId:'oddslink-cs2-cs2:exg2ares-spiritacademygreen',
+  a:'Team Spirit Academy Green',b:'ex-G2 Ares',pick:'ex-G2 Ares'};
+ const input={day:'2026-12-08',now:Date.parse('2026-12-08T17:00:00Z'),matches:[],
+  fixtures:[{...agenda,id:agenda.fixtureId,date:kickoff}],
+  journal:[agenda,odds].map(record=>({type:'forecast',record}))};
+ assert.deepEqual(dailyRows(input).map(row=>row.event.id),[agenda.fixtureId]);
+ assert.deepEqual(dailyRows({...input,fixtures:[]}).map(row=>row.event.id),[agenda.fixtureId]);
+ assert.equal(dailyRows({...input,journal:[input.journal[0],{type:'forecast',record:{
+  ...odds,kickoff:'2026-12-08T12:00:00Z'}}]}).length,2);
+});

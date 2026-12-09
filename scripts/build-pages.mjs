@@ -25,7 +25,7 @@ await rm(resolve(dist,'opendota-live.mjs'),{force:true});
 const shellHash=createHash('sha256');
 for(const [folder,files] of [
  ['site',['index.html','main.js','brief.mjs','manifest.webmanifest']],
- ['src',['analysis.mjs','daily.mjs','settlement.mjs','live.mjs','calibration.mjs','evidence-time.mjs','roster-factor.mjs','polymarket-live.mjs']],
+ ['src',['analysis.mjs','daily.mjs','team-names.mjs','settlement.mjs','live.mjs','calibration.mjs','evidence-time.mjs','roster-factor.mjs','polymarket-live.mjs']],
  ['public',['engine.mjs','identity.mjs','icon.svg']]
 ]){
  for(const file of files){
