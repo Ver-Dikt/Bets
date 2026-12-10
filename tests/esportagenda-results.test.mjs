@@ -26,3 +26,16 @@ test('wrong matches, live series and incomplete or conflicting map results do no
   assert.equal(parseAgendaResult(html({...final,...patch}),record,at),null);
  }
 });
+
+test('a scheduled match without a forecast can have a verified final and an oriented score',async()=>{
+ const {agendaResultCandidates}=await import('../src/esportagenda.mjs');
+ const {completedToday}=await import('../src/daily.mjs');
+ const skipped={type:'skip',fixtureId:record.fixtureId,game:'cs2',a:record.a,b:record.b,
+  kickoff:record.kickoff,recordedAt:record.createdAt};
+ const refs=agendaResultCandidates([],[skipped],[],[],at);
+ assert.equal(refs.length,1);
+ const result=parseAgendaResult(html(final),refs[0],at);
+ assert.deepEqual(result.wins,[2,0]);
+ assert.deepEqual(completedToday([],[],[result],at).map(({winner,score})=>[winner,score]),[['Team Nemesis',[2,0]]]);
+ assert.deepEqual(agendaResultCandidates([],[skipped],[],[result],at),[]);
+});
