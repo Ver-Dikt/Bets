@@ -231,6 +231,13 @@ export function hasPublishedTotalPick(total){
   Math.max(total.over,1-total.over)>=publishedChoiceThreshold;
 }
 
+function matchesAgendaFinal(fixture,final){
+ return fixture.game==='cs2'&&final.discipline==='cs2'&&final.verifiedReview===true&&
+  /^agenda-cs2-\d+$/.test(final.id)&&!fixture.id.startsWith('agenda-cs2-')&&
+  (!fixture.format||fixture.format===final.format)&&Math.abs(Date.parse(fixture.date)-Date.parse(final.date))<=15*60000&&
+  sameTeams(fixture,{...final,game:'cs2'})!==0;
+}
+
 export function inPlayFixtures(fixtures,journal,matches,now){
  const window=8*3600000;
  const byId=new Map(fixtures.map(f=>[f.id,f]));
@@ -249,16 +256,18 @@ export function inPlayFixtures(fixtures,journal,matches,now){
  const recent=[...records.values()].filter(p=>now-Date.parse(p.kickoff)>=0&&now-Date.parse(p.kickoff)<window);
  const checked=reconcilePaper(recent.map(p=>({...p,actual:null})),matches,new Date(now).toISOString());
  for(const p of checked.records)if(p.actual===0||p.actual===1||p.technical)ended.add(p.fixtureId);
- const results=new Map(matches.filter(m=>m?.kind==='series'&&[m.a,m.b].includes(m.winner)).map(m=>[m.id,m]));
- for(const f of fixtures){
-  const final=results.get(/^bo3-\d+$/.test(f.id)?'cs-'+f.id.slice(4):f.id);
-  if(final?.discipline===f.game&&[final.a,final.b].includes(f.a)&&[final.a,final.b].includes(f.b)&&
-   Date.parse(final.date)<=now&&(!final.finishedAt||Date.parse(final.finishedAt)<=now)&&
-   (!final.resultObservedAt||Date.parse(final.resultObservedAt)<=now))ended.add(f.id);
- }
  for(const p of recent)if(!byId.has(p.fixtureId)){
   byId.set(p.fixtureId,{id:p.fixtureId,a:p.a,b:p.b,date:p.kickoff,game:p.game,format:p.format,
    tournament:p.tournament,source:p.source,fetchedAt:p.createdAt,status:'upcoming'});
+ }
+ const results=new Map(matches.filter(m=>m?.kind==='series'&&[m.a,m.b].includes(m.winner)).map(m=>[m.id,m]));
+ for(const f of fixtures){
+  const direct=results.get(/^bo3-\d+$/.test(f.id)?'cs-'+f.id.slice(4):f.id);
+  const links=direct?[]:[...results.values()].filter(row=>matchesAgendaFinal(f,row));
+  const final=direct??(links.length===1?links[0]:null);
+  if(final?.discipline===f.game&&(links.length===1||([final.a,final.b].includes(f.a)&&[final.a,final.b].includes(f.b)))&&
+   Date.parse(final.date)<=now&&(!final.finishedAt||Date.parse(final.finishedAt)<=now)&&
+   (!final.resultObservedAt||Date.parse(final.resultObservedAt)<=now))ended.add(f.id);
  }
  return [...byId.values()].flatMap(f=>{
   const age=now-Date.parse(f.date);
@@ -310,6 +319,19 @@ export function completedToday(fixtures, journal, matches, now) {
   if(recorded&&recorded.winner!==m.winner){finished.delete(id);continue}
   const score=Array.isArray(m.wins)?(base.a===m.a?m.wins:[...m.wins].reverse()):null;
   finished.set(id,{...base,status:'finished',winner:m.winner,score,resultSource:m.source??recorded?.resultSource});
+ }
+ const rows=[...finished.values()];
+ for(const row of rows){
+  if(!row.id.startsWith('agenda-cs2-')||row.status!=='finished')continue;
+  const final=matches.find(m=>m.id===row.id);
+  if(!final)continue;
+  const overlap=rows.filter(other=>matchesAgendaFinal(other,final));
+  if(overlap.length!==1||overlap[0].status!=='finished'||
+     teamKey('cs2',overlap[0].winner)!==teamKey('cs2',row.winner))continue;
+  const [duplicate]=overlap;
+  const score=sameTeams(duplicate,row)===1?row.score:row.score?.slice().reverse();
+  finished.set(duplicate.id,{...duplicate,score:duplicate.score??score});
+  finished.delete(row.id);
  }
  return [...finished.values()];
 }
