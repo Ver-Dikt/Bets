@@ -97,3 +97,20 @@ test('team aliases link only to unique identities verifiable at the snapshot tim
  assert.deepEqual(identifyScheduledCs2Teams([fixture],[verified,conflict],at)[0].providerIds,[null,'202']);
  assert.deepEqual(identifyScheduledCs2Teams([{...fixture,providerIds:['400',null]}],[verified],at)[0].providerIds,['400','202']);
 });
+
+test('verified team aliases merge concurrent feed copies while retaining a later rematch',()=>{
+ const namePairs=[
+  ['Ground Zero','Abyssal','Team Abyssal'],
+  ['STATE','WRAITH PCIFIC','PCIFIC Espor'],
+  ['ex-ASTRAL','Apogee Esports','Betclic Apogee Esports']
+ ];
+ for(const [opponent,team,alias] of namePairs){
+  const base={id:'agenda-cs2-11',game:'cs2',a:opponent,b:team,date:'2026-12-10T10:00:00Z',
+   status:'upcoming',format:'Bo3',source:'Esport Agenda'};
+  const copy={...base,id:'oddslink-cs2-copy',a:alias,b:opponent,format:null,source:'OddsLink'};
+  const later={...copy,id:'oddslink-cs2-rematch',date:'2026-12-10T14:00:00Z'};
+  const merged=linkSupplementalSchedule([base],[copy,later]);
+  assert.deepEqual(merged.map(row=>row.id),[base.id,later.id]);
+  assert.equal(merged[0].b,team);
+ }
+});
