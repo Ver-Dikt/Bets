@@ -171,7 +171,8 @@ const agendaResults=(async()=>{
  const bulk=await collectAgendaRecent(agendaAt).then(results=>({ok:true,results}),
   error=>({ok:false,results:[],error:error.message}));
  const specific=await collectAgendaResults(agendaResultCandidates(tracked,before.events,
-  [...(previous?.fixtures??[]),...fixtures],[...retainedAgenda,...bulk.results],agendaAt),{at:agendaAt});
+  [...(previous?.fixtures??[]),...fixtures],[...retainedAgenda,...bulk.results],agendaAt),
+  {at:agendaAt,notFoundBefore:previous?.sources?.['agenda-results']?.notFound});
  return {bulk,specific};
 })();
 const started=[...fixtures,...(previous?.fixtures??[])].filter(f=>f.game==='cs2'&&
@@ -243,7 +244,7 @@ for(const final of agendaCompleted){
 const priorAgenda=previous?.sources?.['agenda-results'];
 status['agenda-results']={ok:bulk.ok||specific.results.length>0,source:'Esport Agenda',
  checkedAt:forecastAt,checked:specific.checked,failed:specific.failed,bulk:bulk.results.length,bulkError:bulk.error,
- results:specific.results.length+bulk.results.length,available:agendaCompleted.length,failures:specific.failures,
+ results:specific.results.length+bulk.results.length,available:agendaCompleted.length,failures:specific.failures,notFound:specific.notFound,
  lastSuccessAt:bulk.results.length||specific.results.length?forecastAt:priorAgenda?.lastSuccessAt??null};
 const comparisons=projectResearch(research.schemaVersion?{...research,games:{cs2:research.games?.cs2}}:null,history,maps.matches??[],fixtures,Date.parse(forecastAt));
 const updated=updateJournal(before,fixtures,history,finished,forecastAt,mapInsights.insights,report.games,comparisons,reviewed);
