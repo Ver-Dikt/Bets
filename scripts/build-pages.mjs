@@ -25,7 +25,7 @@ await rm(resolve(dist,'opendota-live.mjs'),{force:true});
 const shellHash=createHash('sha256');
 for(const [folder,files] of [
  ['site',['index.html','main.js','brief.mjs','manifest.webmanifest']],
- ['src',['analysis.mjs','daily.mjs','settlement.mjs','live.mjs','calibration.mjs','evidence-time.mjs','roster-factor.mjs','polymarket-live.mjs']],
+ ['src',['analysis.mjs','daily.mjs','team-names.mjs','settlement.mjs','live.mjs','calibration.mjs','evidence-time.mjs','roster-factor.mjs','polymarket-live.mjs']],
  ['public',['engine.mjs','identity.mjs','icon.svg']]
 ]){
  for(const file of files){
@@ -66,7 +66,7 @@ await writeFile(resolve(dist,'fixtures.json'),JSON.stringify({...publicSchedule,
  completed:(publicSchedule.completed??[]).filter(row=>row.discipline==='cs2')
 })+'\n');
 const journal=await readJournal(resolve(root,'data/public/journal.json'));
-await writeFile(resolve(dist,'daily-snapshot.json'),JSON.stringify(dailySnapshot(cs2Fixtures,journal.events))+'\n');
+await writeFile(resolve(dist,'daily-snapshot.json'),JSON.stringify(dailySnapshot(cs2Fixtures,journal.events,undefined,publicSchedule.completed??[]))+'\n');
 const forecasts=new Set(journal.events.filter(event=>event.record?.game==='cs2').map(event=>event.record.id));
 const fixtureIds=new Set([...cs2Fixtures.map(row=>row.id),...journal.events.flatMap(event=>{
  if(event.record?.game==='cs2')return [event.record.fixtureId];
