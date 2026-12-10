@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Public GitHub Pages data collector. This is a periodically refreshed snapshot,
 // NOT a streaming live API. Sources are unofficial and may fail/rate-limit.
-import {fetchJson,fetchCsDay,sleep} from '../src/collect.mjs';
+import {collectRecentCsDays,fetchJson} from '../src/collect.mjs';
 import {identifyScheduledCs2Teams} from '../src/schedule-identities.mjs';
 import {enrichRosters} from '../src/rosters.mjs';
 import {agendaFixtures,agendaResultCandidates,collectAgendaResults,collectAgendaRecent,linkAgendaResult} from '../src/esportagenda.mjs';
@@ -179,26 +179,23 @@ const started=[...fixtures,...(previous?.fixtures??[])].filter(f=>f.game==='cs2'
  /^bo3-\d+$/.test(f.id)&&Date.parse(f.date)>=recentCutoff&&Date.parse(f.date)<=Date.now())
  .map(f=>({fixtureId:f.id}));
 const recent=await Promise.allSettled([
- (async()=>{
-  const current=await fetchCsDay(fetchedAt.slice(0,10),{retries:1});
-  await sleep(1200);
-  const prior=new Date(Date.parse(fetchedAt)-86400000).toISOString().slice(0,10);
-  const previous=await fetchCsDay(prior,{retries:0}).catch(error=>{console.warn('Previous CS2 results:',error.message);return []});
-  return [...previous,...current];
- })(),
+ collectRecentCsDays(fetchedAt),
  csResultsById([...started,...tracked])
 ]);
 const latest=[];
 for(const [index,entry] of recent.entries()){
  const key=['cs2-results','cs2-results-by-id'][index];
  const checkedAt=new Date().toISOString();
- const ok=entry.status==='fulfilled';
+ const bulk=index===0&&entry.status==='fulfilled'?entry.value:null;
+ const ok=bulk?.ok??(entry.status==='fulfilled');
  const prior=previous?.sources?.[key];
  const lastSuccessAt=ok?checkedAt:prior?.lastSuccessAt??(prior?.ok?prior.checkedAt:null);
- status[key]={ok,checkedAt,lastSuccessAt,source:'bo3.gg'};
- if(ok)latest.push(...entry.value);
- else {
-  status[key].error=String(entry.reason?.message??'Источник недоступен');
+ status[key]={ok,checkedAt,lastSuccessAt,source:'bo3.gg',
+  ...(bulk?{days:bulk.days,partial:bulk.partial}:{})};
+ if(ok)latest.push(...(bulk?bulk.results:entry.value));
+ const error=bulk?.error??(entry.status==='rejected'?entry.reason?.message:undefined);
+ if(error){
+  status[key].error=String(error);
   console.warn(key,status[key].error);
  }
 }

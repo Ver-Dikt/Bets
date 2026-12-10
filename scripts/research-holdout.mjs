@@ -1,11 +1,11 @@
 import {createHash} from 'node:crypto';
-import {readFile} from 'node:fs/promises';
+import {readFile, writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {score} from '../src/engine.mjs';
 import {featureNames} from '../src/research.mjs';
 import {inferResearch} from '../src/research-inference.mjs';
 
-export function evaluateFrozenWinners(data, bundle) {
+export function evaluateFrozenWinners(data, bundle, onForecast) {
   if (data.schemaVersion !== 1 || bundle.schemaVersion !== 1 ||
       ![data.featureNames, bundle.featureNames].every(names =>
         Array.isArray(names) && names.length === featureNames.length &&
@@ -45,6 +45,7 @@ export function evaluateFrozenWinners(data, bundle) {
         }
         rowsForModel.push({probability, actual: row.actual});
       }
+      onForecast?.(game, row.id, direct);
       first = first === null ? start : Math.min(first, start);
       last = last === null ? start : Math.max(last, start);
     }
@@ -123,9 +124,13 @@ export function evaluateBlastHoldout(data, bundle, blast) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [dataPath, bundlePath, citoPath, blastPath] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const flag = args.indexOf('--cs2-predictions');
+  const predictionsPath = flag < 0 ? null : args.splice(flag, 2)[1];
+  if (flag >= 0 && !predictionsPath) throw Error('Missing output path for --cs2-predictions');
+  const [dataPath, bundlePath, citoPath, blastPath] = args;
   if (!dataPath || !bundlePath) {
-    throw Error('Usage: node scripts/research-holdout.mjs <research-data.json> <frozen-bundle.json> [cito-vetoes.json] [blast-verification.json]');
+    throw Error('Usage: node scripts/research-holdout.mjs <research-data.json> <frozen-bundle.json> [cito-vetoes.json] [blast-verification.json] [--cs2-predictions FILE]');
   }
   const [input, frozen] = await Promise.all([dataPath, bundlePath].map(path => readFile(path)));
   const data = JSON.parse(input);
@@ -133,10 +138,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const sha256 = value => createHash('sha256').update(value).digest('hex');
   const cito = citoPath ? await readFile(citoPath) : null;
   const blast = blastPath ? await readFile(blastPath) : null;
+  const predictions = [];
+  const capture = predictionsPath ? (game, id, probability) => {
+    if (game === 'cs2' && Number.isFinite(probability.lightGBM)) predictions.push([id, probability.lightGBM]);
+  } : undefined;
+  const games = evaluateFrozenWinners(data, bundle, capture);
+  if (predictionsPath) {
+    await writeFile(predictionsPath, JSON.stringify({cutoff: bundle.games.cs2?.availableAfter ?? null, rows: predictions}) + '\n');
+  }
   console.log(JSON.stringify({
     method: 'Frozen bundle, strictly later chronologically replayed series, common sample, no refitting',
     version: bundle.version, dataSha256: sha256(input), bundleSha256: sha256(frozen),
-    games: evaluateFrozenWinners(data, bundle),
+    games,
     ...(cito && {citoSha256: sha256(cito), citoCs2: evaluateCitoHoldout(data, bundle, JSON.parse(cito))}),
     ...(blast && {blastSha256: sha256(blast), blastDota: evaluateBlastHoldout(data,bundle,JSON.parse(blast))})
   }, null, 2));

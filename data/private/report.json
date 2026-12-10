@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T21:14:02.065Z",
+  "generatedAt": "2026-12-10T05:39:36.538Z",
   "archiveUpdatedAt": "2026-12-04T23:56:54.995Z",
   "totalMatches": 21071,
   "games": {
@@ -56,13 +56,16 @@
         "version": "temperature-v1",
         "validationStart": "2026-07-30T11:41:35.000Z",
         "testStart": "2026-09-26T11:15:00.000Z",
-        "validationN": 1985,
+        "availableAfter": "2026-12-04T23:27:11.000Z",
+        "validationN": 1920,
         "testN": 2483,
         "baseline": {
           "ensemble": {
             "n": 2483,
+            "decided": 2483,
+            "correct": 1511,
             "brier": 0.23411624115038096,
-            "logloss": 0.6605267502376048,
+            "logloss": 0.6605267502376047,
             "accuracy": 0.6085380587998389,
             "reliability": [
               {
@@ -104,7 +107,9 @@
           },
           "elo": {
             "n": 2483,
-            "brier": 0.2324227099522125,
+            "decided": 2483,
+            "correct": 1530,
+            "brier": 0.23242270995221254,
             "logloss": 0.6568270127281708,
             "accuracy": 0.6161900926298832,
             "reliability": [
@@ -125,7 +130,7 @@
               },
               {
                 "count": 674,
-                "mean": 0.4526112138629375,
+                "mean": 0.4526112138629376,
                 "observed": 0.456973293768546
               },
               {
@@ -152,9 +157,11 @@
           },
           "form": {
             "n": 2483,
+            "decided": 2112,
+            "correct": 1236,
             "brier": 0.24335626582506312,
             "logloss": 0.6796208160642269,
-            "accuracy": 0.5724929520741039,
+            "accuracy": 0.5852272727272727,
             "reliability": [
               {
                 "count": 6,
@@ -200,9 +207,11 @@
           },
           "h2h": {
             "n": 2483,
+            "decided": 1016,
+            "correct": 579,
             "brier": 0.2476533046855832,
             "logloss": 0.6884130203434418,
-            "accuracy": 0.5285944422070077,
+            "accuracy": 0.5698818897637795,
             "reliability": [
               {
                 "count": 2,
@@ -238,9 +247,11 @@
           },
           "neutral": {
             "n": 2483,
+            "decided": 0,
+            "correct": 0,
             "brier": 0.25,
             "logloss": 0.6931471805599072,
-            "accuracy": 0.5,
+            "accuracy": null,
             "reliability": [
               {
                 "count": 2483,
@@ -252,6 +263,8 @@
         },
         "calibrated": {
           "n": 2483,
+          "decided": 2483,
+          "correct": 1511,
           "brier": 0.23338705209253327,
           "logloss": 0.6588644506861291,
           "accuracy": 0.6085380587998389,
@@ -315,7 +328,7 @@
           "count": 2157,
           "resolved": 2157,
           "wins": 1080,
-          "brier": 0.24304695695776504,
+          "brier": 0.2430469569577651,
           "logloss": 0.6787835547667816,
           "roi": null,
           "priced": 0
@@ -324,7 +337,7 @@
           "count": 2157,
           "resolved": 2157,
           "wins": 1080,
-          "brier": 0.243502119583454,
+          "brier": 0.24350211958345394,
           "logloss": 0.6796623475373995,
           "roi": null,
           "priced": 0
@@ -354,13 +367,16 @@
         "version": "temperature-v1",
         "validationStart": "2026-08-07T10:27:21.000Z",
         "testStart": "2026-09-29T09:55:59.000Z",
+        "availableAfter": "2026-11-29T22:09:24.000Z",
         "validationN": 431,
         "testN": 540,
         "baseline": {
           "ensemble": {
             "n": 540,
-            "brier": 0.2345686752406056,
-            "logloss": 0.6610227794990587,
+            "decided": 540,
+            "correct": 319,
+            "brier": 0.23456867524060562,
+            "logloss": 0.6610227794990586,
             "accuracy": 0.5907407407407408,
             "reliability": [
               {
@@ -380,7 +396,7 @@
               },
               {
                 "count": 194,
-                "mean": 0.4578928320032206,
+                "mean": 0.4578928320032208,
                 "observed": 0.4484536082474227
               },
               {
@@ -390,7 +406,7 @@
               },
               {
                 "count": 57,
-                "mean": 0.6379718844729437,
+                "mean": 0.6379718844729436,
                 "observed": 0.7017543859649122
               },
               {
@@ -407,7 +423,9 @@
           },
           "elo": {
             "n": 540,
-            "brier": 0.23534773160766567,
+            "decided": 540,
+            "correct": 321,
+            "brier": 0.23534773160766573,
             "logloss": 0.6627056467327327,
             "accuracy": 0.5944444444444444,
             "reliability": [
@@ -455,9 +473,11 @@
           },
           "form": {
             "n": 540,
+            "decided": 441,
+            "correct": 259,
             "brier": 0.2384908884272713,
             "logloss": 0.66898965167358,
-            "accuracy": 0.5712962962962963,
+            "accuracy": 0.5873015873015873,
             "reliability": [
               {
                 "count": 2,
@@ -503,9 +523,11 @@
           },
           "h2h": {
             "n": 540,
+            "decided": 283,
+            "correct": 168,
             "brier": 0.24400525607332582,
             "logloss": 0.6810222866431305,
-            "accuracy": 0.549074074074074,
+            "accuracy": 0.5936395759717314,
             "reliability": [
               {
                 "count": 5,
@@ -541,9 +563,11 @@
           },
           "neutral": {
             "n": 540,
+            "decided": 0,
+            "correct": 0,
             "brier": 0.25,
             "logloss": 0.6931471805599468,
-            "accuracy": 0.5,
+            "accuracy": null,
             "reliability": [
               {
                 "count": 540,
@@ -555,7 +579,9 @@
         },
         "calibrated": {
           "n": 540,
-          "brier": 0.2343769096579465,
+          "decided": 540,
+          "correct": 319,
+          "brier": 0.23437690965794644,
           "logloss": 0.6604808331587675,
           "accuracy": 0.5907407407407408,
           "reliability": [

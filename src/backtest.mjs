@@ -44,7 +44,8 @@ export function backtestFast(matches,game,{warmup=100,conservative=false}={}){
    const h2h=rate(h.filter(x=>x===m.a).length,h.length,8);
    const ensemble=.65*elo+.25*form+.10*h2h;
    const actual=m.winner===m.a?1:0;
-   for(const [model,probability] of Object.entries({ensemble,elo,form,h2h}))buckets[model].push({probability,actual,date:m.date});
+   const available=knownTime(m);
+   for(const [model,probability] of Object.entries({ensemble,elo,form,h2h}))buckets[model].push({probability,actual,date:m.date,available});
   }
   if(!conservative)for(let j=i;j<end;j++)update(ordered[j]);
   i=end;

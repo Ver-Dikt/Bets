@@ -5,9 +5,10 @@ import {normalizeBo3} from '../src/providers.mjs';
 import {replayResearch, featureNames, modelNames} from '../src/research.mjs';
 import {researchArchive} from './research-archive.mjs';
 
-const [historyDir, outputDir, lineupFile, matchArchive = 'data/private/matches.json'] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const [historyDir, outputDir, lineupFile, matchArchive = 'data/private/matches.json'] = args.filter(value => value !== '--18-month');
 if (!historyDir || !outputDir) {
-  throw Error('Usage: node scripts/cs2-history-replay.mjs <raw daily results directory> <output directory> [verified lineup JSON] [base match archive JSON]');
+  throw Error('Usage: node scripts/cs2-history-replay.mjs <raw daily results directory> <output directory> [verified lineup JSON] [base match archive JSON] [--18-month]');
 }
 
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
@@ -87,6 +88,7 @@ function replay(label, archive, mapRows, since) {
 
 await replay('12-month', baseline, maps, oneYear);
 await replay('24-month', extended.archive, maps, twoYears);
+if (args.includes('--18-month')) await replay('18-month', extended.archive, maps, '2025-05-30');
 if (lineupFile) await replay('24-month-lineups', extended.archive, [...researchMaps.values()], twoYears);
 await writeFile(join(outputDir, 'coverage.json'), JSON.stringify(stats, null, 2) + '\n');
 console.log(JSON.stringify(stats));
