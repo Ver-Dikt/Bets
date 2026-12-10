@@ -4,7 +4,7 @@
 import {fetchJson,fetchCsDay,sleep} from '../src/collect.mjs';
 import {identifyScheduledCs2Teams} from '../src/schedule-identities.mjs';
 import {enrichRosters} from '../src/rosters.mjs';
-import {agendaFixtures} from '../src/esportagenda.mjs';
+import {agendaFixtures,collectAgendaResults} from '../src/esportagenda.mjs';
 import {linkSupplementalSchedule,oddsLinkSchedule} from '../src/oddslink-schedule.mjs';
 import {reviewedSchedule,reviewedScheduleSource} from '../src/reviewed-schedule.mjs';
 import {pandaFixtures} from '../src/pandascore.mjs';
@@ -164,6 +164,8 @@ const report=await optionalJson('data/private/report.json');
 const research=await optionalJson('data/private/research-models.json');
 const maps=await optionalJson('data/private/maps.json');
 const recentCutoff=Date.now()-8*3600000;
+const settledIds=new Set(before.events.filter(e=>e.type==='settlement'||e.type==='technical-result').map(e=>e.fixtureId));
+const agendaResults=collectAgendaResults(tracked.filter(row=>!settledIds.has(row.fixtureId)));
 const started=[...fixtures,...(previous?.fixtures??[])].filter(f=>f.game==='cs2'&&
  /^bo3-\d+$/.test(f.id)&&Date.parse(f.date)>=recentCutoff&&Date.parse(f.date)<=Date.now())
  .map(f=>({fixtureId:f.id}));
@@ -222,6 +224,11 @@ try{
   status.faceit={ok:true,source:'FACEIT',results:external.length};
  }else status.faceit={ok:false,source:'FACEIT',error:'Ключ или ID чемпионатов не настроены'};
 }catch(error){status.faceit={ok:false,source:'FACEIT',error:error.message};}
+const agendaFinals=await agendaResults;
+reviewed.push(...agendaFinals.results);
+status['agenda-results']={ok:agendaFinals.checked===0||agendaFinals.failed<agendaFinals.checked,
+ source:'Esport Agenda',checkedAt:forecastAt,checked:agendaFinals.checked,failed:agendaFinals.failed,
+ results:agendaFinals.results.length};
 const comparisons=projectResearch(research.schemaVersion?{...research,games:{cs2:research.games?.cs2}}:null,history,maps.matches??[],fixtures,Date.parse(forecastAt));
 const updated=updateJournal(before,fixtures,history,finished,forecastAt,mapInsights.insights,report.games,comparisons,reviewed);
 if(updated.events.length!==before.events.length){
