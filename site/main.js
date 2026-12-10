@@ -2,7 +2,7 @@ import {seriesUpdate} from './live.mjs';
 import {polymarketSeriesURL,refreshPolymarketStatus} from './polymarket-live.mjs';
 import {dailyRows,tally,reviewPeriod,totalTally,errorReview,compareJournalWinners,
  confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,forecastPrice,pricedResults,compareCs2Market,compareCs2Blend,compareCs2Live,
- qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist,newestSchedule,losingStreaks} from './daily.mjs';
+ qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist,newestSchedule,losingStreaks,newerCs2Journal} from './daily.mjs';
 import {analyzeFixture,probabilitySteps} from './analysis.mjs';
 const modelNames={
  dynamicElo:'Dynamic Elo',glicko2:'Glicko-2',trueSkill:'TrueSkill',bradleyTerry:'Bradley–Terry',
@@ -96,15 +96,18 @@ function renderSources(){
  const byId=fixtureStatus.sources?.['cs2-results-by-id'];
  if(byDate?.ok===false&&byId?.ok===false){
   const last=[byDate.lastSuccessAt,byId.lastSuccessAt].filter(Boolean).sort().at(-1);
-  root.append(el('div','source-warning','bo3.gg не обновил результаты.'+
-   (last?' Последняя успешная загрузка · '+shortTime(last):' Время последней успешной загрузки неизвестно.')));
+  const agenda=fixtureStatus.sources?.['agenda-results'];
+  const available=agenda?.available??agenda?.results;
+  const fallback=Number.isInteger(available)&&available>0?' Esport Agenda: '+available+' недавних итогов.':'';
+  root.append(el('div','source-warning','bo3.gg не обновил результаты.'+fallback+
+   (last?' Последняя загрузка bo3.gg · '+shortTime(last):'')));
  }
  const now=Date.now();
  const upcoming=fixtures.filter(f=>f.status==='upcoming'&&Date.parse(f.date)>now);
  const priced=upcoming.filter(f=>[f.bookPrice,f.pari].some(board=>board?.mode==='feed'&&Date.parse(board.freshUntil)>now));
  const details=el('details');
  details.append(el('summary','','Свежая линия · '+priced.length+' из '+upcoming.length+' предстоящих серий'));
- for(const key of ['pari','oddslink','oddslink-events','oddslink-scores','polymarket-fixtures','polymarket-results','reviewed-schedule','apiSport','cs2-results']){
+ for(const key of ['pari','oddslink','oddslink-events','oddslink-scores','polymarket-fixtures','polymarket-results','agenda-results','reviewed-schedule','apiSport','cs2-results']){
   const status=fixtureStatus.sources?.[key];
   if(status)details.append(paragraph('muted',(status.source??key)+' · '+shortTime(status.checkedAt)+' · '+
    (status.ok?(Number.isInteger(status.fixtures)?status.fixtures+' матчей'+(Number.isInteger(status.live)?', в лайве '+status.live:'')
@@ -539,7 +542,7 @@ function renderAnalysis(){
  detail.append(paragraph('muted','Данные встречи: '+f.source+'. Время получения: '+shortTime(f.fetchedAt)+'. Расчёт использует только исходы до старта этого матча.'));
 }
 const scheduleFreshness=90*60_000;
-const backupSchedule='https://raw.githubusercontent.com/Ver-Dikt/Bets/main/data/public/fixtures.json';
+const backupData='https://raw.githubusercontent.com/Ver-Dikt/Bets/main/data/public/';
 function reportRefresh(message){
  const status=$('refresh-status');
  status.hidden=!message;
@@ -567,18 +570,19 @@ async function load({manual=false}={}){
 }
 async function loadSnapshots(manual){
  const read=async(name)=>{const r=await fetch(name+'?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12_000)});if(!r.ok)throw Error(name+' HTTP '+r.status);return r.json()};
- const previous=fixtureStatus;
+ const previous=fixtureStatus,previousJournal=journal;
  const live=fetch(polymarketSeriesURL,{signal:AbortSignal.timeout(4500)}).then(response=>response.ok?response.json():null).catch(()=>null);
  const [matchesResult,fixtureResult,reportResult,mapResult,journalResult,researchResult,pariScreenshotsResult]=await Promise.allSettled([read('./snapshot.json'),read('./fixtures.json'),read('./report.json'),read('./map-insights.json'),read('./journal.json'),read('./research.json'),read('./pari-screenshots.json')]);
  const checkedAt=Date.now();
  let incoming=newestSchedule(null,fixtureResult.value,checkedAt), fromBackup=false;
- if(!incoming||checkedAt-Date.parse(incoming.generatedAt)>40*60000||
+ let nextJournal=newerCs2Journal(previousJournal,journalResult.value);
+ if(!incoming||checkedAt-Date.parse(incoming.generatedAt)>40*60000||journalResult.status==='rejected'||
   manual&&(!previous||Date.parse(incoming.generatedAt)<=Date.parse(previous.generatedAt))){
-  try{
-   const backup=newestSchedule(incoming,await read(backupSchedule),Date.now());
-   fromBackup=backup!==incoming;
-   incoming=backup;
-  }catch{}
+  const [backupSchedule,backupJournal]=await Promise.allSettled([read(backupData+'fixtures.json'),read(backupData+'journal.json')]);
+  const backup=newestSchedule(incoming,backupSchedule.value,Date.now());
+  fromBackup=backup!==incoming;
+  incoming=backup;
+  nextJournal=newerCs2Journal(nextJournal,backupJournal.value);
  }
  fixtureStatus=newestSchedule(previous,incoming,Date.now());
  const base=(fixtureStatus?.fixtures??[]).filter(f=>f&&f.id&&f.a&&f.b&&Number.isFinite(Date.parse(f.date))&&f.game==='cs2');
@@ -587,8 +591,8 @@ async function loadSnapshots(manual){
   matches=matchesResult.value.matches.filter(m=>m&&m.id&&m.a&&m.b&&(m.winner===m.a||m.winner===m.b)&&Number.isFinite(Date.parse(m.date))).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
  if(reportResult.status==='fulfilled'&&reportResult.value?.games)report=reportResult.value;
  if(mapResult.status==='fulfilled'&&mapResult.value?.schemaVersion===1)mapInsights=mapResult.value;
- if(journalResult.status==='fulfilled'&&Array.isArray(journalResult.value?.events)){
-  journal=journalResult.value.events;
+ if(nextJournal!==previousJournal){
+  journal=nextJournal;
   published.clear();
   for(const {type,record} of journal){
    if(type==='forecast'&&record?.fixtureId&&record.probabilityBasis!=='map'&&Date.parse(record.createdAt)<Date.parse(record.kickoff)&&
@@ -617,6 +621,7 @@ async function loadSnapshots(manual){
   const age=now-Date.parse(fixtureStatus?.generatedAt);
   const at=fixtureStatus?' · снимок '+shortTime(fixtureStatus.generatedAt)+' МСК.':'.';
   if(!incoming)reportRefresh('Источник не ответил'+at);
+  else if(journal!==previousJournal&&fixtureStatus===previous)reportRefresh('Журнал прогнозов обновлён'+at);
   else if(age>scheduleFreshness)reportRefresh('Более свежего снимка пока нет'+at);
   else if(fixtureStatus!==previous)reportRefresh((fromBackup?'Расписание получено из репозитория':'Расписание обновлено')+at);
   else reportRefresh('Новых данных нет'+at);
