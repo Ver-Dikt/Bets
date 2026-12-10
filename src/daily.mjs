@@ -1,6 +1,7 @@
 import {reconcilePaper} from './settlement.mjs';
 import {forecastTotal} from './live.mjs';
 import {score} from './engine.mjs';
+import {sameTeams,teamKey} from './team-names.mjs';
 
 const dayFormat=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'});
 export const moscowDay=value=>Number.isFinite(Date.parse(value))?dayFormat.format(new Date(value)):null;
@@ -14,6 +15,33 @@ export function newestSchedule(current,candidate,now){
  const timestamp=Date.parse(candidate?.generatedAt);
  if(candidate?.schemaVersion!==1||!Array.isArray(candidate.fixtures)||!Number.isFinite(timestamp)||timestamp>now+60_000)return current;
  return !current||timestamp>Date.parse(current.generatedAt)?candidate:current;
+}
+
+export function publicCs2Journal(snapshot){
+ if(![1,2].includes(snapshot?.schemaVersion)||!Array.isArray(snapshot.events))return [];
+ const forecasts=new Set(snapshot.events.filter(e=>e.record?.game==='cs2').map(e=>e.record.id));
+ return snapshot.events.filter(e=>{
+  const game=e.record?.game??e.game;
+  if(game)return game==='cs2';
+  if(e.forecastId)return forecasts.has(e.forecastId);
+  return /^(bo3-|agenda-cs2-|panda-cs2-)/.test(e.fixtureId??'');
+ });
+}
+
+export function newerCs2Journal(current,snapshot){
+ const next=publicCs2Journal(snapshot);
+ if(next.length<=current.length)return current;
+ const identity=e=>[e.type,e.record?.id??e.forecastId??e.fixtureId,e.checkedAt??e.recordedAt??e.observedAt].join('|');
+ if(current.some((event,i)=>identity(event)!==identity(next[i])))return current;
+ return next;
+}
+
+function agendaOddsLinkDuplicate(a,b){
+ return a.game==='cs2'&&b.game==='cs2'&&
+  a.id.startsWith('agenda-cs2-')&&b.id.startsWith('oddslink-cs2-')&&
+  (!a.format||!b.format||a.format===b.format)&&
+  moscowDay(a.date)===moscowDay(b.date)&&Math.abs(Date.parse(a.date)-Date.parse(b.date))<=60000&&
+  sameTeams(a,b)!==0;
 }
 
 function matchingCs2ReportEntries(a,b){
@@ -83,9 +111,23 @@ export function dailyRows({day,from=day,fixtures,journal,matches,brief,mus={},no
    error:technical?null:settlement?.error, actualMaps, source:technicalResult?.source??settlement?.source??archive?.resolvedFrom, localMus:Object.hasOwn(mus,event.id)});
  }
  const activeIds=new Set(fixtures.map(row=>row.id));
+ const duplicates=new Set();
+ const agenda=rows.filter(row=>row.event.id.startsWith('agenda-cs2-'));
+ const oddsLink=rows.filter(row=>row.event.id.startsWith('oddslink-cs2-'));
+ for(const odds of oddsLink){
+  const matches=agenda.filter(row=>agendaOddsLinkDuplicate(row.event,odds.event));
+  if(matches.length!==1)continue;
+  const [main]=matches;
+  if(oddsLink.filter(row=>agendaOddsLinkDuplicate(main.event,row.event)).length!==1)continue;
+  if((main.technical!==odds.technical&&(main.winner||odds.winner))||
+     (main.winner&&odds.winner&&teamKey('cs2',main.winner)!==teamKey('cs2',odds.winner)))continue;
+  const importance=row=>Number(Boolean(row.winner||row.technical))*4+Number(Boolean(row.forecast))*2+Number(activeIds.has(row.event.id));
+  duplicates.add(importance(odds)>importance(main)?main:odds);
+ }
  const authoritative=rows.filter(row=>row.forecast?.game==='cs2'&&
   (row.technical||row.winner||activeIds.has(row.event.id)));
  return rows.filter(row=>{
+  if(duplicates.has(row))return false;
   if(row.forecast?.game!=='cs2'||row.technical||row.winner||activeIds.has(row.event.id))return true;
   const links=authoritative.filter(other=>matchingCs2ReportEntries(row.forecast,other.forecast));
   return links.length!==1;
@@ -253,10 +295,11 @@ export function completedToday(fixtures, journal, matches, now) {
   }
  }
  for(const m of matches){
-  if(m.discipline!=='cs2'||m.kind!=='series'||!/^cs-\d+$/.test(m.id)||!today(m.date)||
+  if(m.discipline!=='cs2'||m.kind!=='series'||
+   !(/^cs-\d+$/.test(m.id)||(/^agenda-cs2-\d+$/.test(m.id)&&m.verifiedReview===true))||!today(m.date)||
    (m.finishedAt&&!(Date.parse(m.finishedAt)<=now))||
    (m.resultObservedAt&&!(Date.parse(m.resultObservedAt)<=now))||![m.a,m.b].includes(m.winner))continue;
-  const id='bo3-'+m.id.slice(3);
+  const id=m.id.startsWith('cs-')?'bo3-'+m.id.slice(3):m.id;
   const base=byId.get(id)??{id,game:'cs2',a:m.a,b:m.b,date:m.date,format:m.format,tournament:m.tournament,providerIds:m.providerTeamIds};
   if(!today(base.date)||![m.a,m.b].includes(base.a)||![m.a,m.b].includes(base.b))continue;
   if(finished.get(id)?.status==='technical'||m.resultKind==='technical'){

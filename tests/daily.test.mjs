@@ -369,3 +369,29 @@ test('a failed or older schedule response preserves the last good snapshot',()=>
  assert.equal(newestSchedule(current,newer,now),newer);
  assert.equal(newestSchedule(newer,make('2026-12-04T16:00:00Z'),now),newer);
 });
+
+test('browser can advance the journal independently of the schedule without accepting a stale prefix',async()=>{
+ const {newerCs2Journal}=await import('../src/daily.mjs');
+ const start={type:'forecast',record:{id:'one',game:'cs2'}};
+ const result={type:'settlement',forecastId:'one',result:1};
+ const dota={type:'forecast',record:{id:'two',game:'dota'}};
+ const old=[start];
+ assert.deepEqual(newerCs2Journal(old,{schemaVersion:2,events:[start,dota,result]}),[start,result]);
+ assert.equal(newerCs2Journal(old,{schemaVersion:1,events:[]}),old);
+ assert.equal(newerCs2Journal(old,{schemaVersion:2,events:[{...start,record:{id:'wrong',game:'cs2'}},start]}),old);
+});
+
+test('same-day duplicate from OddsLink and Agenda is counted once after both leave the schedule',()=>{
+ const kickoff='2026-12-09T15:00:00Z',createdAt='2026-12-09T13:00:00Z';
+ const a={id:'a',fixtureId:'agenda-cs2-1',game:'cs2',a:'Johnny Speeds',b:'Spectre Esports',
+  pick:'Johnny Speeds',probability:.64,kickoff,createdAt,format:'Bo3'};
+ const b={...a,id:'b',fixtureId:'oddslink-cs2-example',a:'Spectre',b:'Johnny Speeds',
+  kickoff:'2026-12-09T15:00:03Z'};
+ const input={day:'2026-12-09',now:Date.parse('2026-12-09T18:00:00Z'),matches:[],fixtures:[],
+  journal:[a,b].map(record=>({type:'forecast',record}))};
+ assert.deepEqual(dailyRows(input).map(row=>row.event.id),[a.fixtureId]);
+ assert.equal(dailyRows({...input,journal:[input.journal[0],{type:'forecast',record:{
+  ...b,kickoff:'2026-12-09T17:00:00Z'}}]}).length,2);
+ const settled={type:'settlement',forecastId:'b',fixtureId:b.fixtureId,result:1};
+ assert.deepEqual(dailyRows({...input,journal:[...input.journal,settled]}).map(row=>row.event.id),[b.fixtureId]);
+});

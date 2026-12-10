@@ -58,18 +58,44 @@ export function parseAgendaResult(html,record,at){
  const aWins=m.gameWinners.filter(id=>id===a.id).length;
  const bWins=m.gameWinners.filter(id=>id===b.id).length;
  const winnerIsA=m.winnerId===a.id;
- if(format!==record.format||aWins!==m.score1||bWins!==m.score2||aWins+bWins!==m.gameWinners.length||
+ if((record.format&&format!==record.format)||aWins!==m.score1||bWins!==m.score2||aWins+bWins!==m.gameWinners.length||
     (winnerIsA?aWins:bWins)!==target||(winnerIsA?bWins:aWins)>=target)return null;
  const url=origin+'/match/'+id;
  const result=auditResult({fixtureId:record.fixtureId,format,a:a.name,b:b.name,winner:winnerIsA?a.name:b.name,
-  startedAt:m.date,observedAt:new Date(at).toISOString(),mapCount:aWins+bWins,url},record,at);
- return result&&{...result,source:'Esport Agenda · счёт серии'};
+  startedAt:m.date,observedAt:new Date(at).toISOString(),mapCount:aWins+bWins,url},{...record,format},at);
+ return result&&{...result,tournament:record.tournament??m.tournament,
+  wins:((result.winner===result.a)===winnerIsA)?[aWins,bWins]:[bWins,aWins],
+  source:'Esport Agenda · счёт серии'};
+}
+
+export function agendaResultCandidates(forecasts,events,fixtures,completed,at){
+ const known=new Set(completed.map(row=>row.id));
+ const forecastIds=new Set(forecasts.map(row=>row.fixtureId));
+ const active=id=>/^agenda-cs2-\d+$/.test(id)&&!known.has(id);
+ const candidates=new Map();
+ for(const event of events){
+  if(event.type!=='skip'||!active(event.fixtureId))continue;
+  candidates.set(event.fixtureId,{...event,createdAt:event.recordedAt});
+ }
+ for(const row of fixtures){
+  if(!active(row.id))continue;
+  const previous=candidates.get(row.id);
+  if(!previous||Date.parse(row.date)>=Date.parse(previous.kickoff))
+   candidates.set(row.id,{...row,fixtureId:row.id,kickoff:row.date,createdAt:row.fetchedAt});
+ }
+ for(const row of forecasts)if(active(row.fixtureId))candidates.set(row.fixtureId,row);
+ return [...candidates.values()].filter(row=>{
+  const kickoff=Date.parse(row.kickoff);
+  return at-kickoff>=45*60000&&at-kickoff<=72*3600000&&Date.parse(row.createdAt)<=kickoff;
+ }).sort((a,b)=>Number(forecastIds.has(b.fixtureId))-Number(forecastIds.has(a.fixtureId))||
+  Date.parse(b.kickoff)-Date.parse(a.kickoff));
 }
 
 export async function collectAgendaResults(records,{request=fetch,at=Date.now()}={}){
  const candidates=records.filter(row=>/^agenda-cs2-\d+$/.test(row.fixtureId)).slice(0,40);
  const results=[];
  let failed=0;
+ const failures={};
  for(let offset=0;offset<candidates.length;offset+=4){
   const batch=await Promise.allSettled(candidates.slice(offset,offset+4).map(async record=>{
    const id=record.fixtureId.split('-').at(-1);
@@ -78,9 +104,12 @@ export async function collectAgendaResults(records,{request=fetch,at=Date.now()}
    return parseAgendaResult(await response.text(),record,at);
   }));
   for(const entry of batch){
-   if(entry.status==='rejected')failed++;
-   else if(entry.value)results.push(entry.value);
+   if(entry.status==='rejected'){
+    failed++;
+    const code=/^Esport Agenda HTTP (\d{3})$/.exec(entry.reason?.message)?.[1]??entry.reason?.name??'Error';
+    failures[code]=(failures[code]??0)+1;
+   }else if(entry.value)results.push(entry.value);
   }
  }
- return {results,checked:candidates.length,failed};
+ return {results,checked:candidates.length,failed,failures};
 }
