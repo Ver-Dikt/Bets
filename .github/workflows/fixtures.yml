@@ -13,6 +13,7 @@ on:
     branches: [main]
     paths:
       - "src/fixtures.mjs"
+      - "src/team-names.mjs"
       - "src/pandascore.mjs"
       - "src/pari.mjs"
       - "src/bookmaker-feeds.mjs"
