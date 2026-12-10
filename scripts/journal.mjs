@@ -38,7 +38,7 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
     if(forecast.status!=='ok'||forecast.probabilityBasis==='map'){
       if(!gaps.has(fixture.id)){
         events.push({type:'skip',fixtureId:fixture.id,a:fixture.a,b:fixture.b,
-          game:fixture.game,kickoff:fixture.date,recordedAt,source:fixture.source,reason:forecast.status==='ok'?'unknown-series-format':forecast.status});
+          game:fixture.game,kickoff:fixture.date,recordedAt,source:fixture.source,format:fixture.format,tournament:fixture.tournament,reason:forecast.status==='ok'?'unknown-series-format':forecast.status});
         gaps.add(fixture.id);
       }
       continue;
