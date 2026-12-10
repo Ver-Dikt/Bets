@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Public GitHub Pages data collector. This is a periodically refreshed snapshot,
 // NOT a streaming live API. Sources are unofficial and may fail/rate-limit.
-import {collectRecentCsDays,fetchJson} from '../src/collect.mjs';
+import {collectRecentCsDays,fetchJson,sleep} from '../src/collect.mjs';
 import {identifyScheduledCs2Teams} from '../src/schedule-identities.mjs';
 import {enrichRosters} from '../src/rosters.mjs';
 import {agendaFixtures,agendaResultCandidates,collectAgendaResults,collectAgendaRecent,linkAgendaResult} from '../src/esportagenda.mjs';
