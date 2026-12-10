@@ -10,7 +10,7 @@ const aliases = {
     ['kaleidogaming','kaleido'], ['spectreesports','spectre'], ['oldboysfr','oldboys'],
     ['lunacyteam','lunacy'], ['nordicpartnersgaming','nordicpartners'], ['gremioesports','gremio'],
     ['infinitegaming','infinite'], ['teamnemesis','nemesis'],
-    ['exastralesports','exastral'], ['oldboyspol','oldboyspl'], ['33team','33'],
+    ['exastralesports','exastral'], ['oldboyspol','oldboyspl'], ['33team','33'], ['teamvoca','voca'], ['marbsorne','marsborne'],
   ]),
   dota: new Map([['aurora','auroragaming'],['spiritacademy','teamspiritacademy'],
     ['innercirclexinsanity','innercircle'],['liquid','teamliquid']]),

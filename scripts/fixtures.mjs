@@ -4,7 +4,7 @@
 import {fetchJson,fetchCsDay,sleep} from '../src/collect.mjs';
 import {identifyScheduledCs2Teams} from '../src/schedule-identities.mjs';
 import {enrichRosters} from '../src/rosters.mjs';
-import {agendaFixtures,agendaResultCandidates,collectAgendaResults} from '../src/esportagenda.mjs';
+import {agendaFixtures,agendaResultCandidates,collectAgendaResults,collectAgendaRecent,linkAgendaResult} from '../src/esportagenda.mjs';
 import {linkSupplementalSchedule,oddsLinkSchedule} from '../src/oddslink-schedule.mjs';
 import {reviewedSchedule,reviewedScheduleSource} from '../src/reviewed-schedule.mjs';
 import {pandaFixtures} from '../src/pandascore.mjs';
@@ -167,8 +167,14 @@ const recentCutoff=Date.now()-8*3600000;
 const earlierResults=Array.isArray(previous?.completed)?previous.completed:[];
 const retainedAgenda=earlierResults.filter(row=>/^agenda-cs2-\d+$/.test(row.id)&&row.verifiedReview===true);
 const agendaAt=Date.now();
-const agendaResults=collectAgendaResults(agendaResultCandidates(tracked,before.events,
- [...(previous?.fixtures??[]),...fixtures],retainedAgenda,agendaAt),{at:agendaAt});
+const agendaResults=(async()=>{
+ const bulk=await collectAgendaRecent(agendaAt).then(results=>({ok:true,results}),
+  error=>({ok:false,results:[],error:error.message}));
+ const specific=await collectAgendaResults(agendaResultCandidates(tracked,before.events,
+  [...(previous?.fixtures??[]),...fixtures],[...retainedAgenda,...bulk.results],agendaAt),
+  {at:agendaAt,notFoundBefore:previous?.sources?.['agenda-results']?.notFound});
+ return {bulk,specific};
+})();
 const started=[...fixtures,...(previous?.fixtures??[])].filter(f=>f.game==='cs2'&&
  /^bo3-\d+$/.test(f.id)&&Date.parse(f.date)>=recentCutoff&&Date.parse(f.date)<=Date.now())
  .map(f=>({fixtureId:f.id}));
@@ -226,14 +232,20 @@ try{
   status.faceit={ok:true,source:'FACEIT',results:external.length};
  }else status.faceit={ok:false,source:'FACEIT',error:'Ключ или ID чемпионатов не настроены'};
 }catch(error){status.faceit={ok:false,source:'FACEIT',error:error.message};}
-const agendaFinals=await agendaResults;
-const agendaCompleted=[...retainedAgenda,...agendaFinals.results].filter(row=>Date.parse(row.date)>=agendaAt-72*3600000);
-reviewed.push(...agendaCompleted);
+const {bulk,specific}=await agendaResults;
+const agendaCompleted=[...new Map([...retainedAgenda,...bulk.results,...specific.results]
+ .filter(row=>Date.parse(row.date)>=agendaAt-72*3600000).map(row=>[row.id,row])).values()];
+const trackedById=new Map(tracked.map(row=>[row.fixtureId,row]));
+for(const final of agendaCompleted){
+ const record=trackedById.get(final.id);
+ const linked=record&&linkAgendaResult(final,record,agendaAt);
+ if(linked)reviewed.push(linked);
+}
 const priorAgenda=previous?.sources?.['agenda-results'];
-status['agenda-results']={ok:agendaFinals.checked===0||agendaFinals.failed<agendaFinals.checked,
- source:'Esport Agenda',checkedAt:forecastAt,checked:agendaFinals.checked,failed:agendaFinals.failed,
- results:agendaFinals.results.length,available:agendaCompleted.length,failures:agendaFinals.failures,
- lastSuccessAt:agendaFinals.results.length?forecastAt:priorAgenda?.lastSuccessAt??null};
+status['agenda-results']={ok:bulk.ok||specific.results.length>0,source:'Esport Agenda',
+ checkedAt:forecastAt,checked:specific.checked,failed:specific.failed,bulk:bulk.results.length,bulkError:bulk.error,
+ results:specific.results.length+bulk.results.length,available:agendaCompleted.length,failures:specific.failures,notFound:specific.notFound,
+ lastSuccessAt:bulk.results.length||specific.results.length?forecastAt:priorAgenda?.lastSuccessAt??null};
 const comparisons=projectResearch(research.schemaVersion?{...research,games:{cs2:research.games?.cs2}}:null,history,maps.matches??[],fixtures,Date.parse(forecastAt));
 const updated=updateJournal(before,fixtures,history,finished,forecastAt,mapInsights.insights,report.games,comparisons,reviewed);
 if(updated.events.length!==before.events.length){
