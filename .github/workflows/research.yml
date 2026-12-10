@@ -47,8 +47,9 @@ jobs:
           if [ -f data/research/cs2-cito-vetoes.json ]; then
             cito=(data/research/cs2-cito-vetoes.json)
           fi
-          node scripts/research-holdout.mjs data/tmp/research-data.json data/private/research-models.json "${cito[@]}" > data/tmp/research-holdout.json
+          node scripts/research-holdout.mjs data/tmp/research-data.json data/private/research-models.json "${cito[@]}" --cs2-predictions data/tmp/cs2-frozen-predictions.json > data/tmp/research-holdout.json
           cat data/tmp/research-holdout.json
+          python scripts/research-rolling-cs2.py data/tmp/research-data.json data/tmp/cs2-rolling-report.json --frozen-predictions data/tmp/cs2-frozen-predictions.json
           node scripts/research-paired-winners.mjs data/tmp/research-data.json data/private/research-models.json data/public/journal.json data/private/matches.json > data/tmp/research-paired-winners.json
           cat data/tmp/research-paired-winners.json
           python scripts/train-research.py data/tmp/research-data.json data/tmp/research-models.json --repeat --parity data/tmp/research-parity.json
@@ -71,5 +72,6 @@ jobs:
           path: |
             data/tmp/research-models.json
             data/tmp/research-holdout.json
+            data/tmp/cs2-rolling-report.json
             data/tmp/research-paired-winners.json
             data/tmp/cito-player-summary.json

@@ -7,7 +7,7 @@ import {analyzeFixture,probabilitySteps} from './analysis.mjs';
 const modelNames={
  dynamicElo:'Dynamic Elo',glicko2:'Glicko-2',trueSkill:'TrueSkill',bradleyTerry:'Bradley–Terry',
  ratingBlend:'Ансамбль рейтингов',hybridBlend:'Ансамбль рейтингов и деревьев',
- bayesian:'Байесовская модель',catBoost:'CatBoost',lightGBM:'LightGBM',legacy:'Рейтинговая модель',
+ bayesian:'Байесовская модель',catBoost:'CatBoost',lightGBM:'Лайт (LightGBM)',legacy:'Контролька',
  equalChance:'Равные шансы',formatPrior:'Историческая частота'
 };
 const $=id=>document.getElementById(id);
@@ -198,7 +198,7 @@ function renderFixtures(){
    const pair=compareCs2Forecast(saved);
    if(pair){
     const control=el('div','fixture-foot model-control');
-    control.append(el('span','','Рейтинговая модель · '+modelFavorite(pair.reference)),el('span','',pair.group==='agreement'?'Согласие':pair.group==='different'?'Расхождение':'Ниже порога'));
+    control.append(el('span','','Контролька · '+modelFavorite(pair.reference)),el('span','',pair.group==='agreement'?'Согласие':pair.group==='different'?'Расхождение':'Ниже порога'));
     button.append(control,el('div','meta','Смесь 50/50 · '+modelFavorite(pair.blend)));
    }
   }else button.append(el('div','meta','Прогноз не записан'));
@@ -453,8 +453,8 @@ function renderAnalysis(){
  const paired=compareCs2Forecast(saved);
  const title=pick?'ОСНОВНОЙ ВЫБОР':reserve?'РЕЗЕРВНЫЙ ВЫБОР':'ПРЕДМАТЧЕВАЯ ОЦЕНКА';
  const explanation=reserve
-  ?(paired.group==='different'?'Модели склоняются к разным командам. ':'')+'Главная модель ниже 55%, выбор дала рейтинговая.'
-  :modelNames[saved.model.split('@')[0]]??'Рейтинговая модель';
+  ?(paired.group==='different'?'Модели склоняются к разным командам. ':'')+'Главная модель ниже 55%, выбор дала Контролька.'
+  :modelNames[saved.model.split('@')[0]]??'Контролька';
  verdict.append(el('small','',title),
   el('b','',pick?pick+' · '+pct(favoriteProbability):reserve?modelFavorite(reserve):'Без выбора победителя'),
   paragraph('',explanation+' · Снимок '+shortTime(saved.createdAt)));
@@ -464,8 +464,8 @@ function renderAnalysis(){
   const primaryDescription=saved.research.selected==='lightGBM'
    ?'LightGBM учится на истории матчей и учитывает сочетания факторов.' :'Вероятность по активной модели.';
   comparison.append(compBox('Основная модель',modelFavorite(paired.primary),primaryDescription),
-   compBox('Рейтинговая модель',modelFavorite(paired.reference),ratingModelHelp),
-   compBox('Смесь 50/50',modelFavorite(paired.blend),'Эксперимент · среднее вероятностей обеих моделей.'));
+   compBox('Контролька',modelFavorite(paired.reference),ratingModelHelp),
+   compBox('Смесь моделей 50/50',modelFavorite(paired.blend),'Эксперимент. Каждая модель даёт половину итоговой оценки.'));
   root.append(comparison,paragraph('muted',comparisonLabels[paired.group]));
 
  }

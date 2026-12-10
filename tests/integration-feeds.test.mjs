@@ -144,3 +144,19 @@ test('direct OpenDota request handles genuine empty results and does not infer a
  assert.deepEqual(empty,[]);
  await assert.rejects(fetchDotaLive(now,async()=>({ok:false,status:429})),/429/);
 });
+
+test('calibration embargoes delayed validation results and uses the latest known test result',()=>{
+ const rows=Array.from({length:240},(_,i)=>({date:new Date(Date.UTC(2025,0,i+1)).toISOString(),
+  probability:.7,actual:i%5===0?0:1}));
+ const delayed=Date.parse('2026-01-01T00:00:00Z');
+ rows[170].available=delayed;
+ rows[200].available=delayed;
+ const result=timeCalibration({ensemble:rows});
+ assert.equal(result.validationN,47);
+ assert.equal(result.testN,60);
+ assert.equal(Date.parse(result.availableAfter),delayed);
+ assert.equal(result.baseline.neutral.decided,0);
+ assert.equal(result.baseline.neutral.correct,0);
+ assert.equal(result.baseline.neutral.accuracy,null);
+ assert.equal(result.baseline.neutral.brier,.25);
+});

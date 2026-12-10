@@ -37,3 +37,14 @@ test('the explanation retains the series conversion and marks gaps in legacy rec
  assert.deepEqual(steps.map(step=>step.name),['Elo','Поправка без сохранённой детализации','Пересчёт с карты на серию']);
  assert.ok(Math.abs(.5+steps.reduce((sum,step)=>sum+step.delta,0)-.676544)<1e-12);
 });
+test('the control forecast activates calibration only after the test outcomes are available',()=>{
+ const fixture={id:'f',game:'cs2',status:'upcoming',a:'Alpha',b:'Bravo',date:'2026-04-01T00:00:00Z'};
+ const calibration={status:'evaluated',temperature:.85,version:'temperature-v1',
+  testStart:'2026-02-20T00:00:00Z',availableAfter:'2026-03-16T00:00:00Z',
+  calibrated:{brier:.21,logloss:.63},baseline:{ensemble:{brier:.23,logloss:.67}}};
+ const forecast=(at,report)=>analyzeFixture(fixture,rows,'','',Date.parse(at),null,report);
+ assert.equal(forecast('2026-03-15T00:00:00Z',calibration).calibrated,false);
+ assert.equal(forecast(calibration.availableAfter,calibration).calibrated,false);
+ assert.equal(forecast('2026-03-16T00:00:01Z',{...calibration,availableAfter:undefined}).calibrated,false);
+ assert.equal(forecast('2026-03-16T00:00:01Z',calibration).calibrated,true);
+});

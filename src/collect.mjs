@@ -31,6 +31,23 @@ export async function fetchCsDay(day,options={}){
  const url='https://api.bo3.gg/api/v2/matches/finished?date='+isoDay(day)+'&utc_offset=0&filter%5Bdiscipline_id%5D%5Beq%5D=1';
  return normalizeBo3(await fetchJson(url,options));
 }
+export async function collectRecentCsDays(at,{fetchDay=fetchCsDay,wait=sleep}={}){
+ const current=new Date(at).toISOString().slice(0,10);
+ const previous=new Date(Date.parse(current)-86400000).toISOString().slice(0,10);
+ async function read(day,retries){
+  try{return {day,ok:true,rows:await fetchDay(day,{retries})}}
+  catch(error){return {day,ok:false,error:error.message,rows:[]}}
+ }
+ const today=await read(current,1);
+ await wait(1200);
+ const yesterday=await read(previous,0);
+ const days=[yesterday,today];
+ const results=days.flatMap(day=>day.rows);
+ const status=Object.fromEntries(days.map(({day,ok,error,rows})=>[day,ok?{ok,count:rows.length}:{ok,error}]));
+ const errors=days.filter(day=>!day.ok).map(day=>day.error);
+ return {results,days:status,ok:errors.length<days.length,partial:errors.length===1,
+  ...(errors.length?{error:[...new Set(errors)].join(' / ')}:{})};
+}
 export async function fetchDotaPage(cursor=null,options={}){
  if(cursor!==null&&(!Number.isSafeInteger(cursor)||cursor<=0))throw Error('Некорректный курсор OpenDota');
  const url='https://api.opendota.com/api/proMatches'+(cursor===null?'':'?less_than_match_id='+cursor);

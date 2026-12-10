@@ -58,10 +58,10 @@ export function analyzeFixture(fixture,archive,oddsA='',oddsB='',now=Date.now(),
  try{result=modelComparison(matches,game,a,b,cutoff)}
  catch(e){return {status:'error',comparisons,error:e.message}}
  if(result.status!=='ok')return {status:'insufficient',comparisons,result,
-  note:'Для расчёта нужно минимум 10 исторических результатов на каждую команду до начала матча.'};
+  note:'Для расчёта нужно минимум 10 результатов на команду, известных к моменту прогноза.'};
  const rawProbability=result.pa;
  const useCalibration=calibration?.status==='evaluated'&&calibration.calibrated.brier<=calibration.baseline.ensemble.brier&&
-   calibration.calibrated.logloss<=calibration.baseline.ensemble.logloss&&Date.parse(calibration.testStart)<now;
+   calibration.calibrated.logloss<=calibration.baseline.ensemble.logloss&&Date.parse(calibration.availableAfter)<now;
  const historical=useCalibration?scaleProbability(rawProbability,calibration.temperature):rawProbability;
  let probabilityA=historical, probabilityBasis=game==='dota'?'map':'series';
  let version=result.model;
@@ -90,9 +90,9 @@ export function analyzeFixture(fixture,archive,oddsA='',oddsB='',now=Date.now(),
  const picked=result.pa>=.5?fixture.a:fixture.b;
  const reasons=[
   {name:'Elo / рейтинг силы',weight:result.weights.elo,a:result.components.elo,
-   description:'Рейтинг обновляется после каждого завершённого матча. Учитывает силу предыдущих соперников и время до старта.'},
+   description:'Рейтинг обновляется по известным результатам. Поправка за победу или поражение зависит от силы соперника.'},
   {name:'Форма последних 12',weight:result.weights.form,a:result.components.form,
-   description:'Последние исходы с поправкой на маленькую выборку. Без составов и патча.'},
+   description:'До 12 последних исходов. При малом числе матчей оценка тяготеет к 50%.'},
   {name:'Личные встречи',weight:result.weights.h2h,a:result.components.h2h,
    description:'До 10 предыдущих встреч. Если их нет, вклад нейтральный: 50%.'}
  ];
