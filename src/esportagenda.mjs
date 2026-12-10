@@ -126,8 +126,10 @@ export function agendaResultCandidates(forecasts,events,fixtures,completed,at){
   Date.parse(b.kickoff)-Date.parse(a.kickoff));
 }
 
-export async function collectAgendaResults(records,{request=fetch,at=Date.now()}={}){
- const candidates=records.filter(row=>/^agenda-cs2-\d+$/.test(row.fixtureId)).slice(0,40);
+export async function collectAgendaResults(records,{request=fetch,at=Date.now(),notFoundBefore={}}={}){
+ const notFound=Object.fromEntries(Object.entries(notFoundBefore).filter(([id,time])=>
+  /^agenda-cs2-\d+$/.test(id)&&at-Date.parse(time)>=0&&at-Date.parse(time)<6*3600000));
+ const candidates=records.filter(row=>/^agenda-cs2-\d+$/.test(row.fixtureId)&&!notFound[row.fixtureId]).slice(0,40);
  const results=[];
  let failed=0;
  const failures={};
@@ -138,13 +140,14 @@ export async function collectAgendaResults(records,{request=fetch,at=Date.now()}
    if(!response.ok)throw Error('Esport Agenda HTTP '+response.status);
    return parseAgendaResult(await response.text(),record,at);
   }));
-  for(const entry of batch){
+  for(const [index,entry] of batch.entries()){
    if(entry.status==='rejected'){
     failed++;
     const code=/^Esport Agenda HTTP (\d{3})$/.exec(entry.reason?.message)?.[1]??entry.reason?.name??'Error';
     failures[code]=(failures[code]??0)+1;
+    if(code==='404')notFound[candidates[offset+index].fixtureId]=new Date(at).toISOString();
    }else if(entry.value)results.push(entry.value);
   }
  }
- return {results,checked:candidates.length,failed,failures};
+ return {results,checked:candidates.length,failed,failures,notFound};
 }
