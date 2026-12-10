@@ -36,36 +36,71 @@ export async function agendaFixtures(game,fetchedAt){
  return parseAgenda(await response.text(),game,fetchedAt);
 }
 
-export function parseAgendaResult(html,record,at){
- const id=/^agenda-cs2-(\d+)$/.exec(record.fixtureId)?.[1];
- if(!id||record.game!=='cs2')return null;
+function agendaPageMatches(html){
  const matches=[];
+ function visit(value){
+  if(Array.isArray(value)){for(const item of value)visit(item);return;}
+  if(!value||typeof value!=='object')return;
+  if(value.match)matches.push(value.match);
+  if(Array.isArray(value.matches))matches.push(...value.matches);
+  if(value.children)visit(value.children);
+ }
  for(const [,chunk] of html.matchAll(/<script>self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)<\/script>/g)){
   for(const line of JSON.parse(chunk).split('\n')){
    const payload=/^[a-f0-9]+:(\[.*\])$/.exec(line)?.[1];
    if(!payload)continue;
-   for(const props of JSON.parse(payload).flat(Infinity)){
-    if(props?.match?.id===id)matches.push(props.match);
-   }
+   visit(JSON.parse(payload));
   }
  }
- if(matches.length!==1)return null;
- const m=matches[0];
+ return matches;
+}
+
+function verifiedAgendaMatch(m,at){
  const [a,b]=[m.team1,m.team2];
- if(m.game!==games.cs2.sport||m.status!=='finished'||!a||!b||a.id===b.id||
+ if(!/^\d+$/.test(m.id??'')||m.game!==games.cs2.sport||m.status!=='finished'||
+    !Number.isFinite(Date.parse(m.date))||Date.parse(m.date)>=at||![1,3,5,7].includes(m.bestOf)||
+    !a?.name||!b?.name||a.id===b.id||
     ![a.id,b.id].includes(m.winnerId)||!Array.isArray(m.gameWinners))return null;
  const format='Bo'+m.bestOf, target=(m.bestOf+1)/2;
  const aWins=m.gameWinners.filter(id=>id===a.id).length;
  const bWins=m.gameWinners.filter(id=>id===b.id).length;
  const winnerIsA=m.winnerId===a.id;
- if((record.format&&format!==record.format)||aWins!==m.score1||bWins!==m.score2||aWins+bWins!==m.gameWinners.length||
+ if(aWins!==m.score1||bWins!==m.score2||aWins+bWins!==m.gameWinners.length||
     (winnerIsA?aWins:bWins)!==target||(winnerIsA?bWins:aWins)>=target)return null;
- const url=origin+'/match/'+id;
- const result=auditResult({fixtureId:record.fixtureId,format,a:a.name,b:b.name,winner:winnerIsA?a.name:b.name,
-  startedAt:m.date,observedAt:new Date(at).toISOString(),mapCount:aWins+bWins,url},{...record,format},at);
- return result&&{...result,tournament:record.tournament??m.tournament,
-  wins:((result.winner===result.a)===winnerIsA)?[aWins,bWins]:[bWins,aWins],
-  source:'Esport Agenda · счёт серии'};
+ const id='agenda-cs2-'+m.id;
+ return {id,discipline:'cs2',kind:'series',format,date:m.date,a:a.name,b:b.name,
+  winner:winnerIsA?a.name:b.name,wins:[aWins,bWins],mapCount:aWins+bWins,tournament:m.tournament,
+  resultObservedAt:new Date(at).toISOString(),verifiedReview:true,source:'Esport Agenda · счёт серии',
+  sourceUrl:origin+'/match/'+m.id};
+}
+
+export function linkAgendaResult(match,record,at){
+ if(record.format&&record.format!==match.format)return null;
+ const result=auditResult({fixtureId:record.fixtureId,format:match.format,a:match.a,b:match.b,winner:match.winner,
+  startedAt:match.date,observedAt:match.resultObservedAt,mapCount:match.mapCount,url:match.sourceUrl},
+  {...record,format:match.format},at);
+ return result&&{...result,tournament:record.tournament??match.tournament,
+  wins:((result.winner===result.a)===(match.winner===match.a))?match.wins:[...match.wins].reverse(),
+  source:match.source};
+}
+
+export function parseAgendaResult(html,record,at){
+ const id=/^agenda-cs2-(\d+)$/.exec(record.fixtureId)?.[1];
+ if(!id||record.game!=='cs2')return null;
+ const matches=agendaPageMatches(html).filter(m=>m.id===id);
+ const match=matches.length===1?verifiedAgendaMatch(matches[0],at):null;
+ return match&&linkAgendaResult(match,record,at);
+}
+
+export async function collectAgendaRecent(at,{request=fetch}={}){
+ const response=await request(origin+'/cs2/results',{signal:AbortSignal.timeout(10000)});
+ if(!response.ok)throw Error('Esport Agenda HTTP '+response.status);
+ const rows=agendaPageMatches(await response.text());
+ if(!rows.length)throw Error('Esport Agenda: структура ленты результатов не распознана');
+ const counts=new Map();
+ for(const row of rows)counts.set(row.id,(counts.get(row.id)??0)+1);
+ return rows.filter(row=>counts.get(row.id)===1&&at-Date.parse(row.date)<=72*3600000)
+  .map(row=>verifiedAgendaMatch(row,at)).filter(Boolean);
 }
 
 export function agendaResultCandidates(forecasts,events,fixtures,completed,at){
