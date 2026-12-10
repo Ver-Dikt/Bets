@@ -56,3 +56,14 @@ test('the public results page finds matches that were never recorded in the sche
  assert.deepEqual(completedToday([odds],[],results,at).map(({winner,score})=>[winner,score]),[['Voca',[0,2]]]);
  assert.equal(inPlayFixtures([{...odds,date:'2026-12-09T15:00:00Z'}],[],results,at).length,1);
 });
+
+test('missing detail pages are retried after their bounded pause',async()=>{
+ const {collectAgendaResults}=await import('../src/esportagenda.mjs');
+ const request=async()=>new Response('',{status:404});
+ const first=await collectAgendaResults([record],{request,at});
+ assert.equal(first.failures[404],1);
+ const repeat=await collectAgendaResults([record],{request,at:at+60000,notFoundBefore:first.notFound});
+ assert.equal(repeat.checked,0);
+ const later=await collectAgendaResults([record],{request,at:at+6*3600000,notFoundBefore:first.notFound});
+ assert.equal(later.checked,1);
+});
