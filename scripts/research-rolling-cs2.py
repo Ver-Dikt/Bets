@@ -42,6 +42,10 @@ def paired_interval(actual, base, candidate, week):
 
 
 def model_for(name):
+    if name == "lightRegularized":
+        return LGBMClassifier(n_estimators=120, num_leaves=7, learning_rate=.03, reg_lambda=20.,
+                              min_child_samples=60, random_state=2026, n_jobs=2, verbosity=-1,
+                              deterministic=True, force_col_wise=True)
     if name == 'logistic':
         return make_pipeline(StandardScaler(), LogisticRegression(C=.05, max_iter=500, fit_intercept=False))
     return LGBMClassifier(n_estimators=96, num_leaves=5 if name == "light5" else 12, learning_rate=.035, reg_lambda=8.,

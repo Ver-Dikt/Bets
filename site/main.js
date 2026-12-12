@@ -1,15 +1,10 @@
 import {seriesUpdate} from './live.mjs';
 import {polymarketSeriesURL,refreshPolymarketStatus} from './polymarket-live.mjs';
-import {dailyRows,tally,reviewPeriod,totalTally,errorReview,compareJournalWinners,
+import {dailyRows,tally,reviewPeriod,totalTally,errorReview,
  confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,forecastPrice,pricedResults,compareCs2Market,compareCs2Blend,compareCs2Live,
  qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist,newestSchedule,losingStreaks,newerCs2Journal} from './daily.mjs';
 import {analyzeFixture,probabilitySteps} from './analysis.mjs';
-const modelNames={
- dynamicElo:'Dynamic Elo',glicko2:'Glicko-2',trueSkill:'TrueSkill',bradleyTerry:'Bradley–Terry',
- ratingBlend:'Ансамбль рейтингов',hybridBlend:'Ансамбль рейтингов и деревьев',
- bayesian:'Байесовская модель',catBoost:'CatBoost',lightGBM:'Лайт (LightGBM)',legacy:'Контролька',
- equalChance:'Равные шансы',formatPrior:'Историческая частота'
-};
+const modelNames={lightGBM:'Лайв',legacy:'Контролька'};
 const $=id=>document.getElementById(id);
 const el=(tag,cls='',text=null)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==null)n.textContent=String(text);return n};
 const moscow='Europe/Moscow';
@@ -48,7 +43,7 @@ function assessment(fixture) {
 const errorBlock=(title,sub)=>{const root=el('div','empty');root.append(el('strong','',title));if(sub){root.append(el('p','',sub))}return root};
 function sourceText(){
  const sources=fixtureStatus?.sources;
- const backup=sources?.['oddslink-events']?.ok||sources?.['agenda-cs2']?.ok||sources?.['polymarket-fixtures']?.ok;
+ const backup=sources?.['dust-schedule']?.ok||sources?.['oddslink-events']?.ok||sources?.['agenda-cs2']?.ok||sources?.['polymarket-fixtures']?.ok;
  const source=sources?.cs2;
  if(!source)return 'CS2: данные не получены';
  return source.ok?'CS2: '+source.fixtures+' матчей · снимок':backup?'CS2: резервное расписание':'CS2: источник недоступен';
@@ -61,7 +56,8 @@ function activeFixtures(){
  const upcoming=fixtures.filter(f=>f.status==='upcoming'&&Date.parse(f.date)>now&&
   (filters.period==='all'||dayFmt.format(new Date(f.date))===(filters.period==='today'?today:tomorrow)));
  const pool=filters.period==='live'?playing.filter(f=>f.confirmed):filters.period==='today'?[...playing.filter(f=>dayFmt.format(Date.parse(f.date))===today),...upcoming,...finished]:upcoming;
- return pool.filter(f=>filters.tournament==='all'||f.tournament===filters.tournament)
+ const query=$('team-search').value.trim().toLocaleLowerCase();
+ return pool.filter(f=>!query||[f.a,f.b,f.tournament].some(name=>name?.toLocaleLowerCase().includes(query))).filter(f=>filters.tournament==='all'||f.tournament===filters.tournament)
   .filter(f=>f.inPlay||filters.confidence!=='recorded'||forecastFor(f))
   .filter(f=>{
    if(f.inPlay&&filters.period==='live')return true;
@@ -83,7 +79,7 @@ function activeFixtures(){
     forecast?.oddsSource===(board.bookmaker??'PARI')&&forecast?.odds?.every((odd,i)=>odd===board.odds?.[i])&&
     qualifiesForPricedCs2Shortlist(forecast,benchmark,now));
   })
-  .sort((a,b)=>Number(isCompleted(a))-Number(isCompleted(b))||Number(Boolean(b.inPlay))-Number(Boolean(a.inPlay))||Date.parse(a.date)-Date.parse(b.date));
+  .sort((a,b)=>Number(isCompleted(a))-Number(isCompleted(b))||Number(Boolean(b.confirmed))-Number(Boolean(a.confirmed))||Number(Boolean(a.inPlay))-Number(Boolean(b.inPlay))||Date.parse(a.date)-Date.parse(b.date));
 }
 const isCompleted=f=>f.status==='finished'||f.status==='technical';
 function badge(text,cls=''){return el('span','tag'+(cls?' '+cls:''),text)}
@@ -107,10 +103,10 @@ function renderSources(){
  const priced=upcoming.filter(f=>[f.bookPrice,f.pari].some(board=>board?.mode==='feed'&&Date.parse(board.freshUntil)>now));
  const details=el('details');
  details.append(el('summary','','Свежая линия · '+priced.length+' из '+upcoming.length+' предстоящих серий'));
- for(const key of ['pari','oddslink','oddslink-events','oddslink-scores','polymarket-fixtures','polymarket-results','agenda-results','reviewed-schedule','apiSport','cs2-results']){
+ for(const key of ['dust-schedule','dust-lineups','dust-results','exchange','agenda-cs2','pari','oddslink','oddslink-events','oddslink-scores','polymarket-fixtures','polymarket-results','agenda-results','reviewed-schedule','apiSport','cs2-results']){
   const status=fixtureStatus.sources?.[key];
   if(status)details.append(paragraph('muted',(status.source??key)+' · '+shortTime(status.checkedAt)+' · '+
-   (status.ok?(Number.isInteger(status.fixtures)?status.fixtures+' матчей'+(Number.isInteger(status.live)?', в лайве '+status.live:'')
+   (status.ok?(Number.isInteger(status.fixtures)?status.fixtures+' матчей'+(Number.isInteger(status.live)?', в игре '+status.live:'')
     :Number.isInteger(status.results)?status.results+' подтверждённых результатов':'Данные получены'):status.error??'Источник недоступен')));
  }
  root.append(details);
@@ -120,6 +116,9 @@ function renderSources(){
  }else $('fixture-update').textContent='Время обновления неизвестно';
 }
 function renderFixtures(){
+ for(const tab of document.querySelectorAll('[data-period]'))tab.setAttribute('aria-pressed',String(tab.dataset.period===filters.period));
+ const activeFilters=Number(filters.tournament!=='all')+Number(filters.confidence!=='all');
+ $('match-filters').querySelector('summary').textContent=activeFilters?'Фильтры · '+activeFilters:'Фильтры';
  const items=activeFixtures(),root=$('fixture-list');root.replaceChildren();
  const count=$('schedule-count');
  if(count){
@@ -149,10 +148,11 @@ function renderFixtures(){
    reset.onclick=()=>setConfidence('all');
    root.append(reset);
   };
+  if($('team-search').value.trim()){root.append(errorBlock('По запросу нет матчей','Проверь период или название команды.'));$('show-more').hidden=true;return}
   if(filters.period==='live'){
    const feed=fixtureStatus?.sources?.['polymarket-fixtures'];
    root.append(errorBlock('Нет матчей с подтверждённым live-статусом',
-    feed?.ok===false?'Лайв Polymarket · '+feed.error:null));
+    feed?.ok===false?'Статус Polymarket · '+feed.error:null));
    $('show-more').hidden=true;
    return;
   }
@@ -178,40 +178,36 @@ function renderFixtures(){
   const button=el('button','fixture'+(f.id===selected?.id?' selected':''));
   button.type='button';button.setAttribute('aria-label','Открыть анализ '+f.a+' против '+f.b);
   const meta=el('div','fixture-top');
-  meta.append(el('span','',shortTime(f.date)),badge('CS2'));
+  meta.append(el('span','clock',filters.period==='all'?shortTime(f.date):new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:moscow}).format(new Date(f.date))),el('span','tourney',f.tournament||'CS2'),badge(f.format||'Формат уточняется'));
   if(isCompleted(f))meta.append(badge(f.status==='technical'?'Технический итог':'Завершён'));
   if(f.inPlay)meta.append(badge(f.confirmed?'В игре':'Ждём статус',f.confirmed?'live':'weak'));
-  const name=el('div','fixture-name',f.a+'  —  '+f.b);
-  const foot=el('div','fixture-foot');
-  const label=f.tournament||'Турнир не указан';
-  foot.append(el('span','',label.length>48?label.slice(0,45)+'…':label),el('span','',f.format||'Разбор'));
-  button.append(meta,name,foot);
+  button.append(meta);
+  const saved=forecastFor(f),pair=compareCs2Forecast(saved);
+  const table=el('div','match-table');
+  const cols=el('div','team-line caps');
+  cols.append(el('span','','Команды'),el('span','','Лайв'),el('span','','Контролька'));
+  table.append(cols);
+  for(const [i,name] of [f.a,f.b].entries()){
+   const row=el('div','team-line');
+   const team=el('span','team-label');
+   team.append(el('i','monogram',name.replace(/[^\p{L}\p{N}]/gu,'').slice(0,2).toUpperCase()),el('span','',name));
+   row.append(team);
+   for(const p of [pair?saved.probabilityA:null,pair?saved.control.probabilityA:saved?.probabilityA]){
+    const value=Number.isFinite(p)?(i?1-p:p):null;
+    row.append(el('span',value>=.55?'leader':'',pct(value)));
+   }
+   table.append(row);
+  }
+  button.append(table);
   if(f.winner)button.append(el('div','meta','Победитель · '+f.winner+(f.score?' · '+f.score.join(' : '):'')));
   if(f.confirmation?.length)button.append(el('div','meta','Сопоставлено с '+f.confirmation.join(', ')));
-  const saved=forecastFor(f);
-  if(saved){
-   const pick=publishedWinnerPick(saved),reserve=cs2ReservePick(saved);
-   const preview=el('div','fixture-foot');
-   preview.classList.add('pick-line');
-   preview.append(el('span','',pick?'Основной выбор · '+pick:reserve?'Резерв · '+reserve.team:'Без выбора от 55%'),el('span','win',pct(reserve?.probability??saved.probability)));
-   button.append(preview);
-   if(Number.isFinite(saved.probabilityA)&&saved.probabilityA>=0&&saved.probabilityA<=1){
-    const scale=el('div','chance-line');
-    const fill=el('span');
-    fill.style.width=(100*saved.probabilityA)+'%';
-    scale.append(fill);
-    const labels=el('div','chance-labels');
-    labels.append(el('span','',saved.a+' '+pct(saved.probabilityA)),el('span','',pct(1-saved.probabilityA)+' '+saved.b));
-    button.append(labels,scale);
-   }
-   const pair=compareCs2Forecast(saved);
-   if(pair){
-    const control=el('div','fixture-foot model-control');
-    control.append(el('span','','Контролька · '+modelFavorite(pair.reference)),el('span','',pair.group==='agreement'?'Согласие':pair.group==='different'?'Расхождение':'Ниже порога'));
-    button.append(control,el('div','meta','Смесь 50/50 · '+modelFavorite(pair.blend)));
-   }
-  }else button.append(el('div','meta','Прогноз не записан'));
-  button.addEventListener('click',()=>{selected=f;renderFixtures();renderAnalysis();if(window.matchMedia('(max-width:820px)').matches)$('analysis-panel').scrollIntoView({behavior:'smooth',block:'start'})});
+  if(pair){
+   const foot=el('div','match-note');
+   foot.append(el('span',pair.group,pair.group==='agreement'?'Обе за '+pair.primary.team:pair.group==='different'?'Разные фавориты':'Есть оценка ниже 55%'),
+    el('span','',f.scouting?'Составы  •  Разбор ›':'Разбор ›'));
+   button.append(foot);
+  }else if(!saved)button.append(el('div','meta',f.format?'Оценка пока недоступна':'Ждём формат серии'));
+  button.addEventListener('click',()=>{selected=f;renderFixtures();renderAnalysis();openAnalysis()});
   root.append(button);
  }
  $('show-more').hidden=filters.period==='today'||items.length<=10;
@@ -403,6 +399,34 @@ function renderPaperLiveResults(root,day){
  root.append(panel);
 }
 
+function openAnalysis(){
+ if(!matchMedia('(max-width:820px)').matches)return;
+ const dialog=$('sheet');
+ dialog.append($('analysis-panel'));
+ dialog.showModal();
+ dialog.scrollTop=0;
+}
+$('sheet').onclose=()=>$('analysis-home').append($('analysis-panel'));
+$('close-sheet').onclick=()=>$('sheet').close();
+function extraEvidence(root,f){
+ const quote=f.exchange;
+ if(quote&&Date.parse(f.date)>Date.now()&&Date.now()-Date.parse(quote.observedAt)<900000){
+  root.append(compBox('Polymarket · '+shortTime(quote.observedAt),f.a+' '+quote.odds[0].toFixed(2)+'  /  '+f.b+' '+quote.odds[1].toFixed(2),
+   'Эквивалент по ценам покупки до комиссий. Отдельно от линии букмекеров.'));
+ }
+ const data=forecastFor(f)?.scouting??f.scouting;
+ if(!data)return;
+ const panel=el('details');
+ panel.append(el('summary','','Пятёрки, форма игроков и карты'),paragraph('muted','Dust2.us · '+dateLong(data.observedAt)+' МСК. Предварительные составы. Сравнение с последней доступной пятёркой, до пяти прошлых серий за 14 дней.'));
+ for(const [i,team] of data.teams.entries()){
+  panel.append(el('h3','analysis-head',[f.a,f.b][i]),paragraph('muted',team.series?'Серий в выборке · '+team.series:'Предыдущая пятёрка неизвестна'));
+  if(team.joined.length)panel.append(paragraph('warn','Вошли '+team.joined.join(', ')+' · выбыли '+team.left.join(', ')));
+  for(const player of team.players)panel.append(el('div','player',player.name+'   ·   '+(player.count?'рейтинг '+player.rating.toFixed(2)+' за '+player.count+' сер.':'нет рейтинга')));
+  if(team.maps.length)panel.append(paragraph('muted','Победы по картам · '+team.maps.map(([map,m])=>map+' '+m.won+'/'+m.played).join(' · ')));
+ }
+ panel.append(paragraph('muted','Новые данные Dust2.us показаны для разбора. Их влияние на прогноз пока не проверено.'));
+ root.append(panel);
+}
 function renderAnalysis(){
  const root=$('match-detail');root.replaceChildren();
  if(!selected){root.append(errorBlock('Выбери игру из расписания','Подробный разбор сформируется по истории именно этих команд.'));return}
@@ -427,7 +451,7 @@ function renderAnalysis(){
   const saved=forecastFor(f);
   if(mapScore&&mapScore.some(n=>n>0)&&saved&&saved.probabilityBasis==='series'){
    const pa=seriesUpdate(saved.probabilityA,f.format,mapScore);
-   if(pa!==null)live.append(compBox('Live · победа в серии',f.a+' '+pct(pa)+' / '+f.b+' '+pct(1-pa),
+   if(pa!==null)live.append(compBox('В игре · победа в серии',f.a+' '+pct(pa)+' / '+f.b+' '+pct(1-pa),
     'Экспериментальная оценка по завершённым картам. Раунды текущей карты не учитываются.'));
   }
   if(!f.confirmed)live.append(paragraph('muted','Снимок расписания: '+shortTime(fixtureStatus?.generatedAt)+'.'));
@@ -436,6 +460,7 @@ function renderAnalysis(){
  }
  if(isCompleted(f))root.append(compBox(f.status==='technical'?'Технический итог':'Итог серии',
   f.winner?f.winner+(f.score?' · '+f.a+' '+f.score.join(' : ')+' '+f.b:''):'Технический результат',f.resultSource??''));
+ extraEvidence(root,f);
  drawObservedCs2Lineups(root,f);
  const saved=forecastFor(f);
  const r=assessment(f);
@@ -445,7 +470,7 @@ function renderAnalysis(){
    const grid=el('div','comp-grid');
    grid.append(compBox(f.a,pct(r.result.pa)),compBox(f.b,pct(r.result.pb)));
    root.append(el('h3','analysis-head','Предварительная рейтинговая оценка'),grid,
-    paragraph('muted','Сохранённый прогноз Лайта пока отсутствует. Эта оценка в итогах не учитывается.'));
+    paragraph('muted','Сохранённый прогноз Лайва пока отсутствует. Эта оценка в итогах не учитывается.'));
   }else explainMissing(root,r);
   return;
  }
@@ -472,9 +497,8 @@ function renderAnalysis(){
   const comparison=el('div','comp-grid');
   const primaryDescription=saved.research.selected==='lightGBM'
    ?'LightGBM учится на истории матчей и учитывает сочетания факторов.' :'Вероятность по активной модели.';
-  comparison.append(compBox('Основная модель',modelFavorite(paired.primary),primaryDescription),
-   compBox('Контролька',modelFavorite(paired.reference),ratingModelHelp),
-   compBox('Смесь моделей 50/50',modelFavorite(paired.blend),'Эксперимент. Каждая модель даёт половину итоговой оценки.'));
+  comparison.append(compBox('Лайв',modelFavorite(paired.primary),primaryDescription),
+   compBox('Контролька',modelFavorite(paired.reference),ratingModelHelp));
   root.append(comparison,paragraph('muted',comparisonLabels[paired.group]));
 
  }
@@ -500,21 +524,17 @@ function renderAnalysis(){
    root.append(grid);
   }else root.append(paragraph('muted','По тоталу есть только оценка модели. Выбора ТБ или ТМ нет.'));
  }
- const detail=el('details');detail.append(el('summary','','Данные и сравнение моделей'));root.append(detail);
+ const detail=el('details');detail.append(el('summary','','Данные и факторы прогноза'));root.append(detail);
  if(total&&!hasPublishedTotalPick(total)){
   const line=String(total.line).replace('.',',');
   detail.append(compBox('Предматчевая оценка тотала','ТБ '+line+' '+pct(total.over)+' / ТМ '+line+' '+pct(total.under),
    total.validated?'Вероятности слишком близки':'Исследовательская оценка'));
  }
  if(saved.research){
-  const {probabilities,evidence,total}=saved.research;
-  const grid=el('div','comp-grid');
-  for(const [name,p] of Object.entries(probabilities))grid.append(compBox(modelNames[name]??name,pct(p),f.a+' · победа'));
-  detail.append(grid);
-  if(total){
-   const totalGrid=el('div','comp-grid');
-   for(const [name,p] of Object.entries(total.probabilities))totalGrid.append(compBox(modelNames[name]??name,pct(p),'ТБ '+String(total.line).replace('.',',')));
-   detail.append(el('h3','analysis-head','Сравнение прогнозов количества карт'),totalGrid);
+  const {evidence}=saved.research;
+  if(saved.adjustment){
+   const shift=(p,q)=>((p-q)*100).toFixed(1)+' п. п.';
+   detail.append(paragraph('muted','Поправка для '+f.a+' на силу соперников за последние 10 серий. Лайв '+shift(saved.probabilityA,saved.adjustment.primary)+' · Контролька '+shift(saved.control.probabilityA,saved.adjustment.control)));
   }
   const evidenceGrid=el('div','comp-grid');
   if(Math.min(evidence.seriesA,evidence.seriesB)<20)detail.append(paragraph('muted','У одной из команд в архиве меньше 20 серий. Объём истории указан ниже.'));
@@ -550,7 +570,7 @@ function renderAnalysis(){
 
  detail.append(paragraph('muted','Данные встречи: '+f.source+'. Время получения: '+shortTime(f.fetchedAt)+'. Расчёт использует только исходы до старта этого матча.'));
 }
-const scheduleFreshness=90*60_000;
+const scheduleFreshness=45*60_000;
 const backupData='https://raw.githubusercontent.com/Ver-Dikt/Bets/main/data/public/';
 function reportRefresh(message){
  const status=$('refresh-status');
@@ -585,7 +605,7 @@ async function loadSnapshots(manual){
  const checkedAt=Date.now();
  let incoming=newestSchedule(null,fixtureResult.value,checkedAt), fromBackup=false;
  let nextJournal=newerCs2Journal(previousJournal,journalResult.value);
- if(!incoming||checkedAt-Date.parse(incoming.generatedAt)>40*60000||journalResult.status==='rejected'||
+ if(!incoming||checkedAt-Date.parse(incoming.generatedAt)>20*60000||journalResult.status==='rejected'||
   manual&&(!previous||Date.parse(incoming.generatedAt)<=Date.parse(previous.generatedAt))){
   const [backupSchedule,backupJournal]=await Promise.allSettled([read(backupData+'fixtures.json'),read(backupData+'journal.json')]);
   const backup=newestSchedule(incoming,backupSchedule.value,Date.now());
@@ -651,7 +671,7 @@ function historicalResearch(root){
  details.append(paragraph('muted','Модели обучались, отбирались и калибровались до финального тестового периода. Историческая рейтинговая модель использует рейтинг, форму и очные встречи. В текущих прогнозах рейтинговая модель может дополнительно учитывать карты и состав.'));
  for(const [game,report] of Object.entries(research.games)){
   const label=game.toUpperCase();
-  for(const [name,value] of [['Победитель',report.winner],...Object.entries(report.totals)]){
+  for(const [name,value] of [['Победитель',report.winner]]){
    details.append(el('h3','analysis-head',label+' · '+name));
    if(value.status!=='evaluated'){
     details.append(paragraph('muted','Недостаточно данных для проверки · '+value.eligible+' подтверждённых серий'));continue;
@@ -662,6 +682,7 @@ function historicalResearch(root){
     ' прошедших фильтр данных · '+(value.approved?'прошла порог публикации':'исследовательское сравнение')));
    const grid=el('div','comp-grid');
    for(const [model,quality] of Object.entries(models)){
+    if(!['lightGBM','legacy'].includes(model))continue;
     grid.append(compBox((modelNames[model]??model)+(model===value.selected?' · выбрана':''),pct(quality.accuracy),
      quality.correct+' / '+quality.decided+' · Brier '+quality.brier.toFixed(3)+' · Log loss '+quality.logLoss.toFixed(3)+' · ECE '+pct(quality.ece)));
    }
@@ -686,7 +707,7 @@ const selectionStatus={won:'попадание',lost:'промах',pending:'ж�
 
 function renderTodaySelection(){
  const now=Date.now(),day=dayFmt.format(now),root=$('today-selection');
- const rows=dailyRows({day,fixtures,journal,matches,now});
+ const rows=dailyRows({day,fixtures,journal,matches:scheduleResults,now});
  const replay=replayDailySelection({journal,rows,from:day,day,source:'pari',now});
  const automatic=replay.scenarios.find(({threshold})=>threshold===dailySelectionThreshold).two.picks;
  const screenshots=pariScreenshotSelections({quotes:pariScreenshots,journal,rows,day,now,minReturn:dailySelectionThreshold});
@@ -700,7 +721,7 @@ function renderTodaySelection(){
   ' · PARI · до двух матчей · расчётный запас от +1%'));
  const updated=Date.parse(fixtureStatus?.generatedAt);
  if(Number.isFinite(updated))root.append(paragraph('muted',
-  (now-updated>90*60000?'Расписание устарело · ':'Расписание обновлено · ')+shortTime(fixtureStatus.generatedAt)+' МСК'));
+  (now-updated>scheduleFreshness?'Расписание устарело · ':'Расписание обновлено · ')+shortTime(fixtureStatus.generatedAt)+' МСК'));
  const grid=el('div','comp-grid');
  for(const pick of picks){
   const status=pick.state==='pending'&&Date.parse(pick.kickoff)>now?'до старта':selectionStatus[pick.state];
@@ -717,7 +738,7 @@ function renderTodaySelection(){
    root.append(el('h3','analysis-head','Матчи для наблюдения'),
     paragraph('muted','Предстоит по расписанию BETS: '+upcoming.length+'. Подтверждённого преимущества по цене нет.'));
    for(const {event,pair,pick,recorded} of upcoming.slice(0,3)){
-    const prediction=pair?'Лайт: '+(pair.primary.team??'равные шансы')+' '+pct(pair.primary.probability)+
+    const prediction=pair?'Лайв: '+(pair.primary.team??'равные шансы')+' '+pct(pair.primary.probability)+
      ' · Контролька: '+(pair.reference.team??'равные шансы')+' '+pct(pair.reference.probability):
      pick?'Сохранённый выбор: '+pick:recorded?'Оценка записана, победитель не выбран':'Прогноз не записан';
     const card=compBox(shortTime(event.date)+' МСК',event.a+' — '+event.b,
@@ -725,11 +746,12 @@ function renderTodaySelection(){
     const open=el('button','tab','Разбор матча');
     open.type='button';
     open.onclick=()=>{
+     $('team-search').value='';
      $('period').value=filters.period='today';
      $('tournament').value=filters.tournament='all';
      selected=fixtures.find(f=>f.id===event.id)??null;
      setConfidence('all');
-     $('analysis-panel').scrollIntoView({block:'start'});
+     openAnalysis();
     };
     card.append(open);grid.append(card);
    }
@@ -795,7 +817,7 @@ function renderMarketSplits(root,comparison){
  const panel=el('section','market-split');
  panel.append(el('h3','','Как часто модели идут против фаворита?'),
   paragraph('muted','Сравнили '+comparison.matches+' серий с линией. Учитываем выборы от 55% при разных коэффициентах. Фаворит — команда с меньшим коэффициентом.'));
- for(const [key,label] of [['primary','Лайт'],['control','Контролька']]){
+ for(const [key,label] of [['primary','Лайв'],['control','Контролька']]){
   const {favorite,underdog,below,even,examples}=comparison.splits[key];
   const count=favorite.n+underdog.n;
   const heading=el('div','split-heading');
@@ -858,6 +880,26 @@ function renderDaily(root){
  const activeWinner=research?.games?.cs2?.winner;
  const activeVersion=activeWinner?.approved&&research.version?activeWinner.selected+'@'+research.version:null;
  const currentModelRows=rows.filter(({forecast})=>forecast.model===activeVersion);
+ const changed=currentModelRows.filter(row=>row.forecast.adjustment?.version==='opponents-v1'&&compareCs2Forecast(row.forecast));
+ if(changed.length){
+  const check=el('details'),grid=el('div','comp-grid');
+  check.append(el('summary','','Сила соперников · проверка на '+changed.length+' сериях'));
+  for(const [key,label] of [['primary','Лайв'],['control','Контролька']]){
+   const scores=[0,1].map(after=>{
+    let hits=0,brier=0;
+    for(const {forecast:f,winner} of changed){
+     const p=after?(key==='primary'?f.probabilityA:f.control.probabilityA):f.adjustment[key];
+     const actual=Number(winner===f.a);
+     hits+=Number(p!==.5&&Number(p>.5)===actual);
+     brier+=(p-actual)**2;
+    }
+    return hits+' верно · Brier '+(brier/changed.length).toFixed(4);
+   });
+   grid.append(compBox(label,scores[1],'До поправки · '+scores[0]));
+  }
+  check.append(grid,paragraph('muted','Сравнение на одних и тех же сериях без порога 55%. При равных шансах попадание не засчитывается. Для Brier меньше — лучше.'));
+  root.append(check);
+ }
  const marketComparison=compareCs2Market(currentModelRows,journal);
  renderMarketSplits(root,marketComparison);
  const priced=pricedResults(picks);
@@ -870,12 +912,8 @@ function renderDaily(root){
   streaks.append(el('summary','','Промахи подряд'),
    paragraph('muted','Сверенные выборы от 55% в выбранном периоде. Порядок по времени старта, при одинаковом старте — по ID серии.'));
   for(const [label,pick] of [
-   ['Лайт',row=>publishedWinnerPick(row.forecast)],
+   ['Лайв',row=>publishedWinnerPick(row.forecast)],
    ['Контролька',row=>control(row.forecast)?.team],
-   ['Смесь 50/50',row=>{
-    const mixed=compareCs2Forecast(row.forecast)?.blend;
-    return mixed?.probability>=.55?mixed.team:null;
-   }]
   ]){
    const {settled,losses,current,longest,runsOfAtLeast}=losingStreaks(rows,pick);
    if(!settled)continue;
@@ -927,8 +965,8 @@ function renderDaily(root){
  const blend=compareCs2Blend(currentModelRows);
  if(blend.matches){
   const section=el('details'),grid=el('div','comp-grid');
-  section.append(el('summary','','CS2 · Смесь 50/50 · '+blend.matches+' общих серий'));
-  for(const [key,label] of [['primary','Лайт'],['control','Контролька'],['blend','Смесь 50/50']]){
+  section.append(el('summary','','Лайв и Контролька · '+blend.matches+' общих серий'));
+  for(const [key,label] of [['primary','Лайв'],['control','Контролька'],]){
    const stat=blend.totals[key];
    grid.append(compBox(label,stat.correct+' попаданий · '+(stat.decided-stat.correct)+' промахов',
     'Brier '+stat.brier.toFixed(3)+(blend.matches>stat.decided?' · Равные шансы: '+(blend.matches-stat.decided):'')));
@@ -936,7 +974,7 @@ function renderDaily(root){
   const calibration=el('details');
   calibration.append(el('summary','','Уверенность и фактические попадания'),
    paragraph('muted','Диапазон определяется оценкой каждой модели. Число серий внутри диапазона может различаться.'));
-  for(const [key,label] of [['primary','Лайт'],['control','Контролька'],['blend','Смесь 50/50']]){
+  for(const [key,label] of [['primary','Лайв'],['control','Контролька'],]){
    const bands=el('div','comp-grid');
    calibration.append(el('h3','analysis-head',label),bands);
    for(const {min,max,n,correct,expected} of blend.totals[key].bands){
@@ -960,10 +998,10 @@ function renderDaily(root){
  root.append(liveSection);
  renderPaperLiveResults(root,chooser.value);
  const marketSection=el('details');
- marketSection.append(el('summary','','CS2 · Лайт, Контролька и рынок'));
+ marketSection.append(el('summary','','CS2 · Лайв, Контролька и рынок'));
  if(marketComparison.matches){
   const grid=el('div','comp-grid');
-  for(const [key,label] of [['primary','Лайт'],['control','Контролька'],['market','Рынок']]){
+  for(const [key,label] of [['primary','Лайв'],['control','Контролька'],['market','Рынок']]){
    const {correct,decided,brier}=marketComparison.totals[key];
    grid.append(compBox(label,correct+' / '+decided,'Попадания · Brier '+brier.toFixed(3)));
   }
@@ -990,8 +1028,8 @@ function renderDaily(root){
  const paired=cs2ComparisonResults(currentModelRows);
  if(paired.size){
   const section=el('details');
-  const name=modelNames[activeWinner.selected]??activeWinner.selected;
-  section.append(el('summary','','CS2 · '+name+' и рейтинговая модель на одних и тех же матчах'));
+  const name='Лайв';
+  section.append(el('summary','','CS2 · '+name+' и Контролька на одних и тех же матчах'));
   const all=[...paired.values()].reduce((sum,group)=>({
    matches:sum.matches+group.matches,primaryWins:sum.primaryWins+group.primaryWins,
    referenceWins:sum.referenceWins+group.referenceWins,
@@ -1009,15 +1047,6 @@ function renderDaily(root){
   }
   section.append(grid,paragraph('muted','Сравнение включает оценки ниже 55%. При 50% фаворита нет. У резервного отбора своя статистика.'));
   root.append(section);
- }
- const comparison=compareJournalWinners(rows);
- if(comparison.length){
-  const details=el('details');
-  details.append(el('summary','','Сравнение на записанных прогнозах'));
-  const grid=el('div','comp-grid');
-  for(const stat of comparison)grid.append(compBox(modelNames[stat.name]??stat.name,stat.correct+' / '+stat.decided,'Сверено '+stat.settled+' · Brier '+stat.brier.toFixed(3)));
-  details.append(grid);
-  root.append(details);
  }
  if(format.value==='all')historicalResearch(root);
  if(!rows.length)root.append(paragraph('muted','За этот период нет прогнозов с подтверждённым результатом.'));
@@ -1041,6 +1070,9 @@ function renderDaily(root){
 }
 function renderWorkspace(){
  const isDaily=filters.view==='daily';
+ $('page-name').textContent=isDaily?'Итоги':'Матчи';
+ $('shortlist').hidden=isDaily;
+ $('today-date').textContent=new Intl.DateTimeFormat('ru-RU',{timeZone:moscow,weekday:'long',day:'numeric',month:'long'}).format(Date.now())+' · МСК';
  $('workspace-matches').hidden=isDaily;
  $('workspace-report').hidden=!isDaily;
  for(const button of document.querySelectorAll('[data-view]')){
@@ -1067,6 +1099,11 @@ for(const btn of document.querySelectorAll('[data-view]'))btn.onclick=()=>{
  updateFilters();
 };
 for(const key of ['period','tournament'])$(key).onchange=()=>{filters[key]=$(key).value;updateFilters()};
+$('team-search').oninput=updateFilters;
+for(const btn of document.querySelectorAll('[data-period]'))btn.onclick=()=>{
+ $('period').value=filters.period=btn.dataset.period;
+ updateFilters();
+};
 function setConfidence(value){
  filters.confidence=value;
  const basic=['all','picked','cs2-agreement'].includes(value);
@@ -1085,7 +1122,7 @@ function refreshVisible(){
  load();
  pwaRegistration?.update().catch(()=>{});
 }
-setInterval(refreshVisible,120000);
+setInterval(refreshVisible,90000);
 if('serviceWorker' in navigator){
  const workers=navigator.serviceWorker;
  let hadController=Boolean(workers.controller);

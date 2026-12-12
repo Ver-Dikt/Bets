@@ -56,6 +56,7 @@ export async function recentDotaResults(records, page=fetchDotaPage, wait=sleep)
 }
 
 const manualHosts={
+ 'dust2.us':'Dust2.us',
  'esportagenda.com':'Esport Agenda','faceit.com':'FACEIT','blast.tv':'BLAST','hltv.org':'HLTV','cybersport.ru':'Cybersport.ru',
  'escorenews.com':'Escorenews','liquipedia.net':'Liquipedia','bo3.gg':'bo3.gg',
  'opendota.com':'OpenDota','stratz.com':'STRATZ','pari.ru':'PARI','polymarket.com':'Polymarket'

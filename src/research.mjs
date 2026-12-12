@@ -177,6 +177,7 @@ function features(state, row, at) {
     formatEvidence: Math.log1p(Math.min(forFormat(a).length, forFormat(b).length)),
     minSeries: Math.log1p(minSeries), isKnownTournament: Number(Boolean(tournament))
   };
+  if(state.game==='cs2')metadata.opponentGap=vector.opponentForm;
   const eligible = researchFormats.includes(row.format) && legacy !== null && Math.min(legacyA.matches.length, legacyB.matches.length) >= 10 &&
     minSeries >= games[state.game].minSeries;
   const legacyTotal = decidingMapTotal(state.game === 'dota' ? legacyMap : legacy, row.format, state.game === 'dota' ? 'map' : 'series');

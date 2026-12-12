@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Public GitHub Pages data collector. This is a periodically refreshed snapshot,
 // NOT a streaming live API. Sources are unofficial and may fail/rate-limit.
+import {dustFeed,dustEvidence,exchangeFeed,attachExchange} from '../src/cs2-feeds.mjs';
 import {collectRecentCsDays,fetchJson,sleep} from '../src/collect.mjs';
 import {identifyScheduledCs2Teams} from '../src/schedule-identities.mjs';
 import {enrichRosters} from '../src/rosters.mjs';
@@ -54,6 +55,8 @@ for(const src of config){
 
  }
 }
+const dustRequest=dustFeed(Date.now());
+const exchangeRequest=exchangeFeed(Date.now()).catch(()=>null);
 const marketFeed=collectPolymarket();
 const [agenda,panda,schedule]=await Promise.allSettled([agendaFixtures('cs2',fetchedAt),pandaFixtures('cs2',fetchedAt),
  oddsLinkSchedule(fetchedAt,process.env.BETS_ODDSLINK_API_KEY)]);
@@ -117,7 +120,13 @@ const reviewedFixtures=reviewedSchedule(JSON.parse(await readFile(resolve('data/
 const linked=linkSupplementalSchedule(automatic,reviewedFixtures);
 status['reviewed-schedule']={ok:true,source:reviewedScheduleSource,checkedAt:fetchedAt,fixtures:reviewedFixtures.length};
 const tracked=latestUnresolved(before.events,Date.now()).filter(row=>row.game==='cs2');
-const selected=linkSupplementalSchedule(restoreLiveForecastFixtures(linked,marketFixtures,tracked),marketFixtures);
+const initial=linkSupplementalSchedule(restoreLiveForecastFixtures(linked,marketFixtures,tracked),marketFixtures);
+const dust=await dustRequest;
+const exchange=await exchangeRequest;
+const expanded=linkSupplementalSchedule(initial,dust.schedule);
+const selected=attachExchange(expanded,exchange??[]);
+status['dust-schedule']={ok:dust.scheduleOK,source:'Dust2.us',fixtures:dust.schedule.length,checkedAt:fetchedAt};
+status['exchange']={ok:!!exchange,source:'Polymarket · цены',fixtures:selected.filter(x=>x.exchange).length,checkedAt:fetchedAt};
 const joined=joinPari(selected,pari.lines,new Date().toISOString());
 const pollBookmakers=process.env.BETS_POLL_BOOKMAKERS!=='false';
 // OddsLink's free plan permits two calls per second. Events and scores use the same key.
@@ -139,7 +148,11 @@ async function atomicWrite(file,data){
  await rename(temporary,file);
 }
 const identified=identifyScheduledCs2Teams(mergeFixtures(pricedFixtures).slice(0,300),archive.matches,fetchedAt);
-const fixtures=await enrichRosters(identified,archive.matches,previous?.fixtures??[],fetchedAt);
+const [rostered,extra]=await Promise.all([enrichRosters(identified,archive.matches,previous?.fixtures??[],fetchedAt),
+ dustEvidence(dust,identified,tracked,previous,Date.now())]);
+const fixtures=rostered.map((f,i)=>extra.fixtures[i]?.scouting?{...f,scouting:extra.fixtures[i].scouting}:f);
+status['dust-results']={ok:dust.resultsOK,source:'Dust2.us · карты',results:extra.reviewed.length,checkedAt:fetchedAt};
+status['dust-lineups']={ok:dust.scheduleOK,source:'Dust2.us · составы',fixtures:fixtures.filter(f=>f.scouting).length,checkedAt:fetchedAt};
 for(const id of ['apiSport','oddslink']){
  const source=status[id];
  const published=fixtures.filter(f=>f.bookPrice?.provider===source.source).length;
@@ -218,7 +231,7 @@ if(entries.length){
  status.reviewed={ok:true,source:'Ручная сверка',checkedAt:forecastAt,results:reviewed.length,rejected:candidates.length-reviewed.length};
 }
 const marketResults=polymarketResults(market.closed.value??[],tracked,Date.parse(forecastAt));
-reviewed.push(...marketResults);
+reviewed.push(...marketResults,...extra.reviewed);
 status['polymarket-results']=market.closed.status==='fulfilled'
  ?{ok:true,source:polymarketSource,checkedAt:forecastAt,results:marketResults.length}
  :{ok:false,source:polymarketSource,error:'Результаты недоступны'};
@@ -253,6 +266,6 @@ const completed=history.filter(row=>row.discipline==='cs2'&&row.kind==='series'&
   /^cs-\d+$/.test(row.id)&&Date.parse(row.date)>=Date.now()-36*3600000)
  .map(({id,discipline,kind,date,finishedAt,resultObservedAt,a,b,winner,format,wins,resultKind,tournament,source,providerTeamIds})=>
   ({id,discipline,kind,date,finishedAt,resultObservedAt,a,b,winner,format,wins,resultKind,tournament,source,providerTeamIds}));
-await atomicWrite(dest,{...snapshot,completed:[...completed,...agendaCompleted]});
+await atomicWrite(dest,{...snapshot,dustHistory:extra.history,completed:[...completed,...agendaCompleted]});
 console.log('Saved',fixtures.length,'public fixtures, errors:',errors.length);
 if(errors.length)console.log('SOURCE WARNINGS:',errors.join('; '));

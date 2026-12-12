@@ -34,7 +34,7 @@ export function reconcilePaper(records,finished,checkedAt=new Date().toISOString
   const isPanda=['cs2','dota'].includes(rec.game)&&new RegExp('^panda-'+rec.game+'-[0-9]+$').test(rec.fixtureId);
   const isDotaSeries=rec.game==='dota'&&/^(agenda-dota-|dota-schedule-)/.test(rec.fixtureId);
   const isAgendaCs=rec.game==='cs2'&&/^agenda-cs2-/.test(rec.fixtureId);
-  const isReviewedCs=rec.game==='cs2'&&/^(oddslink|reviewed|polymarket)-cs2-/.test(rec.fixtureId);
+  const isReviewedCs=rec.game==='cs2'&&/^(oddslink|reviewed|polymarket|dust)-cs2-/.test(rec.fixtureId);
   if(!isBo3&&!isPanda&&!isDotaSeries&&!isAgendaCs&&!isReviewedCs)return rec;
   const match=byId.get(isBo3?'cs-'+rec.fixtureId.slice(4):rec.fixtureId);
   if(!match||conflicts.has(match.id)||match.discipline!==rec.game||!Number.isFinite(Date.parse(match.date))||Date.parse(match.date)<=from)return rec;

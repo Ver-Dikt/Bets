@@ -61,7 +61,7 @@ const publicSchedule=schedule?.schemaVersion===1&&Array.isArray(schedule.fixture
 const cs2Fixtures=publicSchedule.fixtures.filter(row=>row.game==='cs2');
 const sources=Object.fromEntries(Object.entries(publicSchedule.sources??{}).filter(([id])=>!/dota/i.test(id))
  .map(([id,status])=>[id,status?.matched?{...status,matched:{cs2:status.matched.cs2??0}}:status]));
-await writeFile(resolve(dist,'fixtures.json'),JSON.stringify({...publicSchedule,sources,
+await writeFile(resolve(dist,'fixtures.json'),JSON.stringify({...publicSchedule,dustHistory:undefined,sources,
  fixtures:cs2Fixtures.map(({score,...row})=>row),
  completed:(publicSchedule.completed??[]).filter(row=>row.discipline==='cs2')
 })+'\n');
