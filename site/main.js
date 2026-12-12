@@ -280,7 +280,7 @@ function drawReasonSummary(root,forecast){
 function drawMapInsight(root,f){
  if(f.game!=='cs2')return;
  const record=mapInsights?.insights?.[f.id];
- root.append(el('h3','analysis-head','Статистика карт · отдельная модель'));
+ root.append(el('h3','analysis-head','Карты серии'));
  if(!record){root.append(paragraph('muted','История карт для этого матча недоступна.'));return}
  if(record.status==='insufficient-maps'){
   root.append(paragraph('muted','Сыгранных карт в источнике: '+f.a+' — '+record.teamAMaps+', '+f.b+' — '+record.teamBMaps+'. Для модели нужно минимум '+record.required+' карт каждой команде.'));return;
@@ -288,16 +288,21 @@ function drawMapInsight(root,f){
  if(record.status!=='map-analysis'){
   root.append(paragraph('muted','Отдельный расчёт карт недоступен: '+(record.status||'нет данных')+'.'));return;
  }
- root.append(paragraph('muted','Собранные результаты карт: '+f.a+' — '+record.teamAMaps+', '+f.b+' — '+record.teamBMaps+'. Расчёт выполняет исходный MIT-модуль MapModel из csgopred.'));
- const names=new Set(Array.isArray(record.vetoEstimate)?record.vetoEstimate:[]);
+ root.append(paragraph('muted','Собранные результаты карт: '+f.a+' — '+record.teamAMaps+', '+f.b+' — '+record.teamBMaps+'. Последняя карта архива · '+(record.lastMap?dateLong(record.lastMap):'дата неизвестна')));
+ const scenarios=record.scenarios??[];
+ if(scenarios.length)root.append(compBox(record.confirmedVeto?'Выбор карт · Dust2.us':'Симуляция выбора карт',
+  [...new Set(scenarios.map(arr=>arr.join(' → ')))].join(' / '),record.caution));
+ const names=new Set(scenarios.flat());
  for(const m of (record.maps||[]).slice().sort((a,b)=>Math.abs(b.probA-.5)-Math.abs(a.probA-.5)).slice(0,7)){
   const box=el('div','factor'),head=el('div','factor-title');
-  head.append(el('span','',m.map+(names.has(m.map)?' · симуляция veto':'')),el('span','contribution',pct(m.probA)));
+  const known=m.mapsA>0&&m.mapsB>0;
+  head.append(el('span','',m.map+(names.has(m.map)?record.confirmedVeto?' · в серии':' · сценарий':'')),el('span','contribution',known?pct(m.probA):'—'));
   box.append(head,paragraph('factor-description','История карты: '+f.a+' '+m.mapsA+' · '+f.b+' '+m.mapsB));
+  if(!known){root.append(box);continue}
   const bar=el('div','factor-progress'),fill=el('div');fill.style.width=(m.probA*100)+'%';bar.append(fill);box.append(bar);root.append(box);
  }
- if(Number.isFinite(record.seriesProbabilityA))root.append(el('div','help','Сценарная оценка MapModel для '+f.a+' — '+pct(record.seriesProbabilityA)+'. Модель может использовать эту оценку при совпадении состава данных и формата серии.'));
- root.append(paragraph('warn',record.caution||'Расчёт карт исследовательский.'));
+ if(Number.isFinite(record.seriesProbabilityA))root.append(el('div','help','Оценка по картам для '+f.a+' — '+pct(record.seriesProbabilityA)+'. Влияние на прогноз допускается после проверки на завершённых матчах.'));
+ if(!scenarios.length&&record.caution)root.append(paragraph('warn',record.caution));
 }
 function drawObservedCs2Lineups(root, fixture){
  if(fixture.game!=='cs2'||!research?.cs2Lineups)return;
@@ -418,13 +423,14 @@ function extraEvidence(root,f){
  if(!data)return;
  const panel=el('details');
  panel.append(el('summary','','Пятёрки, форма игроков и карты'),paragraph('muted','Dust2.us · '+dateLong(data.observedAt)+' МСК. Предварительные составы. Сравнение с последней доступной пятёркой, до пяти прошлых серий за 14 дней.'));
+ if(data.veto?.length)panel.append(paragraph('muted','Выбор карт по данным Dust2.us · '+data.veto.map(v=>v.map+' ('+(v.side===null?'решающая':[f.a,f.b][v.side]+(v.action==='picked'?' выбрала':' исключила'))+')').join(' · ')));
  for(const [i,team] of data.teams.entries()){
   panel.append(el('h3','analysis-head',[f.a,f.b][i]),paragraph('muted',team.series?'Серий в выборке · '+team.series:'Предыдущая пятёрка неизвестна'));
   if(team.joined.length)panel.append(paragraph('warn','Вошли '+team.joined.join(', ')+' · выбыли '+team.left.join(', ')));
   for(const player of team.players)panel.append(el('div','player',player.name+'   ·   '+(player.count?'рейтинг '+player.rating.toFixed(2)+' за '+player.count+' сер.':'нет рейтинга')));
   if(team.maps.length)panel.append(paragraph('muted','Победы по картам · '+team.maps.map(([map,m])=>map+' '+m.won+'/'+m.played).join(' · ')));
  }
- panel.append(paragraph('muted','Новые данные Dust2.us показаны для разбора. Их влияние на прогноз пока не проверено.'));
+ panel.append(paragraph('muted','Поправки на форму и замены допускаются только после проверки на завершённых матчах.'));
  root.append(panel);
 }
 function renderAnalysis(){
@@ -532,9 +538,10 @@ function renderAnalysis(){
  }
  if(saved.research){
   const {evidence}=saved.research;
+  if(saved.learning)detail.append(paragraph('muted','Автокалибровка для '+f.a+' · Лайв '+pct(saved.learning.base.primary)+' → '+pct(saved.probabilityA)+' · Контролька '+pct(saved.learning.base.control)+' → '+pct(saved.control.probabilityA)));
   if(saved.adjustment){
    const shift=(p,q)=>((p-q)*100).toFixed(1)+' п. п.';
-   detail.append(paragraph('muted','Поправка для '+f.a+' на силу соперников за последние 10 серий. Лайв '+shift(saved.probabilityA,saved.adjustment.primary)+' · Контролька '+shift(saved.control.probabilityA,saved.adjustment.control)));
+   detail.append(paragraph('muted','Поправка для '+f.a+' на силу соперников за последние 10 серий. Лайв '+shift(saved.learning?.base.primary??saved.probabilityA,saved.adjustment.primary)+' · Контролька '+shift(saved.learning?.base.control??saved.control.probabilityA,saved.adjustment.control)));
   }
   const evidenceGrid=el('div','comp-grid');
   if(Math.min(evidence.seriesA,evidence.seriesB)<20)detail.append(paragraph('muted','У одной из команд в архиве меньше 20 серий. Объём истории указан ниже.'));
@@ -619,7 +626,8 @@ async function loadSnapshots(manual){
  if(matchesResult.status==='fulfilled'&&matchesResult.value?.schemaVersion===1&&Array.isArray(matchesResult.value.matches))
   matches=matchesResult.value.matches.filter(m=>m&&m.id&&m.a&&m.b&&(m.winner===m.a||m.winner===m.b)&&Number.isFinite(Date.parse(m.date))).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
  if(reportResult.status==='fulfilled'&&reportResult.value?.games)report=reportResult.value;
- if(mapResult.status==='fulfilled'&&mapResult.value?.schemaVersion===1)mapInsights=mapResult.value;
+ if(fixtureStatus?.mapInsights)mapInsights=fixtureStatus.mapInsights;
+ else if(mapResult.status==='fulfilled'&&mapResult.value?.schemaVersion===1)mapInsights=mapResult.value;
  if(nextJournal!==previousJournal){
   journal=nextJournal;
   published.clear();
@@ -863,6 +871,20 @@ function renderDaily(root){
  format.onchange=()=>{filters.reviewFormat=format.value;renderWorkspace()};
  const reload=el('button','tab','Обновить');reload.type='button';reload.onclick=()=>load({manual:true});
  const controls=el('div','tabs');controls.append(chooser,period,format,reload);root.append(controls);
+ const audit=fixtureStatus?.learning;
+ if(audit?.models){
+  const panel=el('details'),cards=el('div','comp-grid');
+  panel.append(el('summary','','Автокалибровка · '+audit.available+' матчей'),
+   paragraph('muted','На '+dateLong(audit.cutoff)+' МСК за последние 180 дней. Только текущая версия. Период итогов на расчёт не влияет.'));
+  for(const [key,name] of [['primary','Лайв'],['control','Контролька']]){
+   const m=audit.models[key];
+   cards.append(compBox(name,m.enabled?'Поправка включена':m.reason==='sample'?'Копим результаты':'Поправка отклонена',
+    m.before?'Ошибка Брайера '+m.before.brier.toFixed(4)+' → '+m.after.brier.toFixed(4)+' · попадания '+m.before.correct+' → '+m.after.correct+' из '+audit.test:
+    'Обучение '+audit.train+' из 150 · проверка '+audit.test+' из 80'));
+  }
+  panel.append(cards,paragraph('muted','Чем меньше ошибка Брайера, тем точнее проценты. Для включения поправки должны улучшиться обе метрики ошибки без потери попаданий. Минимум пять дней проверки.'));
+  root.append(panel);
+ }
  const recordedRows=dailyRows({day:chooser.value,from:reviewPeriod(chooser.value,Number(period.value)),
   fixtures,journal,matches:scheduleResults,now:Date.now()}).filter(({forecast})=>forecast?.game==='cs2'&&
    forecast.probabilityBasis!=='map'&&(format.value==='all'||forecast.format===format.value));
@@ -888,7 +910,7 @@ function renderDaily(root){
    const scores=[0,1].map(after=>{
     let hits=0,brier=0;
     for(const {forecast:f,winner} of changed){
-     const p=after?(key==='primary'?f.probabilityA:f.control.probabilityA):f.adjustment[key];
+     const p=after?(f.learning?.base[key]??(key==='primary'?f.probabilityA:f.control.probabilityA)):f.adjustment[key];
      const actual=Number(winner===f.a);
      hits+=Number(p!==.5&&Number(p>.5)===actual);
      brier+=(p-actual)**2;

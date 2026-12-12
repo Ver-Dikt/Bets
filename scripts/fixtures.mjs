@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Public GitHub Pages data collector. This is a periodically refreshed snapshot,
 // NOT a streaming live API. Sources are unofficial and may fail/rate-limit.
+import {execFileSync} from 'node:child_process';
+import {learnFromJournal} from '../src/cs2-learning.mjs';
 import {dustFeed,dustEvidence,exchangeFeed,attachExchange} from '../src/cs2-feeds.mjs';
 import {collectRecentCsDays,fetchJson,sleep} from '../src/collect.mjs';
 import {identifyScheduledCs2Teams} from '../src/schedule-identities.mjs';
@@ -150,7 +152,13 @@ async function atomicWrite(file,data){
 const identified=identifyScheduledCs2Teams(mergeFixtures(pricedFixtures).slice(0,300),archive.matches,fetchedAt);
 const [rostered,extra]=await Promise.all([enrichRosters(identified,archive.matches,previous?.fixtures??[],fetchedAt),
  dustEvidence(dust,identified,tracked,previous,Date.now())]);
-const fixtures=rostered.map((f,i)=>extra.fixtures[i]?.scouting?{...f,scouting:extra.fixtures[i].scouting}:f);
+const fixtures=rostered.map((f,i)=>{
+ const scouting=extra.fixtures[i]?.scouting;
+ if(!scouting)return f;
+ const format=scouting.veto?'Bo'+(1+scouting.veto.filter(v=>v.action==='picked').length):null;
+ if(format&&f.format&&format.toLowerCase()!==f.format.toLowerCase())return {...f,scouting:{...scouting,veto:undefined}};
+ return {...f,format:f.format??format,scouting};
+});
 status['dust-results']={ok:dust.resultsOK,source:'Dust2.us · карты',results:extra.reviewed.length,checkedAt:fetchedAt};
 status['dust-lineups']={ok:dust.scheduleOK,source:'Dust2.us · составы',fixtures:fixtures.filter(f=>f.scouting).length,checkedAt:fetchedAt};
 for(const id of ['apiSport','oddslink']){
@@ -172,7 +180,15 @@ const optionalJson=async file=>JSON.parse(await readFile(file,'utf8').catch(erro
  if(error.code==='ENOENT')return '{}';
  throw error;
 }));
-const mapInsights=await optionalJson('data/public/map-insights.json');
+let mapInsights={insights:{}};
+try{
+ mapInsights=JSON.parse(execFileSync('python3',['scripts/map-insights.py','--stdin'],{
+  input:JSON.stringify({fixtures}),encoding:'utf8',timeout:20000,maxBuffer:8388608}));
+ status['map-analysis']={ok:true,series:Object.values(mapInsights.insights).filter(i=>Number.isFinite(i.seriesProbabilityA)).length};
+}catch{
+ status['map-analysis']={ok:false,error:'Не удалось пересчитать карты'};
+}
+snapshot.mapInsights=mapInsights;
 const report=await optionalJson('data/private/report.json');
 const research=await optionalJson('data/private/research-models.json');
 const maps=await optionalJson('data/private/maps.json');
@@ -257,7 +273,8 @@ status['agenda-results']={ok:bulk.ok||specific.results.length>0,source:'Esport A
  results:specific.results.length+bulk.results.length,available:agendaCompleted.length,failures:specific.failures,notFound:specific.notFound,
  lastSuccessAt:bulk.results.length||specific.results.length?forecastAt:priorAgenda?.lastSuccessAt??null};
 const comparisons=projectResearch(research.schemaVersion?{...research,games:{cs2:research.games?.cs2}}:null,history,maps.matches??[],fixtures,Date.parse(forecastAt));
-const updated=updateJournal(before,fixtures,history,finished,forecastAt,mapInsights.insights,report.games,comparisons,reviewed);
+snapshot.learning=learnFromJournal(before.events,research.version,Date.parse(forecastAt));
+const updated=updateJournal(before,fixtures,history,finished,forecastAt,mapInsights.insights,report.games,comparisons,reviewed,snapshot.learning);
 if(updated.events.length!==before.events.length){
  await mkdir(dirname(journalPath),{recursive:true});
  await atomicWrite(journalPath,updated);

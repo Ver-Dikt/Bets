@@ -34,11 +34,26 @@ class ActualImportedModelTest(unittest.TestCase):
                  'format':'bo3','date':'2026-11-24T12:00:00Z'}
         past=[record(i,'2026-11-10T10:00:00Z') for i in range(12)]
         future=[record(i+100,'2026-12-01T10:00:00Z') for i in range(35)]
+        self.assertNotIn('seriesProbabilityA',module.build_insight(fixture,past))
+        pool=['Mirage','Ancient','Cache','Anubis','Dust2','Inferno','Nuke']
+        past=[dict(record(i,'2026-11-10T10:00:00Z'),map=pool[i%7]) for i in range(84)]
         a=module.build_insight(fixture,past)
         b=module.build_insight(fixture,past+future)
         self.assertEqual(a['status'],'map-analysis')
         self.assertAlmostEqual(a['seriesProbabilityA'],b['seriesProbabilityA'])
-        self.assertEqual(a['teamAMaps'],12)
+        self.assertEqual(a['teamAMaps'],84)
+        for size in (1,3,5):
+            f=dict(fixture,format='Bo'+str(size))
+            left=module.build_insight(f,past+past)
+            right=module.build_insight(dict(f,providerIds=['20','10']),past)
+            self.assertAlmostEqual(left['seriesProbabilityA']+right['seriesProbabilityA'],1.)
+            self.assertEqual([len(set(x)) for x in left['scenarios']],[size,size])
+        veto=[dict(map=m,action='leftover' if i==6 else 'picked' if i in (2,3) else 'banned',
+                   side=None if i==6 else i%2) for i,m in enumerate(pool)]
+        fixture['scouting']=dict(veto=veto,observedAt='2026-11-24T11:50:00Z')
+        self.assertEqual(module.build_insight(fixture,past)['scenarios'],[['Cache','Anubis','Nuke']])
+        fixture['scouting']['observedAt']=fixture['date']
+        self.assertFalse(module.build_insight(fixture,past)['confirmedVeto'])
 
 if __name__=='__main__':
     unittest.main()
