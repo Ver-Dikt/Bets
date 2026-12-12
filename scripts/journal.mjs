@@ -4,6 +4,7 @@ import {reconcilePaper,verifiedMapCount} from '../src/settlement.mjs';
 import {matchCsResults} from '../src/cs-results.mjs';
 import {matchDotaResults} from '../src/dota-series.mjs';
 import {seriesChance,seriesUpdate,forecastTotal} from '../src/live.mjs';
+import {marketSnapshotWindow} from '../src/daily.mjs';
 import {appendJournal, verifyJournal} from './journal-integrity.mjs';
 
 export function updateJournal(before, fixtures, history, series, recordedAt, maps={},report={},research=new Map(),reviewed=[]) {
@@ -33,7 +34,11 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
     const updatedPrice=priced&&(!previous?.oddsObservedAt||bookmaker!==previous.oddsSource||
       (observed>Date.parse(previous.oddsObservedAt)&&(observed-Date.parse(previous.oddsObservedAt)>=45*60000||
        quote.odds.some((price,i)=>price!==previous.odds?.[i]))));
-    if(sameInputs&&sameVersion&&!updatedPrice&&time-Date.parse(previous.createdAt)<6*3600000)continue;
+    const {start:marketStart,end:marketEnd}=marketSnapshotWindow(fixture.date);
+    const previousMarketSnapshot=sameInputs&&sameVersion&&Date.parse(previous?.oddsObservedAt)>=marketStart&&
+      Date.parse(previous?.createdAt)<=marketEnd;
+    const recordMarketSnapshot=fixture.game==='cs2'&&priced&&observed>=marketStart&&time<=marketEnd&&!previousMarketSnapshot;
+    if(sameInputs&&sameVersion&&!updatedPrice&&!recordMarketSnapshot&&time-Date.parse(previous.createdAt)<6*3600000)continue;
     const forecast=analyzeFixture(fixture,history,'','',time,maps[fixture.id],report[fixture.game]?.calibration);
     if(forecast.status!=='ok'||forecast.probabilityBasis==='map'){
       if(!gaps.has(fixture.id)){
@@ -59,7 +64,7 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
       map:forecast.mapContribution,roster:forecast.rosterContribution},reasons:forecast.reasons,calibrationDelta:forecast.calibrationDelta,
       odds:quote?.odds??null,oddsObservedAt:quote?.observedAt,oddsSource:priced?bookmaker:undefined,
       oddsProvider:quote?.provider};
-    if(sameInputs&&sameVersion&&!updatedPrice&&previous.model===record.model&&Math.abs(previous.probabilityA-pa)<.01)continue;
+    if(sameInputs&&sameVersion&&!updatedPrice&&!recordMarketSnapshot&&previous.model===record.model&&Math.abs(previous.probabilityA-pa)<.01)continue;
     const candidateTotal=challenger?.total;
     const over=candidateTotal?.approved?candidateTotal.probabilities[candidateTotal.selected]:null;
     const total=Number.isFinite(over)?{line:candidateTotal.line,over,under:1-over,model:candidateTotal.selected,validated:true}
