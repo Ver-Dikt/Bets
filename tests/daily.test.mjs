@@ -395,3 +395,21 @@ test('same-day duplicate from OddsLink and Agenda is counted once after both lea
  const settled={type:'settlement',forecastId:'b',fixtureId:b.fixtureId,result:1};
  assert.deepEqual(dailyRows({...input,journal:[...input.journal,settled]}).map(row=>row.event.id),[b.fixtureId]);
 });
+
+test('fixed-hour market comparison keeps contemporaneous prices, groups disagreements and deduplicates results',()=>{
+ const old={id:'early',fixtureId:'fixture-a',game:'cs2',a:'A',b:'DENDELE CS',pick:'A',
+  probability:.7,probabilityA:.7,control:{probabilityA:.4},model:'lightGBM@v1',
+  research:{approved:true,selected:'lightGBM',version:'v1'},odds:[3,1.5],oddsSource:'PARI',
+  oddsObservedAt:'2026-12-02T08:30:00Z',createdAt:'2026-12-02T08:40:00Z',kickoff:'2026-12-02T10:00:00Z'};
+ const fresh={...old,id:'late',odds:[1.5,3],oddsObservedAt:'2026-12-02T09:10:00Z',createdAt:'2026-12-02T09:30:00Z'};
+ const another={...old,id:'alias',fixtureId:'fixture-b',oddsObservedAt:'2026-12-02T08:10:00Z',createdAt:'2026-12-02T08:20:00Z'};
+ const rows=[fresh,another].map(forecast=>({forecast,winner:'A',actual:1,resultId:'verified'}));
+ const events=[old,fresh,another].map(record=>({type:'forecast',record}));
+ const result=compareCs2Market(rows,events,{fixedHour:true,team:'DENDELE'});
+ assert.equal(result.matches,1);
+ assert.equal(result.groups.disagree.matches,1);
+ assert.equal(result.totals.primary.correct,1);
+ assert.equal(result.totals.market.correct,0);
+ assert.equal(compareCs2Market(rows,events,{fixedHour:true,team:'Unknown'}).matches,0);
+ assert.equal(compareCs2Market(rows.slice(0,1),[events[1]],{fixedHour:true}).matches,0);
+});
