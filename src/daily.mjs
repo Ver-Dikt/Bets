@@ -108,7 +108,7 @@ export function dailyRows({day,from=day,fixtures,journal,matches,brief,mus={},no
   rows.push({event,forecast,price,winner,actual,musPick,total,technical,
    totalSaved:Boolean(forecast?.total),totalActual:total&&actualMaps!==null?actualMaps>total.line:null,
    upcoming:Date.parse(forecast?.kickoff??event.date)>now,
-   error:technical?null:settlement?.error, actualMaps, source:technicalResult?.source??settlement?.source??archive?.resolvedFrom, localMus:Object.hasOwn(mus,event.id)});
+   error:technical?null:settlement?.error, resultId:settlement?.verifiedMatchId??archive?.verifiedMatchId, actualMaps, source:technicalResult?.source??settlement?.source??archive?.resolvedFrom, localMus:Object.hasOwn(mus,event.id)});
  }
  const activeIds=new Set(fixtures.map(row=>row.id));
  const duplicates=new Set();
@@ -411,7 +411,12 @@ export function compareCs2Live(rows,journal){
  return stats;
 }
 
-export function compareCs2Market(rows,journal=[]){
+export function marketSnapshotWindow(kickoff){
+ const end=Date.parse(kickoff)-60*60000;
+ return {start:end-60*60000,end};
+}
+
+export function compareCs2Market(rows,journal=[],{fixedHour=false,team=null}={}){
  const quotes=new Map();
  const key=p=>JSON.stringify([p.fixtureId,p.game,p.a,p.b,p.format,p.kickoff]);
  const usable=p=>forecastPrice(p)&&p.odds?.length===2&&p.odds.every(odd=>Number.isFinite(odd)&&odd>1);
@@ -422,33 +427,60 @@ export function compareCs2Market(rows,journal=[]){
   candidates.push(record);
   quotes.set(match,candidates);
  }
- const totals=Object.fromEntries(['primary','control','market'].map(name=>[name,{correct:0,decided:0,brier:0}]));
- let matches=0,recovered=0;
- for(const {forecast,winner} of verifiedForecastRows(rows,'cs2')){
-  const pair=compareCs2Forecast(forecast);
-  if(!pair)continue;
-  let quote=usable(forecast)?forecast:null;
-  if(!quote){
-   for(const candidate of quotes.get(key(forecast))??[]){
+ const blank=()=>Object.fromEntries(['primary','control','market'].map(name=>[name,{correct:0,decided:0,brier:0}]));
+ const totals=blank();
+ const groups=Object.fromEntries(['agree','disagree','even'].map(name=>[name,{matches:0,totals:blank()}]));
+ const samples=new Map();
+ for(const {forecast,winner,resultId} of verifiedForecastRows(rows,'cs2')){
+  if(!compareCs2Forecast(forecast))continue;
+  const teams=[forecast.a,forecast.b].map(name=>teamKey('cs2',name));
+  if(team&&!teams.includes(teamKey('cs2',team)))continue;
+  const earlier=quotes.get(key(forecast))??[];
+  let snapshot=forecast, quote=usable(forecast)?forecast:null;
+  if(fixedHour){
+   const {start,end}=marketSnapshotWindow(forecast.kickoff);
+   const candidates=quote?[...earlier,quote]:earlier;
+   quote=candidates.filter(record=>record.model===forecast.model&&compareCs2Forecast(record)&&
+    Date.parse(record.oddsObservedAt)>=start&&Date.parse(record.createdAt)<=end)
+    .sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt))[0];
+   snapshot=quote;
+  }else if(!quote){
+   for(const candidate of earlier){
     if(Date.parse(candidate.createdAt)>Date.parse(forecast.createdAt))continue;
     if(!quote||Date.parse(candidate.oddsObservedAt)>Date.parse(quote.oddsObservedAt))quote=candidate;
    }
   }
   if(!quote)continue;
+  const time=Date.parse(snapshot.createdAt);
+  const identity=resultId??JSON.stringify([Date.parse(forecast.kickoff),teams.sort(),forecast.format]);
+  if(samples.has(identity)&&samples.get(identity).time>=time)continue;
   const [a,b]=quote.odds;
-  recovered+=Number(quote!==forecast);
-  const actual=Number(winner===forecast.a);
-  const probabilities={primary:forecast.probabilityA,control:forecast.control.probabilityA,market:(1/a)/(1/a+1/b)};
-  matches++;
+  samples.set(identity,{time,recovered:!fixedHour&&quote!==forecast,
+   actual:Number(winner===snapshot.a),kickoff:forecast.kickoff,
+   probabilities:{primary:snapshot.probabilityA,control:snapshot.control.probabilityA,market:(1/a)/(1/a+1/b)}});
+ }
+ function add(stats,probabilities,actual){
   for(const [name,p] of Object.entries(probabilities)){
-   const stat=totals[name];
+   const stat=stats[name];
    stat.decided+=Number(p!==.5);
    stat.correct+=Number(p!==.5&&Number(p>.5)===actual);
    stat.brier+=(p-actual)**2;
   }
  }
- if(matches)for(const stat of Object.values(totals))stat.brier/=matches;
- return {matches,recovered,totals};
+ let recovered=0;
+ for(const {probabilities,actual,recovered:earlier} of samples.values()){
+  recovered+=Number(earlier);
+  const {primary,market}=probabilities;
+  const group=groups[primary===.5||market===.5?'even':(primary>.5)===(market>.5)?'agree':'disagree'];
+  group.matches++;
+  add(group.totals,probabilities,actual);
+  add(totals,probabilities,actual);
+ }
+ const matches=samples.size;
+ for(const group of [{matches,totals},...Object.values(groups)]){
+  if(group.matches)for(const stat of Object.values(group.totals))stat.brier/=group.matches;
+ }
+ return {matches,recovered,totals,groups};
 }
 
 export const cs2ConfidenceThreshold=.70;

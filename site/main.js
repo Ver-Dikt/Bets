@@ -911,20 +911,49 @@ function renderDaily(root){
  }
  root.append(liveSection);
  renderPaperLiveResults(root,chooser.value);
- const marketComparison=compareCs2Market(currentModelRows,journal);
  const marketSection=el('details');
  marketSection.append(el('summary','','CS2 · Лайт, Контролька и рынок'));
- if(marketComparison.matches){
-  const grid=el('div','comp-grid');
-  for(const [key,label] of [['primary','Лайт'],['control','Контролька'],['market','Рынок']]){
-   const {correct,decided,brier}=marketComparison.totals[key];
-   grid.append(compBox(label,correct+' / '+decided,'Попадания · Brier '+brier.toFixed(3)));
+ const marketControls=el('div','comp-grid'), marketBody=el('div');
+ const makeFilter=(title,choices)=>{
+  const label=el('label','',title),select=el('select');
+  for(const [value,name] of choices){const option=el('option','',name);option.value=value;select.append(option)}
+  label.append(select);marketControls.append(label);return select;
+ };
+ const horizon=makeFilter('Момент сравнения',[['hour','За час до матча'],['last','Последние предматчевые оценки']]);
+ const teams=new Map();
+ for(const {forecast} of currentModelRows){
+  for(const name of [forecast.a,forecast.b])teams.set(name.toLowerCase(),name);
+ }
+ const team=makeFilter('Команда',[['','Все команды'],...[...teams.values()].sort().map(name=>[name,name])]);
+ const renderMarket=()=>{
+  const fixedHour=horizon.value==='hour';
+  const comparison=compareCs2Market(currentModelRows,journal,{fixedHour,team:team.value||null});
+  marketBody.replaceChildren();
+  if(!comparison.matches){
+   marketBody.append(paragraph('muted','За этот период нет серий с обеими оценками и проверенной линией для выбранных условий.'));
+   return;
   }
-  const recovered=marketComparison.recovered;
-  marketSection.append(grid,paragraph('muted','Общая выборка · '+marketComparison.matches+' из '+currentModelRows.length+' завершённых серий текущей модели. '+
-   (recovered?'С более ранней линией из журнала: '+recovered+'. ':'')+
-   'Вероятности рынка нормализованы без маржи. При 50% фаворита нет. Меньше Brier — лучше.'));
- }else marketSection.append(paragraph('muted','За этот период нет завершённых серий с обеими оценками и проверенной предматчевой линией.'));
+  const statGrid=el('div','comp-grid');
+  for(const [key,label] of [['primary','Лайт'],['control','Контролька'],['market','Рынок']]){
+   const {correct,decided,brier}=comparison.totals[key];
+   statGrid.append(compBox(label,correct+' / '+decided,'Попадания · Brier '+brier.toFixed(3)));
+  }
+  marketBody.append(statGrid,paragraph('muted','Общая выборка · '+comparison.matches+' серий. '+
+   (fixedHour?'Последняя пара «прогноз и линия» за 60–120 минут до матча. ':
+    'Более ранняя линия использована в '+comparison.recovered+' сериях. ')+
+   'Вероятности рынка нормализованы без маржи. Меньше Brier — лучше.'));
+  const groups=el('div','comp-grid');
+  for(const [key,label] of [['agree','Лайт согласен с рынком'],['disagree','Лайт расходится с рынком'],['even','Равные шансы у одной из сторон сравнения']]){
+   const {matches,totals}=comparison.groups[key];
+   if(matches)groups.append(compBox(label,matches+' серий',
+    'Лайт '+totals.primary.correct+'/'+totals.primary.decided+' · рынок '+totals.market.correct+'/'+totals.market.decided+
+    ' · Brier '+totals.primary.brier.toFixed(3)+' / '+totals.market.brier.toFixed(3)));
+  }
+  marketBody.append(groups);
+ };
+ horizon.onchange=team.onchange=renderMarket;
+ marketSection.append(marketControls,marketBody);
+ renderMarket();
  root.append(marketSection);
  const coverage=cs2CoverageResults(currentModelRows);
  if(coverage.matches){
