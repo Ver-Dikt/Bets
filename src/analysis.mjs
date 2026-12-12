@@ -71,7 +71,8 @@ export function analyzeFixture(fixture,archive,oddsA='',oddsB='',now=Date.now(),
    mapInsight.teamIds?.map(String).join(':')===ids.map(String).join(':')&&
    Number.isFinite(Date.parse(mapInsight.availableAt))&&Date.parse(mapInsight.availableAt)<now&&
    Number.isFinite(mapValue)&&mapValue>0&&mapValue<1;
- if(hasMap){
+ const mapWeight=mapInsight?.model==='Map Elo v2'?0:.2;
+ if(hasMap&&mapWeight){
    probabilityA=.8*historical+.2*mapValue;
    version+=' + map-elo-v1';
  }
@@ -99,8 +100,8 @@ export function analyzeFixture(fixture,archive,oddsA='',oddsB='',now=Date.now(),
  const confidence=Math.min(teamA.count,teamB.count)<20?'низкая':Math.min(teamA.count,teamB.count)<50?'ограниченная':'исследовательская';
  return {status:'ok',comparisons,result,prices,picked,confidence,reasons,probabilityBasis,
    calibrationDelta:useCalibration?historical-rawProbability:null,
-   rosterContribution:roster?{...roster,weight:.1}:null,mapContribution:hasMap?{probabilityA:mapValue,weight:.2}:null,calibrated:useCalibration,
+   rosterContribution:roster?{...roster,weight:.1}:null,mapContribution:hasMap?{probabilityA:mapValue,weight:mapWeight}:null,calibrated:useCalibration,
    note:probabilityBasis==='series-projected'?'Оценка серии из модели карт при допущении независимости карт. Проверка выполнена на уровне отдельных карт.':
-     hasMap?'Исследовательская оценка с вкладом карты и симуляции veto. Комбинация требует отдельной проверки.':
+     hasMap&&mapWeight?'Исследовательская оценка с вкладом карты и симуляции veto. Комбинация требует отдельной проверки.':
      useCalibration?'Вероятность откалибрована на отдельном временном интервале.':'Исследовательская оценка. Используется исходная модель без поправки калибровки.'};
 }

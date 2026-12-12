@@ -45,6 +45,24 @@ export function dustList(body,results,at){
  return rows;
 }
 
+export function dustVeto(body,names,format){
+ const chunks=body.split('class="map-container-map-name">').slice(1);
+ if(chunks.length!==7)return;
+ const veto=[];
+ for(const chunk of chunks){
+  const map=decode(chunk.split('<')[0]);
+  const action=/class="map-container-type">(BANNED|PICKED|LEFTOVER)</.exec(chunk)?.[1].toLowerCase();
+  if(!/^[a-zA-Z0-9 ]{2,24}$/.test(map)||!action||veto.some(x=>x.map.toLowerCase()===map.toLowerCase()))return;
+  const logo=/class="map-container-team-logo-container"><img alt="([^"]+)"/.exec(chunk);
+  const side=action==='leftover'?null:logo?names.findIndex(n=>teamKey('cs2',n)===teamKey('cs2',decode(logo[1]))):-1;
+  if(side===-1)return;
+  veto.push({map,action,side});
+ }
+ const picks=veto.filter(x=>x.action==='picked').length;
+ if(![0,2,4].includes(picks)||format&&format.toLowerCase()!=='bo'+(picks+1)||veto[6].action!=='leftover')return;
+ if([0,1].every(i=>veto.filter(v=>v.side===i).length===3&&veto.filter(v=>v.side===i&&v.action==='picked').length===picks/2))return veto;
+}
+
 export function dustDetail(body,row){
  const sides=body.split('class="lineup-team-name text-ellipsis">').slice(1);
  if(sides.length!==2||/walkover|forfeit|default win/i.test(body))return null;
@@ -52,9 +70,10 @@ export function dustDetail(body,row){
  if(!names.every((n,i)=>teamKey('cs2',n)===teamKey('cs2',[row.a,row.b][i])))return null;
  const players=sides.map(s=>[...s.matchAll(/class="lineup-player-nickname text-ellipsis">(?:<img [^>]+>)?\s*([^<]+)<\/div>/g)].map(m=>decode(m[1])));
  if(players.some(p=>p.length!==5)||new Set(players.flat().map(n=>n.toLowerCase())).size!==10)return null;
+ const veto=dustVeto(body,names,row.format);
  if(row.status==='upcoming'){
   const time=/class="match-page-header-time"><span [^>]*data-date="(\d+)"/.exec(body);
-  return Number(time?.[1])===Date.parse(row.date)?{players}:null;
+  return Number(time?.[1])===Date.parse(row.date)?{players,veto}:null;
  }
  const maps=[];
  for(const chunk of body.split('class="map-container-map-name">').slice(1)){
@@ -70,7 +89,7 @@ export function dustDetail(body,row){
   if(metrics.size>=10)break;
   if(!metrics.has(decode(name))&&Number.isFinite(+rating))metrics.set(decode(name),+rating);
  }
- return {players,maps,ratings:players.map(team=>team.map(p=>metrics.get(p)??null))};
+ return {players,maps,veto,ratings:players.map(team=>team.map(p=>metrics.get(p)??null))};
 }
 
 export async function dustFeed(at,request=html){
@@ -85,7 +104,15 @@ export async function dustEvidence(feed,fixtures,tracked,previous,at,request=htm
  const priorities=x=>tracked.some(r=>near(x,{...r,date:r.kickoff}))?0:upcoming.some(f=>[x.a,x.b].some(n=>[f.a,f.b].includes(n)))?1:2;
  const recent=feed.finals.filter(x=>!history.has(x.id)).sort((a,b)=>priorities(a)-priorities(b));
  const details=new Map();
- const tasks=[...upcoming.slice(0,5),...recent.slice(0,5)];
+ const rotate=(rows,count)=>{
+  if(rows.length<=count)return rows;
+  const offset=Math.floor(at/900000)%rows.length;
+  return [...rows.slice(offset),...rows.slice(0,offset)].slice(0,count);
+ };
+ const urgent=upcoming.filter(x=>Date.parse(x.date)>at&&Date.parse(x.date)-at<=hour);
+ const first=rotate(urgent,4);
+ const tasks=[...first,...rotate(upcoming.filter(x=>!first.includes(x)),5-first.length),
+  ...recent.slice(0,2),...rotate(recent.slice(2),3)];
  for(let i=0;i<tasks.length;i+=2){
   await Promise.allSettled(tasks.slice(i,i+2).map(async row=>{
    const data=dustDetail(await request(row.sourceUrl),row);
@@ -135,7 +162,8 @@ export async function dustEvidence(feed,fixtures,tracked,previous,at,request=htm
      return {name,count:scores.length,rating:scores.length?scores.reduce((a,b)=>a+b)/scores.length:null};
     })};
   });
-  return {...f,scouting:{teams,observedAt:detail.observedAt,url:item.sourceUrl}};
+  const veto=detail.veto?.map(v=>sameTeams(item,f)===1||v.side===null?v:{...v,side:1-v.side});
+  return {...f,scouting:{teams,veto,observedAt:detail.observedAt,url:item.sourceUrl}};
  });
  return {fixtures:enriched,reviewed,history:finals};
 }

@@ -1,3 +1,4 @@
+import {applyLearning} from '../src/cs2-learning.mjs';
 import {readFile} from 'node:fs/promises';
 import {analyzeFixture} from '../src/analysis.mjs';
 import {reconcilePaper,verifiedMapCount} from '../src/settlement.mjs';
@@ -11,7 +12,9 @@ export function adjustOpponents(p,gap,weight){
   return 1/(1+Math.exp(-(Math.log(p/(1-p))+weight*gap)));
 }
 
-export function updateJournal(before, fixtures, history, series, recordedAt, maps={},report={},research=new Map(),reviewed=[]) {
+const sameBand=(a,b)=>Math.abs(a-b)<.005&&(a>=.5)===(b>=.5)&&
+ [.55,.70].every(t=>(Math.max(a,1-a)>=t)===(Math.max(b,1-b)>=t));
+export function updateJournal(before, fixtures, history, series, recordedAt, maps={},report={},research=new Map(),reviewed=[],learning=null) {
   verifyJournal(before);
   const time=Date.parse(recordedAt);
   const received=fixture=>time>=Date.parse(fixture.fetchedAt)&&time-Date.parse(fixture.fetchedAt)<5*60000;
@@ -39,9 +42,9 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
       (observed>Date.parse(previous.oddsObservedAt)&&(observed-Date.parse(previous.oddsObservedAt)>=45*60000||
        quote.odds.some((price,i)=>price!==previous.odds?.[i]))));
     const scouting=Date.parse(fixture.scouting?.observedAt)<=time?fixture.scouting:null;
-    const lineupKey=data=>JSON.stringify(data?.teams?.map(t=>t.players.map(p=>[p.name,p.rating]).sort()));
+    const lineupKey=data=>JSON.stringify([data?.teams,data?.veto]);
     const prestart=Date.parse(fixture.date)-time<=45*60000&&Date.parse(fixture.date)-Date.parse(previous?.createdAt)>45*60000;
-    const changedEvidence=prestart||lineupKey(scouting)!==lineupKey(previous?.scouting)||
+    const changedEvidence=previous?.regime!=="maps-v2"||previous?.learning?.cutoff!==((learning&&Object.values(learning.models).some(m=>m.enabled))?learning.cutoff:undefined)||prestart||lineupKey(scouting)!==lineupKey(previous?.scouting)||
       previous?.research?.evidence?.opponentGap!==challenger?.evidence?.opponentGap||
       previous?.evidence?.map?.probabilityA!==(maps[fixture.id]?.seriesProbabilityA??undefined)||
       JSON.stringify(previous?.profileEvidence?.map(r=>r?.players.map(p=>p.metric)))!==JSON.stringify(fixture.rosters?.map(r=>r?.players.map(p=>p.metric)));
@@ -65,7 +68,7 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
     const model=selected?challenger.selected+'@'+challenger.version:control.model;
     const probabilityBasis=selected?'series':forecast.probabilityBasis;
     const pick=pa>=.5?fixture.a:fixture.b;
-    const record={id:fixture.id+'@'+recordedAt,fixtureId:fixture.id,game:fixture.game,
+    let record={regime:"maps-v2",id:fixture.id+'@'+recordedAt,fixtureId:fixture.id,game:fixture.game,
       a:fixture.a,b:fixture.b,pick,probability:Math.max(pa,1-pa),probabilityA:pa,mapProbability:selected?null:control.factorProbability,probabilityBasis,
       rosters,format:fixture.format,tournament:fixture.tournament,kickoff:fixture.date,createdAt:recordedAt,model,actual:null,
       source:fixture.source, providerIds:fixture.providerIds, research:challenger,
@@ -76,13 +79,12 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
       map:forecast.mapContribution,roster:forecast.rosterContribution},reasons:forecast.reasons,calibrationDelta:forecast.calibrationDelta,
       odds:quote?.odds??null,oddsObservedAt:quote?.observedAt,oddsSource:priced?bookmaker:undefined,
       oddsProvider:quote?.provider};
-    if(sameInputs&&sameVersion&&!updatedPrice&&!prestart&&previous.model===record.model&&
+    record=applyLearning(record,learning);
+    if(previous?.regime===record.regime&&previous?.learning?.cutoff===record.learning?.cutoff&&sameInputs&&sameVersion&&!updatedPrice&&!prestart&&previous.model===record.model&&
        previous.adjustment?.version===adjustment?.version&&lineupKey(previous.scouting)===lineupKey(scouting)&&
        JSON.stringify(previous.evidence?.map)===JSON.stringify(record.evidence.map)&&
        JSON.stringify(previous.evidence?.roster)===JSON.stringify(record.evidence.roster)&&
-       Math.abs(previous.probabilityA-pa)<.005&&(!challenger||Math.abs(previous.control?.probabilityA-controlA)<.005)&&
-       (previous.probabilityA>=.5)===(pa>=.5)&&(previous.probability>=.55)===(record.probability>=.55)&&
-       (previous.probability>=.70)===(record.probability>=.70))continue;
+       sameBand(previous.probabilityA,record.probabilityA)&&(!challenger||sameBand(previous.control?.probabilityA,record.control.probabilityA)))continue;
     const candidateTotal=challenger?.total;
     const over=candidateTotal?.approved?candidateTotal.probabilities[candidateTotal.selected]:null;
     const total=Number.isFinite(over)?{line:candidateTotal.line,over,under:1-over,model:candidateTotal.selected,validated:true}
