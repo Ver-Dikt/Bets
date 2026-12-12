@@ -74,7 +74,7 @@ export function dailyRows({day,from=day,fixtures,journal,matches,brief,mus={},no
  for(const event of journal){
   const p=event.record;
   if(event.type==='skip'&&!events.has(event.fixtureId))put(event.fixtureId,{...event,date:event.kickoff});
-  if(event.type==='forecast'&&Date.parse(p?.createdAt)<Date.parse(p?.kickoff)){
+  if(event.type==='forecast'&&p?.probabilityBasis!=='map'&&Date.parse(p?.createdAt)<Date.parse(p?.kickoff)){
    if(Date.parse(forecasts.get(p.fixtureId)?.createdAt)>Date.parse(p.createdAt))continue;
    forecasts.set(p.fixtureId,p);
    put(p.fixtureId,{a:p.a,b:p.b,date:p.kickoff,game:p.game});
@@ -100,7 +100,7 @@ export function dailyRows({day,from=day,fixtures,journal,matches,brief,mus={},no
    ?{a:event.a,b:event.b,odds:event.pari.odds,observedAt:event.pari.observedAt,fresh:true}
    :reference?{a:reference.a,b:reference.b,odds:reference.publicPrice.odds,observedAt:reference.publicPrice.observedAt}
    :event.pari?.odds?{a:event.a,b:event.b,odds:event.pari.odds,observedAt:event.pari.observedAt}
-   :forecast?.odds?{a:forecast.a,b:forecast.b,odds:forecast.odds,observedAt:forecast.createdAt}:null;
+   :forecast?.odds?{a:forecast.a,b:forecast.b,odds:forecast.odds,observedAt:forecast.oddsObservedAt??null}:null;
   const musPick=Object.hasOwn(mus,event.id)?mus[event.id]:recordedMus[event.id];
   const total=forecast&&(forecast.total??forecastTotal(forecast));
   const score=scores.get(forecast?.id);
@@ -423,12 +423,16 @@ export function compareCs2Market(rows,journal=[]){
   quotes.set(match,candidates);
  }
  const totals=Object.fromEntries(['primary','control','market'].map(name=>[name,{correct:0,decided:0,brier:0}]));
+ const splits={};
+ for(const name of ['primary','control']){
+  splits[name]={favorite:{n:0,won:0},underdog:{n:0,won:0},even:0,below:0,examples:[]};
+ }
  let matches=0,recovered=0;
  for(const {forecast,winner} of verifiedForecastRows(rows,'cs2')){
   const pair=compareCs2Forecast(forecast);
   if(!pair)continue;
   let quote=usable(forecast)?forecast:null;
-  if(!quote){
+  if(forecast.fixtureId){
    for(const candidate of quotes.get(key(forecast))??[]){
     if(Date.parse(candidate.createdAt)>Date.parse(forecast.createdAt))continue;
     if(!quote||Date.parse(candidate.oddsObservedAt)>Date.parse(quote.oddsObservedAt))quote=candidate;
@@ -440,6 +444,18 @@ export function compareCs2Market(rows,journal=[]){
   const actual=Number(winner===forecast.a);
   const probabilities={primary:forecast.probabilityA,control:forecast.control.probabilityA,market:(1/a)/(1/a+1/b)};
   matches++;
+  for(const [name,choice] of [['primary',pair.primary],['control',pair.reference]]){
+   const split=splits[name];
+   if(choice.probability<publishedChoiceThreshold){split.below++;continue}
+   if(a===b){split.even++;continue}
+   const favorite=a<b?forecast.a:forecast.b;
+   const against=choice.team!==favorite;
+   const bucket=against?split.underdog:split.favorite;
+   bucket.n++;
+   bucket.won+=Number(choice.team===winner);
+   if(against)split.examples.push({kickoff:forecast.kickoff,team:choice.team,favorite,winner,
+    odds:Math.max(a,b),source:quote.oddsSource,observedAt:quote.oddsObservedAt});
+  }
   for(const [name,p] of Object.entries(probabilities)){
    const stat=totals[name];
    stat.decided+=Number(p!==.5);
@@ -448,7 +464,7 @@ export function compareCs2Market(rows,journal=[]){
   }
  }
  if(matches)for(const stat of Object.values(totals))stat.brier/=matches;
- return {matches,recovered,totals};
+ return {matches,recovered,totals,splits};
 }
 
 export const cs2ConfidenceThreshold=.70;
