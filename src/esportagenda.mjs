@@ -3,6 +3,11 @@ import {auditResult} from './result-sources.mjs';
 const origin='https://www.esportagenda.com';
 const games={cs2:{path:'cs2',sport:'Counter-Strike 2'},dota:{path:'dota-2',sport:'Dota 2'}};
 
+// PGL tournament-specific name. Do not equate unrelated teams outside this Major.
+function majorName(name,tournament,date){
+ return /^the one$/i.test(name)&&/pgl major/i.test(tournament??'')&&date>='2026-11-24'&&date<'2026-12-14'?'1win':name;
+}
+
 export function parseAgenda(html,game,fetchedAt){
  const {sport}=games[game];
  const graphs=[];
@@ -23,17 +28,27 @@ export function parseAgenda(html,game,fetchedAt){
      row.eventStatus!=='https://schema.org/EventScheduled'||!Number.isFinite(date)||
      typeof row.startDate!=='string'||!row.startDate.includes('T')||date<=Date.parse(fetchedAt)||
      !Array.isArray(teams)||teams.length!==2||teams.some(team=>typeof team?.name!=='string'||!team.name.trim())||
-     teams[0].name===teams[1].name)return [];
-  return [{id:'agenda-'+game+'-'+match[1],game,a:teams[0].name,b:teams[1].name,
+     teams.some(t=>/^(tbd|tba|unknown|winner|loser)\b/i.test(t.name.trim()))||teams[0].name===teams[1].name)return [];
+  return [{id:'agenda-'+game+'-'+match[1],game,a:majorName(teams[0].name,row.organizer?.name,row.startDate),b:majorName(teams[1].name,row.organizer?.name,row.startDate),
    date:new Date(date).toISOString(),status:'upcoming',tournament:row.organizer?.name??null,
    format:formats.get(match[1])??null,score:null,providerIds:null,source:'Esport Agenda',sourceUrl:row.url,fetchedAt}];
  });
 }
 
 export async function agendaFixtures(game,fetchedAt){
- const response=await fetch(origin+'/'+games[game].path+'/schedule-today',{signal:AbortSignal.timeout(12000)});
- if(!response.ok)throw Error('Esport Agenda HTTP '+response.status);
- return parseAgenda(await response.text(),game,fetchedAt);
+ const pages=await Promise.allSettled((game==='cs2'?['','/schedule-today']:['/schedule-today']).map(async path=>{
+  const response=await fetch(origin+'/'+games[game].path+path,{signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error('Esport Agenda HTTP '+response.status);
+  return parseAgenda(await response.text(),game,fetchedAt);
+ }));
+ if(pages.every(p=>p.status==='rejected'))throw pages[0].reason;
+ const rows=new Map();
+ for(const page of pages)for(const row of page.value??[]){
+  const old=rows.get(row.id);
+  if(!row.format&&old?.a===row.a&&old.b===row.b&&old.date===row.date)row.format=old.format;
+  rows.set(row.id,row);
+ }
+ return [...rows.values()];
 }
 
 function agendaPageMatches(html){
@@ -68,8 +83,9 @@ function verifiedAgendaMatch(m,at){
  if(aWins!==m.score1||bWins!==m.score2||aWins+bWins!==m.gameWinners.length||
     (winnerIsA?aWins:bWins)!==target||(winnerIsA?bWins:aWins)>=target)return null;
  const id='agenda-cs2-'+m.id;
- return {id,discipline:'cs2',kind:'series',format,date:m.date,a:a.name,b:b.name,
-  winner:winnerIsA?a.name:b.name,wins:[aWins,bWins],mapCount:aWins+bWins,tournament:m.tournament,
+ const label=name=>majorName(name,m.tournament,m.date);
+ return {id,discipline:'cs2',kind:'series',format,date:m.date,a:label(a.name),b:label(b.name),
+  winner:label(winnerIsA?a.name:b.name),wins:[aWins,bWins],mapCount:aWins+bWins,tournament:m.tournament,
   resultObservedAt:new Date(at).toISOString(),verifiedReview:true,source:'Esport Agenda · счёт серии',
   sourceUrl:origin+'/match/'+m.id};
 }

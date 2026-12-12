@@ -1,6 +1,6 @@
 const aliases = {
   cs2: new Map([
-    ['teamliquid', 'liquid'], ['bcg', 'bcgame'], ['fazeclan', 'faze'],
+    ['1w','1win'],['1wteam','1win'],['passionuaac','passionacademy'],['teamliquid', 'liquid'], ['bcg', 'bcgame'], ['fazeclan', 'faze'],
     ['donstuesports', 'donstu'], ['misaesports', 'misa'], ['dramaesports', 'drama'],
     ['havugaming', 'havu'], ['kuusamogg', 'kuusamo'], ['dendelecs','dendele'], ['pvision','parivision'],
     ['nip','ninjasinpyjamas'], ['gosh','bcgame'], ['firefluxesports','fireflux'],
@@ -26,7 +26,9 @@ export const teamKey = (game, value) => {
 
 export const sameTeams = (fixture,line) => {
   if (fixture.game !== line.game) return 0;
-  const team = name => teamKey(fixture.game,name);
+  const major=fixture.game==='cs2'&&[fixture,line].some(f=>/pgl major/i.test(f.tournament??'')&&
+    (f.date??f.kickoff)>='2026-11-24'&&(f.date??f.kickoff)<'2026-12-14');
+  const team = name => major&&/^the one$/i.test(name)?'1win':teamKey(fixture.game,name);
   if (team(fixture.a)===team(line.a) && team(fixture.b)===team(line.b)) return 1;
   if (team(fixture.a)===team(line.b) && team(fixture.b)===team(line.a)) return -1;
   return 0;

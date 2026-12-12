@@ -6,6 +6,11 @@ import {matchDotaResults} from '../src/dota-series.mjs';
 import {seriesChance,seriesUpdate,forecastTotal} from '../src/live.mjs';
 import {appendJournal, verifyJournal} from './journal-integrity.mjs';
 
+export function adjustOpponents(p,gap,weight){
+  if(!(p>0&&p<1)||!Number.isFinite(gap))return p;
+  return 1/(1+Math.exp(-(Math.log(p/(1-p))+weight*gap)));
+}
+
 export function updateJournal(before, fixtures, history, series, recordedAt, maps={},report={},research=new Map(),reviewed=[]) {
   verifyJournal(before);
   const time=Date.parse(recordedAt);
@@ -21,7 +26,7 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
     if(fixture.status!=='upcoming'||Date.parse(fixture.date)<=time||!received(fixture))continue;
     const previous=forecasts.get(fixture.id);
     const rosters=fixture.rosters?.map(roster=>roster?.players.map(player=>player.id).sort().join(':'));
-    const sameInputs=previous?.kickoff===fixture.date&&previous.format===fixture.format&&previous.rosters?.join(',')===rosters?.join(',');
+    const sameInputs=previous&&previous.a===fixture.a&&previous.b===fixture.b&&previous.kickoff===fixture.date&&previous.format===fixture.format&&previous.rosters?.join(',')===rosters?.join(',');
     const challenger=research.get(fixture.id);
     const sameVersion=previous?.research?.version===challenger?.version;
     const quote=[fixture.pari,fixture.bookPrice].find(line=>['feed','capture'].includes(line?.mode)&&
@@ -33,7 +38,14 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
     const updatedPrice=priced&&(!previous?.oddsObservedAt||bookmaker!==previous.oddsSource||
       (observed>Date.parse(previous.oddsObservedAt)&&(observed-Date.parse(previous.oddsObservedAt)>=45*60000||
        quote.odds.some((price,i)=>price!==previous.odds?.[i]))));
-    if(sameInputs&&sameVersion&&!updatedPrice&&time-Date.parse(previous.createdAt)<6*3600000)continue;
+    const scouting=Date.parse(fixture.scouting?.observedAt)<=time?fixture.scouting:null;
+    const lineupKey=data=>JSON.stringify(data?.teams?.map(t=>t.players.map(p=>[p.name,p.rating]).sort()));
+    const prestart=Date.parse(fixture.date)-time<=45*60000&&Date.parse(fixture.date)-Date.parse(previous?.createdAt)>45*60000;
+    const changedEvidence=prestart||lineupKey(scouting)!==lineupKey(previous?.scouting)||
+      previous?.research?.evidence?.opponentGap!==challenger?.evidence?.opponentGap||
+      previous?.evidence?.map?.probabilityA!==(maps[fixture.id]?.seriesProbabilityA??undefined)||
+      JSON.stringify(previous?.profileEvidence?.map(r=>r?.players.map(p=>p.metric)))!==JSON.stringify(fixture.rosters?.map(r=>r?.players.map(p=>p.metric)));
+    if(sameInputs&&sameVersion&&!updatedPrice&&!changedEvidence&&time-Date.parse(previous.createdAt)<20*60000)continue;
     const forecast=analyzeFixture(fixture,history,'','',time,maps[fixture.id],report[fixture.game]?.calibration);
     if(forecast.status!=='ok'||forecast.probabilityBasis==='map'){
       if(!gaps.has(fixture.id)){
@@ -45,7 +57,11 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
     }
     const control=forecast.result;
     const selected=challenger?.approved&&Number.isFinite(challenger.probabilities[challenger.selected]);
-    const pa=selected?challenger.probabilities[challenger.selected]:control.pa;
+    const base=selected?challenger.probabilities[challenger.selected]:control.pa;
+    const gap=selected&&fixture.game==='cs2'&&challenger.selected==='lightGBM'?challenger.evidence?.opponentGap:null;
+    const pa=adjustOpponents(base,gap,.15);
+    const controlA=adjustOpponents(control.pa,gap,.65);
+    const adjustment=Number.isFinite(gap)?{version:'opponents-v1',gap,primary:base,control:control.pa}:undefined;
     const model=selected?challenger.selected+'@'+challenger.version:control.model;
     const probabilityBasis=selected?'series':forecast.probabilityBasis;
     const pick=pa>=.5?fixture.a:fixture.b;
@@ -53,13 +69,20 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
       a:fixture.a,b:fixture.b,pick,probability:Math.max(pa,1-pa),probabilityA:pa,mapProbability:selected?null:control.factorProbability,probabilityBasis,
       rosters,format:fixture.format,tournament:fixture.tournament,kickoff:fixture.date,createdAt:recordedAt,model,actual:null,
       source:fixture.source, providerIds:fixture.providerIds, research:challenger,
-      control:challenger?{probabilityA:control.pa,model:control.model}:undefined,
+      control:challenger?{probabilityA:controlA,model:control.model}:undefined,
+      adjustment,scouting:scouting??undefined,
       profileEvidence:fixture.rosters?.map(profile=>profile&&Date.parse(profile.observedAt)<=time?profile:null),
       evidence:{historyA:forecast.comparisons.a.count,historyB:forecast.comparisons.b.count,
       map:forecast.mapContribution,roster:forecast.rosterContribution},reasons:forecast.reasons,calibrationDelta:forecast.calibrationDelta,
       odds:quote?.odds??null,oddsObservedAt:quote?.observedAt,oddsSource:priced?bookmaker:undefined,
       oddsProvider:quote?.provider};
-    if(sameInputs&&sameVersion&&!updatedPrice&&previous.model===record.model&&Math.abs(previous.probabilityA-pa)<.01)continue;
+    if(sameInputs&&sameVersion&&!updatedPrice&&!prestart&&previous.model===record.model&&
+       previous.adjustment?.version===adjustment?.version&&lineupKey(previous.scouting)===lineupKey(scouting)&&
+       JSON.stringify(previous.evidence?.map)===JSON.stringify(record.evidence.map)&&
+       JSON.stringify(previous.evidence?.roster)===JSON.stringify(record.evidence.roster)&&
+       Math.abs(previous.probabilityA-pa)<.005&&(!challenger||Math.abs(previous.control?.probabilityA-controlA)<.005)&&
+       (previous.probabilityA>=.5)===(pa>=.5)&&(previous.probability>=.55)===(record.probability>=.55)&&
+       (previous.probability>=.70)===(record.probability>=.70))continue;
     const candidateTotal=challenger?.total;
     const over=candidateTotal?.approved?candidateTotal.probabilities[candidateTotal.selected]:null;
     const total=Number.isFinite(over)?{line:candidateTotal.line,over,under:1-over,model:candidateTotal.selected,validated:true}
