@@ -44,7 +44,7 @@ def paired_interval(actual, base, candidate, week):
 def model_for(name):
     if name == 'logistic':
         return make_pipeline(StandardScaler(), LogisticRegression(C=.05, max_iter=500, fit_intercept=False))
-    return LGBMClassifier(n_estimators=96, num_leaves=12, learning_rate=.035, reg_lambda=8.,
+    return LGBMClassifier(n_estimators=96, num_leaves=5 if name == "light5" else 12, learning_rate=.035, reg_lambda=8.,
                           min_child_samples=12, random_state=2026, n_jobs=2, verbosity=-1,
                           deterministic=True, force_col_wise=True)
 
@@ -167,7 +167,7 @@ def main():
     pairs.sort(key=lambda pair: (pair[1], pair[0]['id']))
     if len({row['id'] for row, _ in pairs}) != len(pairs):
         raise ValueError('Duplicate CS2 series')
-    models = ('lightGBM', 'light180', 'logistic')
+    models = ('lightGBM', 'light180', 'logistic', 'light5')
     intervals, results, actual, times = [], {}, [], []
     legacy = data['featureNames'].index('legacy')
     for month in range(3, 12):
@@ -182,13 +182,17 @@ def main():
             raise ValueError(f'Insufficient samples in {start:%Y-%m}')
         forecasts = {name: train_model(name, train, calibration, test, calibration_start, trainer) for name in models}
         forecasts['control'] = np.array([row['vector'][legacy] for row in test])
+        # Fit only the confidence scale on the preceding 28 days, preserving the favorite.
+        prior = np.array([row['vector'][legacy] for row in calibration])
+        slope, _ = trainer.calibrate(prior, trainer.labels(calibration, None), True)
+        forecasts['controlCalibrated'] = trainer.expit(slope * trainer.logit(trainer.clip(forecasts['control'])))
         forecasts['light75control25'] = .75 * forecasts['lightGBM'] + .25 * forecasts['control']
         labels = trainer.labels(test, None)
         for name, probabilities in forecasts.items():
             results.setdefault(name, []).extend(probabilities)
         actual.extend(labels)
         times.extend(trainer.epoch(row['date']) for row in test)
-        intervals.append({'month': start.strftime('%Y-%m'), 'train': len(train), 'calibration': len(calibration),
+        intervals.append({'controlSlope': float(slope), 'month': start.strftime('%Y-%m'), 'train': len(train), 'calibration': len(calibration),
                           'test': len(test), 'brier': {name: trainer.metrics(p, labels)['brier'] for name, p in forecasts.items()}})
 
     actual = np.array(actual)

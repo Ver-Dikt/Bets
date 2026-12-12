@@ -395,3 +395,28 @@ test('same-day duplicate from OddsLink and Agenda is counted once after both lea
  const settled={type:'settlement',forecastId:'b',fixtureId:b.fixtureId,result:1};
  assert.deepEqual(dailyRows({...input,journal:[...input.journal,settled]}).map(row=>row.event.id),[b.fixtureId]);
 });
+
+test('market splits use independent 55% thresholds, latest known odds and no technical wins',()=>{
+ const forecast={game:'cs2',fixtureId:'cs-12',a:'A',b:'B',pick:'B',probability:.6,probabilityA:.4,
+  control:{probabilityA:.55},model:'lightGBM@v1',research:{approved:true,selected:'lightGBM',version:'v1'},
+  odds:[3,1.4],oddsSource:'PARI',oddsObservedAt:'2026-12-02T09:00:00Z',
+  createdAt:'2026-12-02T09:30:00Z',kickoff:'2026-12-02T10:00:00Z'};
+ const row={forecast,winner:'B',actual:1};
+ const journal=[{type:'forecast',record:{...forecast,odds:[1.6,2.1],oddsObservedAt:'2026-12-02T09:10:00Z',createdAt:'2026-12-02T09:15:00Z'}}];
+ const {splits,recovered}=compareCs2Market([row,{...row,technical:true},
+  {...row,forecast:{...forecast,fixtureId:'cs-13',odds:[2,2],control:{probabilityA:.54}}}],journal);
+ assert.equal(recovered,1);
+ assert.deepEqual(splits.primary.underdog,{won:1,n:1});
+ assert.equal(splits.primary.examples[0].team,'B');
+ assert.equal(splits.primary.even,1);
+ assert.equal(splits.control.below,1);
+ assert.deepEqual(splits.control.favorite,{won:0,n:1});
+});
+test('later map forecast cannot overwrite a series or change its odds timestamp',()=>{
+ const record={id:'one',fixtureId:'bo3-10',game:'cs2',a:'A',b:'B',pick:'B',probabilityA:.4,odds:[2,2],
+  oddsObservedAt:'2026-12-02T09:00:00Z',createdAt:'2026-12-02T09:30:00Z',kickoff:'2026-12-02T10:00:00Z'};
+ const journal=[{type:'forecast',record},{type:'forecast',record:{...record,id:'two',probabilityBasis:'map',createdAt:'2026-12-02T09:45:00Z'}}];
+ const [row]=dailyRows({fixtures:[],matches:[],journal,day:'2026-12-02',now:Date.parse(record.kickoff)});
+ assert.equal(row.forecast.id,'one');
+ assert.equal(row.price.observedAt,record.oddsObservedAt);
+});
