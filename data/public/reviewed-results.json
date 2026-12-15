@@ -581,5 +581,92 @@
     "observedAt": "2026-12-07T22:16:58.826Z",
     "mapCount": 3,
     "url": "https://www.hltv.org/matches/2400848/forze-reload-vs-basement-boys-cct-2026-europe-series-16"
+  },
+  {
+    "fixtureId": "oddslink-cs2-cs2%3Afireflux-walczaki%3A2026-12-11",
+    "format": "Bo3",
+    "a": "Walczaki",
+    "b": "Fire Flux Esports",
+    "winner": "Fire Flux Esports",
+    "observedAt": "2026-12-15T05:40:00.000Z",
+    "url": "https://www.hltv.org/matches/2401092/walczaki-vs-fire-flux-european-pro-league-series-11",
+    "scheduledAt": "2026-12-11T09:00:00.000Z",
+    "resultKind": "technical"
+  },
+  {
+    "fixtureId": "oddslink-cs2-cs2%3Afireflux-jumboteam%3A2026-12-11",
+    "format": "Bo3",
+    "a": "Fire Flux Esports",
+    "b": "JUMBO",
+    "winner": "JUMBO",
+    "observedAt": "2026-12-15T05:40:00.000Z",
+    "url": "https://www.hltv.org/matches/2401276/fire-flux-vs-jumbo-esea-advanced-season-59-europe",
+    "startedAt": "2026-12-11T15:00:00.000Z",
+    "mapCount": 2
+  },
+  {
+    "fixtureId": "agenda-cs2-1854545",
+    "format": "Bo3",
+    "a": "Fire Flux Esports",
+    "b": "Noir Verse",
+    "winner": "Fire Flux Esports",
+    "observedAt": "2026-12-15T05:40:00.000Z",
+    "url": "https://www.hltv.org/matches/2401095/noir-verse-vs-fire-flux-european-pro-league-series-11",
+    "scheduledAt": "2026-12-13T09:00:00.000Z",
+    "resultKind": "technical"
+  },
+  {
+    "fixtureId": "agenda-cs2-1846630",
+    "format": "Bo3",
+    "a": "ZOTIX",
+    "b": "OLDBOYS PL",
+    "winner": "OLDBOYS PL",
+    "observedAt": "2026-12-15T05:40:00.000Z",
+    "url": "https://www.hltv.org/matches/2401278/zotix-vs-oldboys-pl-esea-advanced-season-59-europe",
+    "startedAt": "2026-12-13T21:00:00.000Z",
+    "mapCount": 2
+  },
+  {
+    "fixtureId": "agenda-cs2-1822935",
+    "format": "Bo5",
+    "a": "regain",
+    "b": "Marsborne",
+    "winner": "Marsborne",
+    "observedAt": "2026-12-15T05:40:00.000Z",
+    "url": "https://www.esportagenda.com/match/1822935",
+    "startedAt": "2026-12-14T01:00:00.000Z"
+  },
+  {
+    "fixtureId": "dust-cs2-2401284",
+    "format": "Bo3",
+    "a": "EMPIRE",
+    "b": "Overtake Sector",
+    "winner": "Overtake Sector",
+    "observedAt": "2026-12-15T05:40:00.000Z",
+    "url": "https://www.dust2.us/matches/2401284/empire-vs-overtake-sector",
+    "startedAt": "2026-12-14T02:00:00.000Z",
+    "mapCount": 2
+  },
+  {
+    "fixtureId": "agenda-cs2-1871176",
+    "format": "Bo3",
+    "a": "Inner Circle Academy",
+    "b": "Noir Verse",
+    "winner": "Inner Circle Academy",
+    "observedAt": "2026-12-15T05:40:00.000Z",
+    "url": "https://www.hltv.org/matches/2401304/noir-verse-vs-inner-circle-academy-esl-challenger-league-season-52-europe-finals",
+    "scheduledAt": "2026-12-14T14:00:00.000Z",
+    "resultKind": "technical"
+  },
+  {
+    "fixtureId": "oddslink-cs2-cs2%3Aredcanidsacademy-underworld%3A2026-12-13",
+    "format": "Bo3",
+    "a": "Red Canids Academy",
+    "b": "Underworld",
+    "winner": "Underworld",
+    "startedAt": "2026-12-13T22:30:00.000Z",
+    "observedAt": "2026-12-15T05:40:00.000Z",
+    "mapCount": 2,
+    "url": "https://eseatracker.ru/en/match/1-663ccb04-70e3-409c-8a4d-24116aadaf83/red-canids-ac-vs-underworld"
   }
 ]

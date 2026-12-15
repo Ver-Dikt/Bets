@@ -241,9 +241,12 @@ const entries=reviewPath
  :JSON.parse(await readFile(resolve('data/public/reviewed-results.json'),'utf8'));
 if(!Array.isArray(entries))throw Error('Invalid manual results manifest');
 if(entries.length){
- const trackedById=new Map(tracked.map(row=>[row.fixtureId,row]));
- const candidates=entries.filter(entry=>trackedById.has(entry.fixtureId));
- reviewed=candidates.map(entry=>auditResult(entry,trackedById.get(entry.fixtureId),Date.parse(forecastAt))).filter(Boolean);
+ // The feed polling window does not apply to explicit, source-verified corrections.
+ const pastForecasts=new Map(before.events.filter(({type,record})=>type==='forecast'&&
+  record.game==='cs2'&&Date.parse(record.createdAt)<Date.parse(record.kickoff))
+  .map(({record})=>[record.fixtureId,record]));
+ const candidates=entries.filter(entry=>pastForecasts.has(entry.fixtureId));
+ reviewed=candidates.map(entry=>auditResult(entry,pastForecasts.get(entry.fixtureId),Date.parse(forecastAt))).filter(Boolean);
  status.reviewed={ok:true,source:'Ручная сверка',checkedAt:forecastAt,results:reviewed.length,rejected:candidates.length-reviewed.length};
 }
 const marketResults=polymarketResults(market.closed.value??[],tracked,Date.parse(forecastAt));
