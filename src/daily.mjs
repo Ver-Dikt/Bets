@@ -5,6 +5,14 @@ import {sameTeams,teamKey} from './team-names.mjs';
 
 const dayFormat=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'});
 export const moscowDay=value=>Number.isFinite(Date.parse(value))?dayFormat.format(new Date(value)):null;
+// Confirmed duplicate fixtures with conflicting or rescheduled provider kickoff times.
+const reviewedAliases=new Map([
+ ['oddslink-cs2-cs2%3Ahypetech-infinite%3A2026-12-11','agenda-cs2-1832158'],
+ ['oddslink-cs2-cs2%3Abigacademy-playingducks%3A2026-12-11','agenda-cs2-1661663'],
+ ['oddslink-cs2-cs2%3Adonstuesports-metizport%3A2026-12-11','agenda-cs2-1832159'],
+ ['oddslink-cs2-cs2%3Ab8academy-oldboyspol%3A2026-12-11','agenda-cs2-1846628'],
+ ['oddslink-cs2-cs2%3Aempire-overtake%3A2026-12-14','dust-cs2-2401284'],
+]);
 const recordedMus={
  'bo3-133418':'PARIVISION',
  'bo3-133421':'Wildcard',
@@ -111,7 +119,14 @@ export function dailyRows({day,from=day,fixtures,journal,matches,brief,mus={},no
    error:technical?null:settlement?.error, actualMaps, source:technicalResult?.source??settlement?.source??archive?.resolvedFrom, localMus:Object.hasOwn(mus,event.id)});
  }
  const activeIds=new Set(fixtures.map(row=>row.id));
+ const byFixture=new Map(rows.map(row=>[row.event.id,row]));
  const duplicates=new Set();
+ for(const [alias,id] of reviewedAliases){
+  const copy=byFixture.get(alias),canonical=byFixture.get(id);
+  if(copy&&canonical&&(canonical.winner||canonical.technical)&&
+     sameTeams(copy.event,canonical.event)&&(!copy.winner||canonical.winner&&
+      teamKey('cs2',copy.winner)===teamKey('cs2',canonical.winner)))duplicates.add(copy);
+ }
  const agenda=rows.filter(row=>row.event.id.startsWith('agenda-cs2-'));
  const oddsLink=rows.filter(row=>row.event.id.startsWith('oddslink-cs2-'));
  for(const odds of oddsLink){

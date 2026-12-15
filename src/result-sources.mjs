@@ -56,21 +56,23 @@ export async function recentDotaResults(records, page=fetchDotaPage, wait=sleep)
 }
 
 const manualHosts={
- 'dust2.us':'Dust2.us',
+ 'dust2.us':'Dust2.us','eseatracker.ru':'ESEA Tracker',
  'esportagenda.com':'Esport Agenda','faceit.com':'FACEIT','blast.tv':'BLAST','hltv.org':'HLTV','cybersport.ru':'Cybersport.ru',
  'escorenews.com':'Escorenews','liquipedia.net':'Liquipedia','bo3.gg':'bo3.gg',
  'opendota.com':'OpenDota','stratz.com':'STRATZ','pari.ru':'PARI','polymarket.com':'Polymarket'
 };
 
 export function auditResult(entry,record,at){
- if(!record||entry.fixtureId!==record.fixtureId||entry.format!==record.format||
+ if(!record||entry.fixtureId!==record.fixtureId||(record.format!=null&&entry.format!==record.format)||
+    !/^Bo[1357]$/.test(entry.format)||
     ![entry.a,entry.b].every(value=>typeof value==='string')||
     !sameTeams(record,{...entry,game:record.game})||![entry.a,entry.b].includes(entry.winner))return null;
  let sourceURL;
  try{sourceURL=new URL(entry.url)}catch{return null}
  const host=sourceURL.hostname.replace(/^www\./,'');
  if(sourceURL.protocol!=='https:'||sourceURL.username||sourceURL.password||!Object.hasOwn(manualHosts,host))return null;
- const start=Date.parse(entry.startedAt),end=Date.parse(entry.finishedAt??entry.observedAt);
+ const scheduledTechnical=entry.resultKind==='technical'&&entry.scheduledAt===record.kickoff;
+ const start=Date.parse(scheduledTechnical?entry.scheduledAt:entry.startedAt),end=Date.parse(entry.finishedAt??entry.observedAt);
  if(!(start>Date.parse(record.createdAt)&&Math.abs(start-Date.parse(record.kickoff))<=2*3600000&&end>start&&end<=at))return null;
  if(entry.resultKind!=null&&entry.resultKind!=='technical')return null;
  const direct=sameTeams(record,{...entry,game:record.game})===1;
