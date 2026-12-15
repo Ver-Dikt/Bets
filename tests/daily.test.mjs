@@ -420,3 +420,25 @@ test('later map forecast cannot overwrite a series or change its odds timestamp'
  assert.equal(row.forecast.id,'one');
  assert.equal(row.price.observedAt,record.oddsObservedAt);
 });
+
+test('price audit recovers an earlier line and pairs only pre-start quotes from the same bookmaker',async()=>{
+ const {comparePublishedCs2Prices}=await import('../src/daily.mjs');
+ const row=(id,kickoff,created,bookmaker='PARI')=>{
+  const a=id+'A',b=id+'B';
+  return {winner:a,forecast:{fixtureId:id,game:'cs2',a,b,pick:a,probability:.7,
+   kickoff:'2026-12-10T'+kickoff+'Z',createdAt:'2026-12-10T'+created+'Z',
+   oddsObservedAt:'2026-12-10T'+created+'Z',odds:[1.4,3],oddsSource:bookmaker,oddsProvider:'OddsLink'}};
+ };
+ const a=row('a','09:00:00','08:00:00');
+ const b=row('b','10:00:00','08:30:00');
+ const late=row('c','11:00:00','10:30:00');
+ const other=row('d','12:00:00','10:45:00','Betway');
+ const missing={...a,forecast:{...a.forecast,odds:null}};
+ const result=comparePublishedCs2Prices([missing,b,late,other],[{type:'forecast',record:a.forecast}]);
+ assert.equal(result.recovered,1);
+ assert.equal(result.model.priced,4);
+ assert.equal(result.favorite.wins,4);
+ assert.equal(result.pairStats.priced,1);
+ assert.equal(result.pairStats.wins,1);
+ assert.ok(Math.abs(result.pairs[0].odds-1.96)<1e-10);
+});

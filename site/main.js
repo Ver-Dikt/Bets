@@ -1,7 +1,7 @@
 import {seriesUpdate} from './live.mjs';
 import {polymarketSeriesURL,refreshPolymarketStatus} from './polymarket-live.mjs';
 import {dailyRows,tally,reviewPeriod,totalTally,errorReview,
- confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,forecastPrice,pricedResults,compareCs2Market,compareCs2Blend,compareCs2Live,
+ confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,forecastPrice,pricedResults,comparePublishedCs2Prices,compareCs2Market,compareCs2Blend,compareCs2Live,
  qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist,newestSchedule,losingStreaks,newerCs2Journal} from './daily.mjs';
 import {analyzeFixture,probabilitySteps} from './analysis.mjs';
 const modelNames={lightGBM:'Лайв',legacy:'Контролька'};
@@ -857,6 +857,32 @@ function renderMarketSplits(root,comparison){
  }
  root.append(panel);
 }
+function renderPublishedPrices(root,audit){
+ const priced=audit.bands.reduce((count,b)=>count+b.priced,0);
+ if(!priced&&!audit.pairs.length)return;
+ const panel=el('details'),grid=el('div','comp-grid');
+ panel.append(el('summary','','Коэффициенты · '+priced+' из '+audit.settled+' сверенных'),
+  paragraph('muted','Основные выборы от 55%. Расчёт по одной условной единице на выбор. Восстановили из более ранних записей того же матча · '+audit.recovered+'.'));
+ for(const band of audit.bands){
+  grid.append(compBox(band.label,pct(band.roi),band.wins+' попаданий из '+band.priced));
+ }
+ if(audit.model.priced){
+  grid.append(compBox('Выбор BETS',pct(audit.model.roi),audit.model.wins+' из '+audit.model.priced),
+   compBox('Фаворит букмекера',pct(audit.favorite.roi),audit.favorite.wins+' из '+audit.favorite.priced+' на тех же матчах'));
+ }
+ panel.append(grid);
+ const test=el('details');
+ test.append(el('summary','','История пар с кэфами 1,30–1,50'),
+  paragraph('muted','Два разных матча одного дня, один букмекер. Оба прогноза должны быть известны до первого старта. Каждый матч используется один раз. Пары с техническим исходом пропускаются. Цены взяты из снимков и могли измениться к моменту первого старта.'));
+ const result=audit.pairStats;
+ test.append(paragraph('muted',result.priced?'Оба прогноза зашли в '+result.wins+' из '+result.priced+' пар · условный ROI '+pct(result.roi):'Пока нет рассчитанных пар.'));
+ for(const {day,legs,odds,actual,technical,bookmaker} of audit.pairs){
+  test.append(paragraph('muted',day+' · '+legs.map(l=>l.team+' '+l.odds.toFixed(2)).join(' + ')+
+   ' · '+bookmaker+' · '+odds.toFixed(2)+' · '+(technical?'технический исход':actual===null?'ждём итог':actual?'зашло':'промах')));
+ }
+ panel.append(test);
+ root.append(panel);
+}
 function renderDaily(root){
  const chooser=el('input');chooser.type='date';chooser.value=filters.reviewDay??dayFmt.format(Date.now());
  chooser.setAttribute('aria-label','Конец периода');
@@ -924,6 +950,7 @@ function renderDaily(root){
  }
  const marketComparison=compareCs2Market(currentModelRows,journal);
  renderMarketSplits(root,marketComparison);
+ renderPublishedPrices(root,comparePublishedCs2Prices(recordedRows,journal));
  const priced=pricedResults(picks);
  const control=forecast=>{
   const ref=compareCs2Forecast(forecast)?.reference;

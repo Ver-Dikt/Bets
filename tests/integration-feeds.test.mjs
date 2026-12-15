@@ -118,6 +118,15 @@ test('a new pre-match quote is paired with a forecast even inside the refresh in
  assert.equal(priced.events[1].record.oddsObservedAt,now);
  assert.equal(priced.events[1].record.oddsSource,'PARI');
  assert.deepEqual(updateJournal(priced,next,history,[],now),priced);
+ const movedStart='2026-11-24T07:00:00Z';
+ const withLine={...next[0],date:movedStart,pari:{...next[0].pari,date:movedStart}};
+ const early=updateJournal(original,[withLine],history,[],now);
+ const later='2026-11-24T06:30:00Z';
+ const updated=updateJournal(early,[{...withLine,pari:null,fetchedAt:later}],history,[],later);
+ assert.equal(updated.events.at(-1).record.createdAt,later);
+ assert.deepEqual(updated.events.at(-1).record.odds,[1.6,2.5]);
+ assert.equal(updated.events.at(-1).record.oddsObservedAt,now);
+
 });
 
 test('OpenDota live discards malformed rows and expires old observations in the match list',()=>{
