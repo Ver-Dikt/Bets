@@ -426,7 +426,7 @@ export function compareCs2Live(rows,journal){
  return stats;
 }
 
-export function compareCs2Market(rows,journal=[]){
+function savedCs2Lines(journal){
  const quotes=new Map();
  const key=p=>JSON.stringify([p.fixtureId,p.game,p.a,p.b,p.format,p.kickoff]);
  const usable=p=>forecastPrice(p)&&p.odds?.length===2&&p.odds.every(odd=>Number.isFinite(odd)&&odd>1);
@@ -437,6 +437,81 @@ export function compareCs2Market(rows,journal=[]){
   candidates.push(record);
   quotes.set(match,candidates);
  }
+ return forecast=>{
+  let quote=usable(forecast)?forecast:null;
+  if(!forecast.fixtureId)return quote;
+  for(const candidate of quotes.get(key(forecast))??[]){
+   if(Date.parse(candidate.createdAt)>Date.parse(forecast.createdAt))continue;
+   if(!quote||Date.parse(candidate.oddsObservedAt)>Date.parse(quote.oddsObservedAt))quote=candidate;
+  }
+  return quote;
+ };
+}
+
+export function comparePublishedCs2Prices(rows,journal=[]){
+ const lineFor=savedCs2Lines(journal);
+ const bands=[
+  {label:'До 1,50',records:[]},
+  {label:'1,50–1,80',records:[]},
+  {label:'Выше 1,80',records:[]}
+ ];
+ const model=[],favorite=[],groups=new Map();
+ let settled=0,recovered=0;
+ for(const row of rows){
+  const {forecast:f,winner,technical}=row;
+  const pick=publishedWinnerPick(f);
+  if(f?.game!=='cs2'||f.probabilityBasis==='map'||!pick)continue;
+  const resolved=!technical&&(winner===f.a||winner===f.b);
+  if(resolved)settled++;
+  const line=lineFor(f);
+  if(!line)continue;
+  const price=forecastPrice({...line,pick,probability:f.probability});
+  if(!price)continue;
+  const actual=resolved?Number(winner===pick):null;
+  if(resolved){
+   recovered+=Number(line!==f);
+   const item={...price,actual};
+   bands[price.odds<1.5?0:price.odds<=1.8?1:2].records.push(item);
+   const [a,b]=line.odds;
+   if(a!==b){
+    model.push(item);
+    favorite.push({odds:Math.min(a,b),probability:Math.max(a,b)/(a+b),actual:Number(winner===(a<b?f.a:f.b))});
+   }
+  }
+  if(price.odds<1.3||price.odds>1.5)continue;
+  const day=moscowDay(f.kickoff);
+  if(!day)continue;
+  const key=JSON.stringify([day,price.bookmaker]);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push({f,price,actual,technical,teams:[f.a,f.b].map(n=>teamKey('cs2',n))});
+ }
+ const pairs=[];
+ for(const items of groups.values()){
+  items.sort((a,b)=>a.f.kickoff.localeCompare(b.f.kickoff)||a.f.fixtureId.localeCompare(b.f.fixtureId));
+  const pending=[];
+  for(const first of items){
+   const index=pending.findIndex(second=>
+    Date.parse(first.f.createdAt)<Date.parse(second.f.kickoff)&&
+    second.teams.every(team=>!first.teams.includes(team)));
+   if(index<0){pending.push(first);continue}
+   const [second]=pending.splice(index,1);
+   const legs=[second,first];
+   pairs.push({legs:legs.map(({f,price})=>({team:f.pick,odds:price.odds})),day:moscowDay(first.f.kickoff),
+    odds:first.price.odds*second.price.odds,bookmaker:first.price.bookmaker,
+    technical:legs.some(x=>x.technical),
+    actual:legs.every(x=>x.actual!==null)?first.actual*second.actual:null});
+  }
+ }
+ const finished=pairs.filter(p=>!p.technical&&p.actual!==null);
+ const wins=finished.filter(p=>p.actual===1).length;
+ const profit=finished.reduce((sum,p)=>sum+(p.actual?p.odds-1:-1),0);
+ const pairStats={priced:finished.length,wins,roi:finished.length?profit/finished.length:null};
+ return {settled,recovered,bands:bands.map(({label,records})=>({label,...score(records)})),
+  model:score(model),favorite:score(favorite),pairs,pairStats};
+}
+
+export function compareCs2Market(rows,journal=[]){
+ const lineFor=savedCs2Lines(journal);
  const totals=Object.fromEntries(['primary','control','market'].map(name=>[name,{correct:0,decided:0,brier:0}]));
  const splits={};
  for(const name of ['primary','control']){
@@ -446,13 +521,7 @@ export function compareCs2Market(rows,journal=[]){
  for(const {forecast,winner} of verifiedForecastRows(rows,'cs2')){
   const pair=compareCs2Forecast(forecast);
   if(!pair)continue;
-  let quote=usable(forecast)?forecast:null;
-  if(forecast.fixtureId){
-   for(const candidate of quotes.get(key(forecast))??[]){
-    if(Date.parse(candidate.createdAt)>Date.parse(forecast.createdAt))continue;
-    if(!quote||Date.parse(candidate.oddsObservedAt)>Date.parse(quote.oddsObservedAt))quote=candidate;
-   }
-  }
+  const quote=lineFor(forecast);
   if(!quote)continue;
   const [a,b]=quote.odds;
   recovered+=Number(quote!==forecast);

@@ -29,7 +29,9 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
     if(fixture.status!=='upcoming'||Date.parse(fixture.date)<=time||!received(fixture))continue;
     const previous=forecasts.get(fixture.id);
     const rosters=fixture.rosters?.map(roster=>roster?.players.map(player=>player.id).sort().join(':'));
-    const sameInputs=previous&&previous.a===fixture.a&&previous.b===fixture.b&&previous.kickoff===fixture.date&&previous.format===fixture.format&&previous.rosters?.join(',')===rosters?.join(',');
+    const sameFixture=previous&&previous.a===fixture.a&&previous.b===fixture.b&&
+      previous.kickoff===fixture.date&&previous.format===fixture.format;
+    const sameInputs=sameFixture&&previous.rosters?.join(',')===rosters?.join(',');
     const challenger=research.get(fixture.id);
     const sameVersion=previous?.research?.version===challenger?.version;
     const quote=[fixture.pari,fixture.bookPrice].find(line=>['feed','capture'].includes(line?.mode)&&
@@ -38,9 +40,16 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
     const bookmaker=quote?.bookmaker??'PARI';
     const observed=Date.parse(quote?.observedAt);
     const priced=Boolean(quote);
-    const updatedPrice=priced&&(!previous?.oddsObservedAt||bookmaker!==previous.oddsSource||
+    // A missing feed update does not erase the last observed line for the same fixture.
+    const retainPrice=fixture.game==='cs2'&&sameFixture&&previous.oddsSource&&previous.odds?.length===2&&
+      previous.odds.every(odd=>Number.isFinite(odd)&&odd>1)&&
+      Date.parse(previous.oddsObservedAt)<=Date.parse(previous.createdAt)&&Date.parse(previous.createdAt)<time;
+    const updatedPrice=priced&&(!retainPrice||observed>=Date.parse(previous.oddsObservedAt))&&(!previous?.oddsObservedAt||bookmaker!==previous.oddsSource||
       (observed>Date.parse(previous.oddsObservedAt)&&(observed-Date.parse(previous.oddsObservedAt)>=45*60000||
        quote.odds.some((price,i)=>price!==previous.odds?.[i]))));
+    const savedPrice=retainPrice&&(!priced||Date.parse(previous.oddsObservedAt)>observed)
+      ?{odds:previous.odds,oddsObservedAt:previous.oddsObservedAt,oddsSource:previous.oddsSource,oddsProvider:previous.oddsProvider}
+      :{odds:quote?.odds??null,oddsObservedAt:quote?.observedAt,oddsSource:priced?bookmaker:undefined,oddsProvider:quote?.provider};
     const scouting=Date.parse(fixture.scouting?.observedAt)<=time?fixture.scouting:null;
     const lineupKey=data=>JSON.stringify([data?.teams,data?.veto]);
     const prestart=Date.parse(fixture.date)-time<=45*60000&&Date.parse(fixture.date)-Date.parse(previous?.createdAt)>45*60000;
@@ -77,8 +86,7 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
       profileEvidence:fixture.rosters?.map(profile=>profile&&Date.parse(profile.observedAt)<=time?profile:null),
       evidence:{historyA:forecast.comparisons.a.count,historyB:forecast.comparisons.b.count,
       map:forecast.mapContribution,roster:forecast.rosterContribution},reasons:forecast.reasons,calibrationDelta:forecast.calibrationDelta,
-      odds:quote?.odds??null,oddsObservedAt:quote?.observedAt,oddsSource:priced?bookmaker:undefined,
-      oddsProvider:quote?.provider};
+      ...savedPrice};
     record=applyLearning(record,learning);
     if(previous?.regime===record.regime&&previous?.learning?.cutoff===record.learning?.cutoff&&sameInputs&&sameVersion&&!updatedPrice&&!prestart&&previous.model===record.model&&
        previous.adjustment?.version===adjustment?.version&&lineupKey(previous.scouting)===lineupKey(scouting)&&
