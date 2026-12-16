@@ -94,6 +94,11 @@ test('team aliases link only to unique identities verifiable at the snapshot tim
  const future={...verified,providerTeamIds:[999,202],resultObservedAt:'2026-12-08T11:00:00Z'};
  const conflict={...verified,providerTeamIds:[102,202]};
  assert.deepEqual(identifyScheduledCs2Teams([fixture],[verified,future],at)[0].providerIds,['101','202']);
+ const innerCircle={...fixture,a:'Inner Circle Esports'};
+ const seniors={...verified,a:'Inner Circle',providerTeamIds:[19186,202]};
+ const academy={...verified,a:'Inner Circle Academy',providerTeamIds:[20000,202]};
+ assert.deepEqual(identifyScheduledCs2Teams([innerCircle],[seniors,academy],at)[0].providerIds,['19186','202']);
+
  assert.deepEqual(identifyScheduledCs2Teams([fixture],[verified,conflict],at)[0].providerIds,[null,'202']);
  assert.deepEqual(identifyScheduledCs2Teams([{...fixture,providerIds:['400',null]}],[verified],at)[0].providerIds,['400','202']);
 });

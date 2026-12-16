@@ -30,6 +30,11 @@ function forecastFor(fixture){
     forecast.probabilityBasis!=='map')return forecast;
 }
 
+function forecastSkip(fixture){
+ return journal.findLast(e=>e.type==='skip'&&e.fixtureId===fixture.id&&e.a===fixture.a&&e.b===fixture.b&&
+  e.format===fixture.format&&e.kickoff===(fixture.forecastKickoff??fixture.date));
+}
+
 function assessment(fixture) {
  if(Date.parse(fixture.date)<=Date.now())return {status:'live'};
  if(!assessments.has(fixture.id)){
@@ -55,7 +60,7 @@ function activeFixtures(){
  const benchmark=shortlist?cs2ConfidenceBenchmark(research):null;
  const upcoming=fixtures.filter(f=>f.status==='upcoming'&&Date.parse(f.date)>now&&
   (filters.period==='all'||dayFmt.format(new Date(f.date))===(filters.period==='today'?today:tomorrow)));
- const pool=filters.period==='live'?playing.filter(f=>f.confirmed):filters.period==='today'?[...playing.filter(f=>dayFmt.format(Date.parse(f.date))===today),...upcoming,...finished]:upcoming;
+ const pool=filters.period==='live'?playing:filters.period==='today'?[...playing.filter(f=>dayFmt.format(Date.parse(f.date))===today),...upcoming,...finished]:upcoming;
  const query=$('team-search').value.trim().toLocaleLowerCase();
  return pool.filter(f=>!query||[f.a,f.b,f.tournament].some(name=>name?.toLocaleLowerCase().includes(query))).filter(f=>filters.tournament==='all'||f.tournament===filters.tournament)
   .filter(f=>f.inPlay||filters.confidence!=='recorded'||forecastFor(f))
@@ -151,7 +156,7 @@ function renderFixtures(){
   if($('team-search').value.trim()){root.append(errorBlock('По запросу нет матчей','Проверь период или название команды.'));$('show-more').hidden=true;return}
   if(filters.period==='live'){
    const feed=fixtureStatus?.sources?.['polymarket-fixtures'];
-   root.append(errorBlock('Нет матчей с подтверждённым live-статусом',
+   root.append(errorBlock('Нет текущих матчей по расписанию',
     feed?.ok===false?'Статус Polymarket · '+feed.error:null));
    $('show-more').hidden=true;
    return;
@@ -206,7 +211,10 @@ function renderFixtures(){
    foot.append(el('span',pair.group,pair.group==='agreement'?'Обе за '+pair.primary.team:pair.group==='different'?'Разные фавориты':'Есть оценка ниже 55%'),
     el('span','',f.scouting?'Составы  •  Разбор ›':'Разбор ›'));
    button.append(foot);
-  }else if(!saved)button.append(el('div','meta',f.format?'Оценка пока недоступна':'Ждём формат серии'));
+  }else if(!saved){
+   const skip=forecastSkip(f);
+   button.append(el('div','meta',skip?assessmentMessage(skip.reason):f.format?'Оценка пока недоступна':'Ждём формат серии'));
+  }
   button.addEventListener('click',()=>{selected=f;renderFixtures();renderAnalysis();openAnalysis()});
   root.append(button);
  }
@@ -477,7 +485,7 @@ function renderAnalysis(){
    grid.append(compBox(f.a,pct(r.result.pa)),compBox(f.b,pct(r.result.pb)));
    root.append(el('h3','analysis-head','Предварительная рейтинговая оценка'),grid,
     paragraph('muted','Сохранённый прогноз Лайва пока отсутствует. Эта оценка в итогах не учитывается.'));
-  }else explainMissing(root,r);
+  }else explainMissing(root,r.status==='live'?{status:forecastSkip(f)?.reason??r.status}:r);
   return;
  }
  const a=saved.probabilityA,b=1-a;
