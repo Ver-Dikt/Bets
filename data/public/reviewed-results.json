@@ -668,5 +668,38 @@
     "observedAt": "2026-12-15T05:40:00.000Z",
     "mapCount": 2,
     "url": "https://eseatracker.ru/en/match/1-663ccb04-70e3-409c-8a4d-24116aadaf83/red-canids-ac-vs-underworld"
+  },
+  {
+    "fixtureId": "dust-cs2-2401224",
+    "format": "Bo1",
+    "a": "RBLS",
+    "b": "ABT",
+    "winner": "ABT",
+    "startedAt": "2026-12-16T20:55:00.000Z",
+    "observedAt": "2026-12-17T11:11:03.753Z",
+    "mapCount": 1,
+    "url": "https://www.hltv.org/matches/2401224/rbls-vs-abt-roman-imperium-cup-x"
+  },
+  {
+    "fixtureId": "dust-cs2-2401225",
+    "format": "Bo1",
+    "a": "Famalicão",
+    "b": "BIG Academy",
+    "winner": "Famalicão",
+    "startedAt": "2026-12-16T20:45:00.000Z",
+    "observedAt": "2026-12-17T11:11:03.753Z",
+    "mapCount": 1,
+    "url": "https://www.hltv.org/matches/2401225/famalico-vs-big-academy-roman-imperium-cup-x"
+  },
+  {
+    "fixtureId": "dust-cs2-2401226",
+    "format": "Bo1",
+    "a": "Famalicão",
+    "b": "ABT",
+    "winner": "Famalicão",
+    "startedAt": "2026-12-16T22:05:00.000Z",
+    "observedAt": "2026-12-17T11:11:03.753Z",
+    "mapCount": 1,
+    "url": "https://www.hltv.org/matches/2401226/famalico-vs-abt-roman-imperium-cup-x"
   }
 ]
