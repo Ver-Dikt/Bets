@@ -125,7 +125,6 @@ button{color:inherit;-webkit-tap-highlight-color:transparent}
 #refresh:disabled{opacity:.5}.sync,.muted,.source-row,.meta,.time,.comp-box small,.factor-description,.analysis-head,details p,small{color:var(--muted)}
 .sync{font-size:12px}.source-row{margin:2px 0;font-size:12px}.feeds,.advanced-filters{background:none;margin:0 0 6px;padding:0}
 .feeds>summary,.advanced-filters>summary{color:var(--blue);font-size:13px;font-weight:520;padding:5px 0}
-#prematch-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:4px}
 .filter-grid label{font-size:13px;color:var(--muted);margin:2px 0}.filter-grid select,select,input,.tab,button.more{border:none;background:var(--field);color:#fafafa;border-radius:12px;min-width:0;max-width:100%;padding:11px 10px}
 .filter-grid select{margin-top:5px;font-size:14px;height:42px}
 #schedule-count{font-size:13px;color:#d6d6dd;margin:10px 0 4px}
@@ -163,7 +162,7 @@ a{color:var(--blue)}.footer{color:var(--muted)}.tabs select{flex:1;padding:10px;
  #workspace-report{padding:0;background:none}#workspace-report>.comp-grid>.comp-box,#workspace-report>details{background:var(--card)}
  .panel-heading{flex-wrap:wrap}.tabs select{flex-basis:40%}
 }
-.sync{float:right;line-height:30px;font-size:11px}.feeds[open]>.filter-grid{clear:both}
+.sync{font-size:11px}.schedule-forecast{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:10px 0}.schedule-forecast select{width:auto}.feeds[open]>.filter-grid{clear:both}
 #schedule-count{clear:both;margin:5px 0}.feeds>summary{min-height:30px}
 #shortlist>summary{list-style:none}#shortlist>summary::after{content:"＋";float:right}#shortlist[open]>summary::after{content:"−"}
 @media(max-width:370px){.sync{float:none}.team-line:not(.caps){font-size:13px}.caps{font-size:10px}.monogram{width:24px;height:24px}}
@@ -189,28 +188,10 @@ a{color:var(--blue)}.footer{color:var(--muted)}.tabs select{flex:1;padding:10px;
    <div class="searchbar"><input id="team-search" type="search" aria-label="Поиск команды или турнира" placeholder="Команда или турнир"><button id="refresh" type="button" aria-label="Обновить расписание"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg></button></div>
    <div class="sync"><span id="fixture-update">Проверка источников</span></div>
 <p class="muted" id="refresh-status" role="status" hidden></p>
-   <details class="feeds" id="match-filters"><summary>Фильтры</summary><div class="filter-grid" id="prematch-filters">
-     <label hidden>Период<select id="period"><option value="today">Сегодня</option><option value="live">В игре</option><option value="tomorrow">Завтра</option><option value="all">Все предстоящие</option></select></label>
-     <label>Турнир<select id="tournament"><option value="all">Все турниры</option></select></label>
-     <label>Прогноз<select id="prematch-confidence">
-       <option value="all">Все матчи</option>
-       <option value="picked">С выбором победителя</option>
-       <option value="cs2-agreement">Модели согласны</option>
-       <option value="advanced" hidden>Дополнительный фильтр</option>
-     </select></label>
-   </div>
-   <details class="advanced-filters" id="advanced-forecast">
-     <summary>Дополнительно</summary>
-     <div class="filter-grid"><label>Фильтр прогноза<select id="advanced-confidence">
-       <option value="">Не выбран</option>
-       <option value="recorded">С оценкой модели</option>
-       <option value="cs2-expanded">Основной + резервный</option>
-       <option value="cs2-shortlist">От 70%</option>
-       <option value="cs2-agreement70">Обе модели от 70%</option>
-       <option value="cs2-priced">От 70% + подходящая цена</option>
-     </select></label></div>
-   </details>
-   </details><p id="confidence-note" class="muted" hidden></p>
+   <label class="schedule-forecast">Прогноз<select id="prematch-confidence">
+    <option value="all">Все матчи</option>
+    <option value="picked">С выбором победителя</option>
+   </select></label>
 
    <p id="schedule-count" class="muted" aria-live="polite" hidden></p>
    <details class="feeds"><summary><span id="cs2-source">Источники</span></summary><div id="source-warning"></div></details>

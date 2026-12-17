@@ -1,4 +1,4 @@
-import {completedToday,compareCs2Market,compareCs2Blend,compareCs2Live,todayWatchlist,newestSchedule,losingStreaks} from '../src/daily.mjs';
+import {completedToday,todaysSchedule,compareScheduleStart,compareCs2Market,compareCs2Blend,compareCs2Live,todayWatchlist,newestSchedule,losingStreaks} from '../src/daily.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {dailyRows,tally,totalTally,confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,
@@ -441,4 +441,31 @@ test('price audit recovers an earlier line and pairs only pre-start quotes from 
  assert.equal(result.pairStats.priced,1);
  assert.equal(result.pairStats.wins,1);
  assert.ok(Math.abs(result.pairs[0].odds-1.96)<1e-10);
+});
+
+test('today uses Moscow dates and retains each start across status transitions',()=>{
+ const match=(id,date)=>({id,date,status:'upcoming'});
+ const morning=match('morning','2026-12-16T23:00:00Z');
+ const early=match('earlier','2026-12-17T09:00:00Z');
+ const target=match('target','2026-12-17T15:30:00Z');
+ const same=match('same-time','2026-12-17T15:30:00Z');
+ const late=match('late','2026-12-17T20:30:00Z');
+ const prior=match('prior','2026-12-16T20:59:00Z');
+ const next=match('next','2026-12-17T21:00:00Z');
+ const fixtureList=[late,target,prior,same,early,next,morning];
+ const expected=['morning','earlier','same-time','target','late'];
+ const before=todaysSchedule(fixtureList,[],[],Date.parse('2026-12-17T15:00:00Z'));
+ assert.deepEqual(before.map(f=>f.id),expected);
+ assert.equal(before[0].awaitingStatus,true,'Early Moscow matches do not vanish after the live window');
+ assert.equal(before[3].awaitingStatus,undefined);
+ const after=Date.parse('2026-12-17T16:00:00Z');
+ const pending=todaysSchedule(fixtureList,[{...target,inPlay:true,confirmed:false}],[],after);
+ const live=todaysSchedule(fixtureList.toReversed(),[{...target,inPlay:true,confirmed:true,status:'live'}],[],after);
+ const done=todaysSchedule(fixtureList,[],[{...target,status:'finished'}],after);
+ for(const stage of [pending,live,done])assert.deepEqual(stage.map(f=>f.id),expected);
+ assert.equal(pending[3].confirmed,false);
+ assert.equal(live[3].confirmed,true);
+ assert.equal(done[3].status,'finished');
+ assert.equal(new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'}).format(new Date(late.date)),'23:30');
+ assert.deepEqual([late,{id:'unknown'},target].sort(compareScheduleStart).map(f=>f.id),['target','late','unknown']);
 });

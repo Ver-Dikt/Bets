@@ -298,6 +298,30 @@ export function inPlayFixtures(fixtures,journal,matches,now){
 }
 
 const scheduleDay = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'});
+// Time only; changes in status or input order must not move equal-time rows.
+export function compareScheduleStart(a,b){
+ const aTime=Date.parse(a.date), bTime=Date.parse(b.date);
+ const key=a.id===b.id?0:a.id<b.id?-1:1;
+ if(!Number.isFinite(aTime))return Number.isFinite(bTime)?1:key;
+ if(!Number.isFinite(bTime))return -1;
+ return aTime-bTime||key;
+}
+
+export function todaysSchedule(fixtures,live,completed,now){
+ const day=scheduleDay.format(now);
+ const rows=new Map();
+ const put=row=>{
+  if(moscowDay(row.date)!==day)return;
+  const waiting=!row.inPlay&&['upcoming','live'].includes(row.status)&&Date.parse(row.date)<=now;
+  rows.set(row.id,waiting?{...row,awaitingStatus:true}:row);
+ };
+ // Keep past starts on today's board even once they leave the live window.
+ fixtures.filter(f=>['upcoming','live'].includes(f.status)).forEach(put);
+ live.forEach(put);
+ completed.forEach(put);
+ return [...rows.values()].sort(compareScheduleStart);
+}
+
 export function completedToday(fixtures, journal, matches, now) {
  const day=scheduleDay.format(now);
  const today=value=>Number.isFinite(Date.parse(value))&&Date.parse(value)<=now&&scheduleDay.format(Date.parse(value))===day;

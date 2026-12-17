@@ -1,26 +1,24 @@
 import {seriesUpdate} from './live.mjs';
 import {polymarketSeriesURL,refreshPolymarketStatus} from './polymarket-live.mjs';
 import {dailyRows,tally,reviewPeriod,totalTally,errorReview,
- confidenceBreakdown,cs2ConfidenceBenchmark,qualifiesForCs2Shortlist,verifiedForecastRows,forecastPrice,pricedResults,comparePublishedCs2Prices,compareCs2Market,compareCs2Blend,compareCs2Live,
- qualifiesForPricedCs2Shortlist,inPlayFixtures,completedToday,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist,newestSchedule,losingStreaks,newerCs2Journal} from './daily.mjs';
+ confidenceBreakdown,verifiedForecastRows,forecastPrice,pricedResults,comparePublishedCs2Prices,compareCs2Market,compareCs2Blend,compareCs2Live,
+ inPlayFixtures,completedToday,compareScheduleStart,todaysSchedule,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist,newestSchedule,losingStreaks,newerCs2Journal} from './daily.mjs';
 import {analyzeFixture,probabilitySteps} from './analysis.mjs';
 const modelNames={lightGBM:'Лайв',legacy:'Контролька'};
 const $=id=>document.getElementById(id);
 const el=(tag,cls='',text=null)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==null)n.textContent=String(text);return n};
 const moscow='Europe/Moscow';
 const dayFmt=new Intl.DateTimeFormat('sv-SE',{timeZone:moscow,year:'numeric',month:'2-digit',day:'2-digit'});
+const clockFmt=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:moscow});
 const dateFmt=new Intl.DateTimeFormat('ru-RU',{timeZone:moscow,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const shortTime=x=>Number.isFinite(Date.parse(x))?dateFmt.format(new Date(x)):'Время неизвестно';
 const dateLong=x=>Number.isFinite(Date.parse(x))?new Intl.DateTimeFormat('ru-RU',{timeZone:moscow,day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(x)):'Время неизвестно';
 const pct=x=>typeof x==='number'&&Number.isFinite(x)?(x*100).toFixed(1)+'%':'—';
 const asNum=x=>x==null?'—':Number(x).toFixed(1);
-let matches=[],fixtures=[],journal=[],pariScreenshots=[],report=null,research=null,mapInsights=null,filters={view:(['#brief','#daily'].includes(location.hash)||new URLSearchParams(location.search).has('selection'))?'daily':'today',period:'today',tournament:'all',confidence:'all'},selected=null,expanded=false,loading=false,fixtureStatus=null;
+let matches=[],fixtures=[],journal=[],pariScreenshots=[],report=null,research=null,mapInsights=null,filters={view:(['#brief','#daily'].includes(location.hash)||new URLSearchParams(location.search).has('selection'))?'daily':'today',period:'today',confidence:'all'},selected=null,expanded=false,loading=false,fixtureStatus=null;
 const assessments=new Map();
 const published=new Map();
 let playing=[],finished=[],scheduleResults=[];
-const cs2ShortlistMode=()=>['cs2-shortlist','cs2-priced'].includes(filters.confidence);
-const agreementThreshold=()=>({ 'cs2-agreement':.55, 'cs2-agreement70':.70 })[filters.confidence];
-const expandedCs2Mode=()=>filters.confidence==='cs2-expanded';
 const ratingModelHelp='Рассчитывает шансы по рейтингу силы, форме и очным встречам. При наличии данных учитывает карты и состав.';
 const comparisonLabels={agreement:'Обе модели за одну команду от 55%',weak:'Хотя бы одна модель ниже 55%',different:'Модели выбрали разные команды'};
 const modelFavorite=choice=>choice.team?choice.team+' · '+pct(choice.probability):'Равные шансы · 50%';
@@ -54,37 +52,14 @@ function sourceText(){
  return source.ok?'CS2: '+source.fixtures+' матчей · снимок':backup?'CS2: резервное расписание':'CS2: источник недоступен';
 }
 function activeFixtures(){
- const now=Date.now(), today=dayFmt.format(now), tomorrow=dayFmt.format(now+86400000);
- const shortlist=cs2ShortlistMode();
- const priced=filters.confidence==='cs2-priced';
- const benchmark=shortlist?cs2ConfidenceBenchmark(research):null;
+ const now=Date.now(), tomorrow=dayFmt.format(now+86400000);
  const upcoming=fixtures.filter(f=>f.status==='upcoming'&&Date.parse(f.date)>now&&
-  (filters.period==='all'||dayFmt.format(new Date(f.date))===(filters.period==='today'?today:tomorrow)));
- const pool=filters.period==='live'?playing:filters.period==='today'?[...playing.filter(f=>dayFmt.format(Date.parse(f.date))===today),...upcoming,...finished]:upcoming;
+  (filters.period==='all'||dayFmt.format(new Date(f.date))===tomorrow));
+ const pool=filters.period==='live'?playing:filters.period==='today'?todaysSchedule(fixtures,playing,finished,now):upcoming;
  const query=$('team-search').value.trim().toLocaleLowerCase();
- return pool.filter(f=>!query||[f.a,f.b,f.tournament].some(name=>name?.toLocaleLowerCase().includes(query))).filter(f=>filters.tournament==='all'||f.tournament===filters.tournament)
-  .filter(f=>f.inPlay||filters.confidence!=='recorded'||forecastFor(f))
-  .filter(f=>{
-   if(f.inPlay&&filters.period==='live')return true;
-   if(expandedCs2Mode()){
-    const saved=forecastFor(f);
-    return f.game==='cs2'&&Boolean(publishedWinnerPick(saved)||cs2ReservePick(saved));
-   }
-   if(filters.confidence==='picked')return Boolean(publishedWinnerPick(forecastFor(f)));
-   const threshold=agreementThreshold();
-   if(threshold){
-    const pair=compareCs2Forecast(forecastFor(f));
-    return !f.inPlay&&pair?.group==='agreement'&&Math.min(pair.primary.probability,pair.reference.probability)>=threshold;
-   }
-   if(!shortlist)return true;
-   const forecast=forecastFor(f);
-   if(!priced)return qualifiesForCs2Shortlist(forecast,benchmark);
-   const board=forecast?.oddsProvider?f.bookPrice:f.pari;
-   return Boolean(board&&Date.parse(board.date)>now&&Date.parse(board.freshUntil)>now&&
-    forecast?.oddsSource===(board.bookmaker??'PARI')&&forecast?.odds?.every((odd,i)=>odd===board.odds?.[i])&&
-    qualifiesForPricedCs2Shortlist(forecast,benchmark,now));
-  })
-  .sort((a,b)=>Number(isCompleted(a))-Number(isCompleted(b))||Number(Boolean(b.confirmed))-Number(Boolean(a.confirmed))||Number(Boolean(a.inPlay))-Number(Boolean(b.inPlay))||Date.parse(a.date)-Date.parse(b.date));
+ return pool.filter(f=>!query||[f.a,f.b,f.tournament].some(name=>name?.toLocaleLowerCase().includes(query)))
+  .filter(f=>filters.confidence!=='picked'||Boolean(publishedWinnerPick(forecastFor(f))))
+  .sort(compareScheduleStart);
 }
 const isCompleted=f=>f.status==='finished'||f.status==='technical';
 function badge(text,cls=''){return el('span','tag'+(cls?' '+cls:''),text)}
@@ -122,13 +97,11 @@ function renderSources(){
 }
 function renderFixtures(){
  for(const tab of document.querySelectorAll('[data-period]'))tab.setAttribute('aria-pressed',String(tab.dataset.period===filters.period));
- const activeFilters=Number(filters.tournament!=='all')+Number(filters.confidence!=='all');
- $('match-filters').querySelector('summary').textContent=activeFilters?'Фильтры · '+activeFilters:'Фильтры';
  const items=activeFixtures(),root=$('fixture-list');root.replaceChildren();
  const count=$('schedule-count');
  if(count){
   count.hidden=!fixtureStatus;
-  const upcoming=items.filter(f=>f.status==='upcoming'&&!f.inPlay).length;
+  const upcoming=items.filter(f=>f.status==='upcoming'&&!f.inPlay&&!f.awaitingStatus).length;
   const completed=items.filter(isCompleted).length;
   const live=items.filter(f=>f.confirmed).length;
   const waiting=items.length-upcoming-live-completed;
@@ -136,15 +109,8 @@ function renderFixtures(){
   if(live||filters.period==='live')counts.push('В игре · '+live);
   if(waiting)counts.push('Ждём статус · '+waiting);
   if(completed)counts.push('Завершились · '+completed);
-  count.textContent=(filters.period==='live'?counts.slice(1):counts).join('   /   ');
+  count.textContent='Время МСК (UTC+3) · '+(filters.period==='live'?counts.slice(1):counts).join('   /   ');
  }
- const shortlist=cs2ShortlistMode(),priced=filters.confidence==='cs2-priced',note=$('confidence-note');
- const benchmark=shortlist?cs2ConfidenceBenchmark(research):null;
- const threshold=agreementThreshold();
- note.hidden=(!shortlist&&!threshold&&!expandedCs2Mode())||filters.period==='live';
- note.textContent=expandedCs2Mode()?'Если основная модель ниже 55%, показываем резервный выбор рейтинговой модели от 55%.':threshold?'Обе модели выбрали одну команду с вероятностью от '+pct(threshold)+'.':priced?'Победитель CS2 от 70% с коэффициентом выше порога безубыточности. Снимок цены должен быть свежее 45 минут.':benchmark
-  ?'На историческом тесте '+benchmark.correct+' из '+benchmark.count+' попаданий · охват '+pct(benchmark.coverage)+' всех проверенных серий CS2'
-  :'Историческая проверка активной модели CS2 недоступна.';
  if(!items.length){
   const showAll=()=>{
    if(filters.confidence==='all')return;
@@ -161,17 +127,8 @@ function renderFixtures(){
    $('show-more').hidden=true;
    return;
   }
-  if(shortlist){
-   root.append(errorBlock(priced?'Нет прогнозов CS2 с подходящей ценой':'Нет прогнозов CS2 от 70% для выбранного периода и турнира',
-    priced?'Здесь появляются только матчи со свежим коэффициентом.':null));
-   showAll();
-   $('show-more').hidden=true;
-   return;
-  }
   const broken=fixtureStatus?.sources?.cs2?.ok===false;
-  const onlyRecorded=filters.confidence==='recorded';
-  const title=expandedCs2Mode()?'Нет предстоящих матчей с основным или резервным выбором':threshold?'Нет предстоящих матчей, где обе модели согласны при этом пороге':filters.confidence==='picked'?'Нет матчей с выбором победителя'
-   :onlyRecorded?'Нет предстоящих матчей с оценкой модели':'Нет предстоящих матчей';
+  const title=filters.confidence==='picked'?'Нет матчей с выбором победителя':'Нет матчей в выбранном периоде';
   root.append(errorBlock(title,
    broken?'Источник расписания сообщил об ошибке.':null));
   showAll();
@@ -183,9 +140,9 @@ function renderFixtures(){
   const button=el('button','fixture'+(f.id===selected?.id?' selected':''));
   button.type='button';button.setAttribute('aria-label','Открыть анализ '+f.a+' против '+f.b);
   const meta=el('div','fixture-top');
-  meta.append(el('span','clock',filters.period==='all'?shortTime(f.date):new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:moscow}).format(new Date(f.date))),el('span','tourney',f.tournament||'CS2'),badge(f.format||'Формат уточняется'));
+  meta.append(el('span','clock',filters.period==='all'?shortTime(f.date):clockFmt.format(new Date(f.date))),el('span','tourney',f.tournament||'CS2'),badge(f.format||'Формат уточняется'));
   if(isCompleted(f))meta.append(badge(f.status==='technical'?'Технический итог':'Завершён'));
-  if(f.inPlay)meta.append(badge(f.confirmed?'В игре':'Ждём статус',f.confirmed?'live':'weak'));
+  if(f.inPlay||f.awaitingStatus)meta.append(badge(f.confirmed?'В игре':'Ждём статус',f.confirmed?'live':'weak'));
   button.append(meta);
   const saved=forecastFor(f),pair=compareCs2Forecast(saved);
   const table=el('div','match-table');
@@ -655,7 +612,6 @@ async function loadSnapshots(manual){
  finished=completedToday(fixtures,journal,scheduleResults,now);
  const finishedIds=new Set(finished.map(f=>f.id));
  playing=inPlayFixtures(fixtures,journal,scheduleResults,now).filter(f=>!finishedIds.has(f.id));
- syncTournaments();
  renderSources();
  const available=activeFixtures();
  if(!selected&&available.length)selected=available[0];
@@ -674,13 +630,6 @@ async function loadSnapshots(manual){
 }
 $('show-more').onclick=()=>{expanded=!expanded;renderFixtures()};
 $('refresh').onclick=()=>load({manual:true});
-function syncTournaments(){
- const select=$('tournament');
- const names=[...new Set([...fixtures,...playing,...finished].map(f=>f.tournament).filter(Boolean))].sort();
- select.replaceChildren(new Option('Все турниры','all'),...names.map(name=>new Option(name,name)));
- if(!names.includes(filters.tournament))filters.tournament='all';
- select.value=filters.tournament;
-}
 function historicalResearch(root){
  if(!research?.version)return;
  const details=el('details');details.append(el('summary','','Историческая проверка моделей'));root.append(details);
@@ -763,8 +712,7 @@ function renderTodaySelection(){
     open.type='button';
     open.onclick=()=>{
      $('team-search').value='';
-     $('period').value=filters.period='today';
-     $('tournament').value=filters.tournament='all';
+     filters.period='today';
      selected=fixtures.find(f=>f.id===event.id)??null;
      setConfidence('all');
      openAnalysis();
@@ -1155,23 +1103,17 @@ for(const btn of document.querySelectorAll('[data-view]'))btn.onclick=()=>{
  history.replaceState(null,'',url);
  updateFilters();
 };
-for(const key of ['period','tournament'])$(key).onchange=()=>{filters[key]=$(key).value;updateFilters()};
 $('team-search').oninput=updateFilters;
 for(const btn of document.querySelectorAll('[data-period]'))btn.onclick=()=>{
- $('period').value=filters.period=btn.dataset.period;
+ filters.period=btn.dataset.period;
  updateFilters();
 };
 function setConfidence(value){
  filters.confidence=value;
- const basic=['all','picked','cs2-agreement'].includes(value);
- $('prematch-confidence').value=basic?value:'advanced';
- $('advanced-confidence').value=basic?'':value;
- const summary=$('advanced-forecast').querySelector('summary');
- summary.textContent=basic?'Дополнительно':'Дополнительно · '+$('advanced-confidence').selectedOptions[0].textContent;
+ $('prematch-confidence').value=value;
  updateFilters();
 }
 $('prematch-confidence').onchange=event=>setConfidence(event.target.value);
-$('advanced-confidence').onchange=event=>setConfidence(event.target.value||'all');
 load();
 let pwaRegistration;
 function refreshVisible(){
