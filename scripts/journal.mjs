@@ -7,6 +7,7 @@ import {matchDotaResults} from '../src/dota-series.mjs';
 import {seriesChance,seriesUpdate,forecastTotal} from '../src/live.mjs';
 import {appendJournal, verifyJournal} from './journal-integrity.mjs';
 import {isFixedPrematchWindow,hasConfirmedCs2Format} from '../src/daily.mjs';
+import {challengerForecast,challengerVersion} from '../src/research-challenger.mjs';
 
 export function adjustOpponents(p,gap,weight){
   if(!(p>0&&p<1)||!Number.isFinite(gap))return p;
@@ -56,7 +57,10 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
     const prestart=Date.parse(fixture.date)-time<=45*60000&&Date.parse(fixture.date)-Date.parse(previous?.createdAt)>45*60000;
     const fixedCapture=fixture.game==='cs2'&&hasConfirmedCs2Format(fixture.format)&&
       isFixedPrematchWindow(fixture.date,recordedAt)&&(!sameFixture||!isFixedPrematchWindow(fixture.date,previous?.createdAt));
-    const changedEvidence=fixedCapture||previous?.regime!=="maps-v2"||previous?.learning?.cutoff!==((learning&&Object.values(learning.models).some(m=>m.enabled))?learning.cutoff:undefined)||prestart||lineupKey(scouting)!==lineupKey(previous?.scouting)||
+    const shadowCapture=fixture.game==='cs2'&&hasConfirmedCs2Format(fixture.format)&&
+      challenger?.approved&&challenger.selected==='lightGBM'&&
+      Number.isFinite(challenger.probabilities?.lightGBM)&&(!sameFixture||previous.challenger?.version!==challengerVersion);
+    const changedEvidence=fixedCapture||shadowCapture||previous?.regime!=="maps-v2"||previous?.learning?.cutoff!==((learning&&Object.values(learning.models).some(m=>m.enabled))?learning.cutoff:undefined)||prestart||lineupKey(scouting)!==lineupKey(previous?.scouting)||
       previous?.research?.evidence?.opponentGap!==challenger?.evidence?.opponentGap||
       previous?.evidence?.map?.probabilityA!==(maps[fixture.id]?.seriesProbabilityA??undefined)||
       JSON.stringify(previous?.profileEvidence?.map(r=>r?.players.map(p=>p.metric)))!==JSON.stringify(fixture.rosters?.map(r=>r?.players.map(p=>p.metric)));
@@ -91,7 +95,7 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
       map:forecast.mapContribution,roster:forecast.rosterContribution},reasons:forecast.reasons,calibrationDelta:forecast.calibrationDelta,
       ...savedPrice};
     record=applyLearning(record,learning);
-    if(previous?.regime===record.regime&&previous?.learning?.cutoff===record.learning?.cutoff&&sameInputs&&sameVersion&&!updatedPrice&&!prestart&&!fixedCapture&&previous.model===record.model&&
+    if(previous?.regime===record.regime&&previous?.learning?.cutoff===record.learning?.cutoff&&sameInputs&&sameVersion&&!updatedPrice&&!prestart&&!fixedCapture&&!shadowCapture&&previous.model===record.model&&
        previous.adjustment?.version===adjustment?.version&&lineupKey(previous.scouting)===lineupKey(scouting)&&
        JSON.stringify(previous.evidence?.map)===JSON.stringify(record.evidence.map)&&
        JSON.stringify(previous.evidence?.roster)===JSON.stringify(record.evidence.roster)&&
@@ -101,6 +105,8 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
     const total=Number.isFinite(over)?{line:candidateTotal.line,over,under:1-over,model:candidateTotal.selected,validated:true}
       :forecastTotal({...record,probabilityA:control.pa,mapProbability:control.factorProbability,probabilityBasis:forecast.probabilityBasis});
     if(total)record.total={...total,model:total.model??'legacy-independent-maps',validated:total.validated??false};
+    const shadow=challengerForecast(record);
+    if(shadow)record.challenger=shadow;
     forecasts.set(fixture.id,record);
     events.push({type:'forecast',record});
   }
