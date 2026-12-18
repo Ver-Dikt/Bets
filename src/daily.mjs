@@ -207,6 +207,28 @@ export function compareCs2Forecast(forecast){
   probability:Math.max((probabilityA+controlA)/2,1-(probabilityA+controlA)/2)},group};
 }
 
+export const hasConfirmedCs2Format=format=>['Bo1','Bo3','Bo5','Bo7'].includes(format);
+
+export function agreedCs2Pick(forecast){
+ if(!hasConfirmedCs2Format(forecast?.format))return null;
+ const pair=compareCs2Forecast(forecast);
+ return pair?.group==='agreement'?pair.primary.team:null;
+}
+
+// Keep unresolved odds-only duplicates off the board, not out of the audit journal.
+export function distinctScheduleCards(rows){
+ const canonical=rows.filter(row=>row.id.startsWith('agenda-cs2-')&&hasConfirmedCs2Format(row.format));
+ const odds=rows.filter(row=>row.id.startsWith('oddslink-cs2-')&&!row.format&&
+  !row.winner&&!['finished','technical'].includes(row.status));
+ const hidden=new Set();
+ for(const copy of odds){
+  const candidates=canonical.filter(row=>agendaOddsLinkDuplicate(row,copy));
+  if(candidates.length!==1)continue;
+  if(odds.filter(row=>agendaOddsLinkDuplicate(candidates[0],row)).length===1)hidden.add(copy.id);
+ }
+ return rows.filter(row=>!hidden.has(row.id));
+}
+
 export function cs2ReservePick(forecast){
  const pair=compareCs2Forecast(forecast);
  if(pair&&pair.primary.probability<publishedChoiceThreshold&&

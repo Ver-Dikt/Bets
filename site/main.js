@@ -2,7 +2,7 @@ import {seriesUpdate} from './live.mjs';
 import {polymarketSeriesURL,refreshPolymarketStatus} from './polymarket-live.mjs';
 import {dailyRows,tally,reviewPeriod,totalTally,errorReview,
  confidenceBreakdown,verifiedForecastRows,forecastPrice,pricedResults,comparePublishedCs2Prices,compareCs2Market,compareCs2Blend,compareCs2Live,
- inPlayFixtures,completedToday,compareScheduleStart,todaysSchedule,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist,newestSchedule,losingStreaks,newerCs2Journal} from './daily.mjs';
+ inPlayFixtures,completedToday,compareScheduleStart,todaysSchedule,agreedCs2Pick,hasConfirmedCs2Format,distinctScheduleCards,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist,newestSchedule,losingStreaks,newerCs2Journal} from './daily.mjs';
 import {analyzeFixture,probabilitySteps} from './analysis.mjs';
 const modelNames={lightGBM:'Лайв',legacy:'Контролька'};
 const $=id=>document.getElementById(id);
@@ -23,6 +23,7 @@ const ratingModelHelp='Рассчитывает шансы по рейтингу
 const comparisonLabels={agreement:'Обе модели за одну команду от 55%',weak:'Хотя бы одна модель ниже 55%',different:'Модели выбрали разные команды'};
 const modelFavorite=choice=>choice.team?choice.team+' · '+pct(choice.probability):'Равные шансы · 50%';
 function forecastFor(fixture){
+ if(!hasConfirmedCs2Format(fixture.format))return;
  const forecast=published.get(fixture.id);
  if(forecast?.kickoff===(fixture.forecastKickoff??fixture.date)&&forecast.a===fixture.a&&forecast.b===fixture.b&&forecast.format===fixture.format&&
     forecast.probabilityBasis!=='map')return forecast;
@@ -57,8 +58,9 @@ function activeFixtures(){
   (filters.period==='all'||dayFmt.format(new Date(f.date))===tomorrow));
  const pool=filters.period==='live'?playing:filters.period==='today'?todaysSchedule(fixtures,playing,finished,now):upcoming;
  const query=$('team-search').value.trim().toLocaleLowerCase();
- return pool.filter(f=>!query||[f.a,f.b,f.tournament].some(name=>name?.toLocaleLowerCase().includes(query)))
-  .filter(f=>filters.confidence!=='picked'||Boolean(publishedWinnerPick(forecastFor(f))))
+ return distinctScheduleCards(pool).filter(f=>!query||[f.a,f.b,f.tournament].some(name=>name?.toLocaleLowerCase().includes(query)))
+  .filter(f=>filters.confidence==='all'||(filters.confidence==='agreed'
+   ?Boolean(agreedCs2Pick(forecastFor(f))):Boolean(publishedWinnerPick(forecastFor(f)))))
   .sort(compareScheduleStart);
 }
 const isCompleted=f=>f.status==='finished'||f.status==='technical';
@@ -69,13 +71,12 @@ function renderSources(){
  if(!fixtureStatus){root.append(el('div','source-warning','Нет опубликованного снимка расписания. Придумывать матчи нельзя.'));return}
  if(fixtureStatus.sources?.cs2?.ok===false)root.append(el('div','source-warning','Расписание CS2 может быть неполным.'));
  const byDate=fixtureStatus.sources?.['cs2-results'];
- const byId=fixtureStatus.sources?.['cs2-results-by-id'];
- if(byDate?.ok===false&&byId?.ok===false){
-  const last=[byDate.lastSuccessAt,byId.lastSuccessAt].filter(Boolean).sort().at(-1);
+ if(byDate?.ok===false){
+  const last=byDate.lastSuccessAt;
   const agenda=fixtureStatus.sources?.['agenda-results'];
   const available=agenda?.available??agenda?.results;
   const fallback=Number.isInteger(available)&&available>0?' Esport Agenda: '+available+' недавних итогов.':'';
-  root.append(el('div','source-warning','bo3.gg не обновил результаты.'+fallback+
+  root.append(el('div','source-warning','Дневная выгрузка результатов bo3.gg недоступна. Счётчик может быть неполным.'+fallback+
    (last?' Последняя загрузка bo3.gg · '+shortTime(last):'')));
  }
  const now=Date.now();
@@ -128,7 +129,8 @@ function renderFixtures(){
    return;
   }
   const broken=fixtureStatus?.sources?.cs2?.ok===false;
-  const title=filters.confidence==='picked'?'Нет матчей с выбором победителя':'Нет матчей в выбранном периоде';
+  const title=filters.confidence==='agreed'?'Нет матчей с согласием обеих моделей от 55%':
+   filters.confidence==='picked'?'Нет матчей с выбором победителя':'Нет матчей в выбранном периоде';
   root.append(errorBlock(title,
    broken?'Источник расписания сообщил об ошибке.':null));
   showAll();
@@ -156,7 +158,7 @@ function renderFixtures(){
    row.append(team);
    for(const p of [pair?saved.probabilityA:null,pair?saved.control.probabilityA:saved?.probabilityA]){
     const value=Number.isFinite(p)?(i?1-p:p):null;
-    row.append(el('span',value>=.55?'leader':'',pct(value)));
+    row.append(el('span',pair?.group==='agreement'&&value>=.55?'leader':'',pct(value)));
    }
    table.append(row);
   }
@@ -165,7 +167,7 @@ function renderFixtures(){
   if(f.confirmation?.length)button.append(el('div','meta','Сопоставлено с '+f.confirmation.join(', ')));
   if(pair){
    const foot=el('div','match-note');
-   foot.append(el('span',pair.group,pair.group==='agreement'?'Обе за '+pair.primary.team:pair.group==='different'?'Разные фавориты':'Есть оценка ниже 55%'),
+   foot.append(el('span',pair.group,pair.group==='agreement'?'Обе за '+pair.primary.team+' · от 55%':pair.group==='different'?'Разные фавориты':'Нет согласия от 55%'),
     el('span','',f.scouting?'Составы  •  Разбор ›':'Разбор ›'));
    button.append(foot);
   }else if(!saved){
@@ -441,6 +443,10 @@ function renderAnalysis(){
  extraEvidence(root,f);
  drawObservedCs2Lineups(root,f);
  const saved=forecastFor(f);
+ if(!hasConfirmedCs2Format(f.format)){
+  if(!isCompleted(f))root.append(paragraph('muted','Ждём подтверждённый формат серии. Прогноз временно скрыт.'));
+  return;
+ }
  const r=assessment(f);
  if(!saved){
   if(isCompleted(f))return;
@@ -463,10 +469,11 @@ function renderAnalysis(){
  const pick=publishedWinnerPick(saved);
  const reserve=cs2ReservePick(saved);
  const paired=compareCs2Forecast(saved);
- const title=pick?'ОСНОВНОЙ ВЫБОР':reserve?'РЕЗЕРВНЫЙ ВЫБОР':'ПРЕДМАТЧЕВАЯ ОЦЕНКА';
+ const title=agreedCs2Pick(saved)?'СОГЛАСИЕ МОДЕЛЕЙ':
+  pick?'ВЫБОР БЕЗ СОГЛАСИЯ МОДЕЛЕЙ':reserve?'РЕЗЕРВНАЯ ОЦЕНКА':'ПРЕДМАТЧЕВАЯ ОЦЕНКА';
  const explanation=reserve
   ?(paired.group==='different'?'Модели склоняются к разным командам. ':'')+'Главная модель ниже 55%, выбор дала Контролька.'
-  :modelNames[saved.model.split('@')[0]]??'Контролька';
+  :pick&&!agreedCs2Pick(saved)?'Нет подтверждения от обеих моделей на пороге 55%.':modelNames[saved.model.split('@')[0]]??'Контролька';
  verdict.append(el('small','',title),
   el('b','',pick?pick+' · '+pct(favoriteProbability):reserve?modelFavorite(reserve):'Без выбора победителя'),
   paragraph('',explanation+' · Снимок '+shortTime(saved.createdAt)));
