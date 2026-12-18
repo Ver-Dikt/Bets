@@ -370,9 +370,15 @@ function renderPaperLiveResults(root,day){
 }
 
 function openAnalysis(){
+ const panel=$('analysis-panel');
+ if(!matchMedia('(max-width:820px)').matches){
+  const top=panel.getBoundingClientRect().top;
+  if(top<0||top>=innerHeight)panel.scrollIntoView({block:'start'});
+  return;
+ }
  const dialog=$('sheet');
  if(!dialog.open){
-  dialog.append($('analysis-panel'));
+  dialog.append(panel);
   dialog.showModal();
  }
  $('match-detail').scrollTop=0;
