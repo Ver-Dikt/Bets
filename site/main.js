@@ -370,11 +370,12 @@ function renderPaperLiveResults(root,day){
 }
 
 function openAnalysis(){
- if(!matchMedia('(max-width:820px)').matches)return;
  const dialog=$('sheet');
- dialog.append($('analysis-panel'));
- dialog.showModal();
- dialog.scrollTop=0;
+ if(!dialog.open){
+  dialog.append($('analysis-panel'));
+  dialog.showModal();
+ }
+ $('match-detail').scrollTop=0;
 }
 $('sheet').onclose=()=>$('analysis-home').append($('analysis-panel'));
 $('close-sheet').onclick=()=>$('sheet').close();
