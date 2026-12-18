@@ -1,6 +1,6 @@
 import {seriesUpdate} from './live.mjs';
 import {polymarketSeriesURL,refreshPolymarketStatus} from './polymarket-live.mjs';
-import {dailyRows,tally,reviewPeriod,totalTally,errorReview,
+import {dailyRows,dailyWinnerBuckets,pairedFixedWindow,plusOneHalfMapOutcome,tally,reviewPeriod,totalTally,errorReview,
  confidenceBreakdown,verifiedForecastRows,forecastPrice,pricedResults,comparePublishedCs2Prices,compareCs2Market,compareCs2Blend,compareCs2Live,
  inPlayFixtures,completedToday,compareScheduleStart,todaysSchedule,agreedCs2Pick,hasConfirmedCs2Format,distinctScheduleCards,publishedWinnerPick,hasPublishedTotalPick,compareCs2Forecast,cs2ComparisonResults,cs2ReservePick,cs2CoverageResults,replayDailySelection,pariScreenshotSelections,todayWatchlist,newestSchedule,losingStreaks,newerCs2Journal} from './daily.mjs';
 import {analyzeFixture,probabilitySteps} from './analysis.mjs';
@@ -407,6 +407,21 @@ function extraEvidence(root,f){
  panel.append(paragraph('muted','Поправки на форму и замены допускаются только после проверки на завершённых матчах.'));
  root.append(panel);
 }
+function renderMarkets(root,f,saved){
+ if(!hasConfirmedCs2Format(f.format))return;
+ const price=forecastPrice(saved??{});
+ const handicap=plusOneHalfMapOutcome(f);
+ const panel=el('details'),grid=el('div','comp-grid');
+ panel.append(el('summary','','Рынки: серия, карта, фора'));
+ grid.append(compBox('Победа в серии',saved?saved.a+' '+pct(saved.probabilityA)+' / '+saved.b+' '+pct(1-saved.probabilityA):'Нет сохранённого прогноза',
+  price?'Линия '+price.bookmaker+' · '+dateLong(price.observedAt)+' МСК · '+saved.pick+' '+price.odds.toFixed(2):'Нет подтверждённой предматчевой линии'));
+ grid.append(compBox('Победа на отдельной карте','Серия не равна карте',
+   'Смотри разбор карт отдельно. Коэффициент на победу в серии сюда не переносится.'));
+ if(f.format!=='Bo1')grid.append(compBox('Фора +1,5 карты',handicap?
+  [f.a,f.b].map((team,i)=>team+': '+(handicap[i]?'зашла':'не зашла')).join(' · '):'Нет прогноза или линии',
+  handicap?'Проверка по подтверждённому счёту карт. Не результат купона.':'Доступна проверка по счёту после завершения серии.'));
+ panel.append(grid);root.append(panel);
+}
 function renderAnalysis(){
  const root=$('match-detail');root.replaceChildren();
  if(!selected){root.append(errorBlock('Выбери игру из расписания','Подробный разбор сформируется по истории именно этих команд.'));return}
@@ -443,6 +458,7 @@ function renderAnalysis(){
  extraEvidence(root,f);
  drawObservedCs2Lineups(root,f);
  const saved=forecastFor(f);
+ renderMarkets(root,f,saved);
  if(!hasConfirmedCs2Format(f.format)){
   if(!isCompleted(f))root.append(paragraph('muted','Ждём подтверждённый формат серии. Прогноз временно скрыт.'));
   return;
@@ -492,10 +508,10 @@ function renderAnalysis(){
   const prices=el('div','comp-grid');
   if(pick)prices.append(compBox('Расчётный порог BETS', (1/favoriteProbability).toFixed(2),'1 ÷ вероятность BETS · '+pick));
   if(price){
-   prices.append(compBox(price.bookmaker+' · '+shortTime(price.observedAt),price.odds.toFixed(2),
+   prices.append(compBox('Победа в серии · '+price.bookmaker+' · '+shortTime(price.observedAt),price.odds.toFixed(2),
     saved.pick+' · '+(price.provider?price.provider+' · ':'')+'Снимок до старта · Для безубыточности нужно '+pct(price.breakEven)),
     compBox('Ожидаемая доходность по модели',pct(price.expectedReturn)));
-  }else prices.append(compBox('Коэффициент букмекера','—','Снимок линии до матча отсутствует'));
+  }else prices.append(compBox('Коэффициент на серию','—','Снимок линии до матча отсутствует'));
   root.append(prices);
  }
  const total=saved.total;
@@ -889,11 +905,28 @@ function renderDaily(root){
  root.append(paragraph('muted','Записано: '+status.total+' · Сверено: '+rows.length+
   ' · До старта: '+status.upcoming+' · Ждут результата: '+status.pending+
   (status.technical?' · Технический результат: '+status.technical:'')));
- const picks=rows.filter(({forecast})=>publishedWinnerPick(forecast));
+ const sourceRows=['cs2-results','cs2-results-by-id','agenda-results'].map(key=>fixtureStatus?.sources?.[key]).filter(Boolean);
+ const resultStamp=sourceRows.map(s=>s.lastSuccessAt??(s.ok?s.checkedAt:null)).filter(Boolean).sort().at(-1);
+ const dateFeed=fixtureStatus?.sources?.['cs2-results'];
+ const resultHealth=dateFeed?.ok===false||dateFeed?.partial===true;
+ root.append(paragraph('muted','Итоги источников: '+(resultStamp?dateLong(resultStamp)+' МСК':'нет подтверждённого обновления')+
+  (resultHealth?' · Дневная лента неполная, часть результатов может запаздывать.':'')));
+ const buckets=dailyWinnerBuckets(recordedRows);
+ const picks=rows.filter(({forecast})=>hasConfirmedCs2Format(forecast.format)&&publishedWinnerPick(forecast));
  const t=tally(picks), grid=el('div','comp-grid');
- grid.append(compBox('Сверенные прогнозы победителя',t.total),compBox('Попадания',t.won),compBox('Промахи',t.lost),
-  compBox('Точность',t.total?pct(t.won/t.total):'—'));
- if(rows.length>picks.length)grid.append(compBox('Без выбора победителя',rows.length-picks.length,'Модельная вероятность ниже 55%'));
+ grid.append(compBox('Сверенные прогнозы победителя',t.total),compBox('Точность',t.total?pct(t.won/t.total):'—'));
+ const labels={won:'Попадания',lost:'Промахи',pending:'Ждут результата',technical:'Технический итог',upcoming:'До старта',noPick:'Без опубликованного выбора'};
+ for(const [key,label] of Object.entries(labels)){
+  const group=buckets[key];const section=el('details');
+  section.append(el('summary','',''+label+' · '+group.length));
+  if(!group.length)section.append(paragraph('muted','Нет матчей в выбранном периоде.'));
+  for(const {forecast:f,winner,source} of group){
+   const detail=(key==='noPick'?'Без выбора':f.pick+' · '+pct(f.probability))+
+    (winner?' · Победитель: '+winner:'')+(source?' · '+source:'');
+   section.append(compBox(shortTime(f.kickoff)+' · '+f.a+' — '+f.b,detail));
+  }
+  grid.append(section);
+ }
  root.append(grid);
  const activeWinner=research?.games?.cs2?.winner;
  const activeVersion=activeWinner?.approved&&research.version?activeWinner.selected+'@'+research.version:null;
@@ -918,6 +951,18 @@ function renderDaily(root){
   check.append(grid,paragraph('muted','Сравнение на одних и тех же сериях без порога 55%. При равных шансах попадание не засчитывается. Для Brier меньше — лучше.'));
   root.append(check);
  }
+ const fixed=pairedFixedWindow(currentModelRows,journal);
+ const fixedPanel=el('details'),fixedGrid=el('div','comp-grid');
+ fixedPanel.append(el('summary','','Снимок за 60–120 минут до старта · '+fixed.all.n+' серий'),
+  paragraph('muted','Одна сохранённая запись на серию, ближайшая к 90 минутам. Сравнение на одних и тех же матчах. Brier: меньше значит точнее вероятности.'));
+ for(const [label,x,market] of [['Обе модели',fixed.all,false],['Модели и линия без маржи',fixed.priced,true],
+  ['Есть данные по обоим составам',fixed.lineups.confirmed,false],['Не хватает составов',fixed.lineups.missing,false],
+  ['Доступен выбор карт или учтены карты',fixed.maps.observed,false],['Нет этих данных по картам',fixed.maps.missing,false]]){
+  fixedGrid.append(compBox(label,x.n+' серий',x.n?'Лайв '+(x.primary/x.n).toFixed(3)+' · Контролька '+(x.control/x.n).toFixed(3)+
+   (market?' · Линия '+(x.market/x.n).toFixed(3):''):'Пока нет сверенных записей'));
+ }
+ fixedPanel.append(fixedGrid,paragraph('muted','Наличие данных по составам и картам не доказывает, что они улучшили модель. Для этого нужна отдельная проверка на новых сериях.'));
+ root.append(fixedPanel);
  const marketComparison=compareCs2Market(currentModelRows,journal);
  renderMarketSplits(root,marketComparison);
  renderPublishedPrices(root,comparePublishedCs2Prices(recordedRows,journal));

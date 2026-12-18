@@ -139,7 +139,32 @@ export function dailyRows({day,from=day,fixtures,journal,matches,brief,mus={},no
   const importance=row=>Number(Boolean(row.winner||row.technical))*4+Number(Boolean(row.forecast))*2+Number(activeIds.has(row.event.id));
   duplicates.add(importance(odds)>importance(main)?main:odds);
  }
- const authoritative=rows.filter(row=>row.forecast?.game==='cs2'&&
+ // Historical provider aliases can survive after both cards leave today's schedule.
+ // Match only a unique bo3.gg ↔ Agenda record; preserve technical conflicts and distinct rematches.
+ const historicalBo3=rows.filter(row=>/^bo3-\d+$/.test(row.event.id)&&row.forecast?.format&&!duplicates.has(row));
+ const historicalAgenda=agenda.filter(row=>row.forecast?.format&&!duplicates.has(row));
+ const key=row=>{
+  const f=row.forecast;
+  return [moscowDay(f.kickoff),...[f.a,f.b].map(n=>teamKey('cs2',n)).sort()].join('|');
+ };
+ const index=group=>{
+  const map=new Map();
+  for(const row of group){const k=key(row);if(!map.has(k))map.set(k,[]);map.get(k).push(row);}
+  return map;
+ };
+ const bo3Index=index(historicalBo3), agendaIndex=index(historicalAgenda);
+ for(const left of historicalBo3){
+  const k=key(left);
+  const links=(agendaIndex.get(k)??[]).filter(row=>matchingCs2ReportEntries(left.forecast,row.forecast));
+  if(links.length!==1)continue;
+  const [right]=links;
+  if((bo3Index.get(k)??[]).filter(row=>matchingCs2ReportEntries(row.forecast,right.forecast)).length!==1)continue;
+  if((left.technical!==right.technical&&(left.technical||right.technical))||
+   (left.winner&&right.winner&&teamKey('cs2',left.winner)!==teamKey('cs2',right.winner)))continue;
+  // Do not discard the only verified result. A verified bo3.gg row wins ties.
+  duplicates.add(right.winner&&!left.winner?left:right);
+ }
+ const authoritative=rows.filter(row=>row.forecast?.game==='cs2'&&!duplicates.has(row)&&
   (row.technical||row.winner||activeIds.has(row.event.id)));
  return rows.filter(row=>{
   if(duplicates.has(row))return false;
@@ -147,6 +172,30 @@ export function dailyRows({day,from=day,fixtures,journal,matches,brief,mus={},no
   const links=authoritative.filter(other=>matchingCs2ReportEntries(row.forecast,other.forecast));
   return links.length!==1;
  }).sort((a,b)=>Date.parse(a.event.date)-Date.parse(b.event.date));
+}
+
+// A handicap check is an observed map result, not a series-winner prediction.
+export function plusOneHalfMapOutcome(fixture){
+ const max=Number(fixture?.format?.slice(2));
+ const score=fixture?.score;
+ if(fixture?.status!=='finished'||![3,5,7].includes(max)||!Array.isArray(score)||score.length!==2||
+  score.some(n=>!Number.isInteger(n)||n<0))return null;
+ const target=(max+1)/2;
+ const winnerIndex=fixture.winner===fixture.a?0:fixture.winner===fixture.b?1:-1;
+ if(winnerIndex<0||score[winnerIndex]!==target||score[1-winnerIndex]>=target)return null;
+ return score.map((n,i)=>n+1.5>score[1-i]);
+}
+
+export function dailyWinnerBuckets(rows){
+ const groups={won:[],lost:[],pending:[],technical:[],upcoming:[],noPick:[]};
+ for(const row of rows){
+  if(row.technical){groups.technical.push(row);continue;}
+  const pick=hasConfirmedCs2Format(row.forecast?.format)&&publishedWinnerPick(row.forecast);
+  if(!pick){groups.noPick.push(row);continue;}
+  const key=row.winner?row.winner===pick?'won':'lost':row.upcoming?'upcoming':'pending';
+  groups[key].push(row);
+ }
+ return groups;
 }
 
 export function tally(rows, pick=row=>row.forecast?.pick){
@@ -227,6 +276,53 @@ export function distinctScheduleCards(rows){
   if(odds.filter(row=>agendaOddsLinkDuplicate(candidates[0],row)).length===1)hidden.add(copy.id);
  }
  return rows.filter(row=>!hidden.has(row.id));
+}
+
+// Only compare records that existed 60–120 minutes before the same scheduled start.
+export function isFixedPrematchWindow(kickoff, createdAt){
+ const lead=(Date.parse(kickoff)-Date.parse(createdAt))/60000;
+ return lead>=60&&lead<=120;
+}
+
+export function pairedFixedWindow(rows,journal){
+ const known=new Map(verifiedForecastRows(rows,'cs2').filter(({forecast:f})=>hasConfirmedCs2Format(f.format))
+  .map(row=>[row.forecast.fixtureId,row]));
+ const samples=new Map();
+ for(const {type,record:f} of journal){
+  if(type!=='forecast'||!f||!isFixedPrematchWindow(f.kickoff,f.createdAt)||f.probabilityBasis==='map')continue;
+  const row=known.get(f.fixtureId),base=row?.forecast,pair=compareCs2Forecast(f);
+  if(!base||!pair||f.kickoff!==base.kickoff||f.a!==base.a||f.b!==base.b||f.format!==base.format||f.model!==base.model)continue;
+  const key=f.fixtureId, distance=Math.abs((Date.parse(f.kickoff)-Date.parse(f.createdAt))/60000-90);
+  const old=samples.get(key);
+  if(old&&(old.distance<distance||old.distance===distance&&Date.parse(old.f.createdAt)<=Date.parse(f.createdAt)))continue;
+  samples.set(key,{f,pair,actual:Number(row.winner===f.a),distance});
+ }
+ const empty=()=>({n:0,primary:0,control:0,market:0,primaryHits:0,controlHits:0});
+ const all=empty(),priced=empty(),lineups={confirmed:empty(),missing:empty()},maps={observed:empty(),missing:empty()};
+ const add=(target,{f,pair,actual},market)=>{
+  target.n++;
+  target.primary+=(f.probabilityA-actual)**2;
+  target.control+=(f.control.probabilityA-actual)**2;
+  if(market!==undefined)target.market+=(market-actual)**2;
+  target.primaryHits+=Number(Boolean(pair.primary.team)&&pair.primary.team===(actual?f.a:f.b));
+  target.controlHits+=Number(Boolean(pair.reference.team)&&pair.reference.team===(actual?f.a:f.b));
+ };
+ for(const sample of samples.values()){
+  const {f}=sample;
+  const scouting=Date.parse(f.scouting?.observedAt)<=Date.parse(f.createdAt)?f.scouting:null;
+  const withLineups=f.profileEvidence?.length===2&&f.profileEvidence.every(p=>p?.players?.length>=5)||
+   scouting?.teams?.length===2&&scouting.teams.every(p=>p?.players?.length>=5);
+  const withMaps=Boolean(scouting?.veto?.length||f.evidence?.map?.weight>0);
+  add(all,sample);
+  add(lineups[withLineups?'confirmed':'missing'],sample);
+  add(maps[withMaps?'observed':'missing'],sample);
+  if(forecastPrice(f)&&f.odds?.length===2&&f.odds.every(o=>Number.isFinite(o)&&o>1)&&
+     Date.parse(f.createdAt)-Date.parse(f.oddsObservedAt)<=60*60000){
+   const [a,b]=f.odds.map(o=>1/o);
+   add(priced,sample,a/(a+b));
+  }
+ }
+ return {all,priced,lineups,maps};
 }
 
 export function cs2ReservePick(forecast){

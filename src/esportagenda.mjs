@@ -137,7 +137,8 @@ export function agendaResultCandidates(forecasts,events,fixtures,completed,at){
  for(const row of forecasts)if(active(row.fixtureId))candidates.set(row.fixtureId,row);
  return [...candidates.values()].filter(row=>{
   const kickoff=Date.parse(row.kickoff);
-  return at-kickoff>=45*60000&&at-kickoff<=72*3600000&&Date.parse(row.createdAt)<=kickoff;
+  const window=forecastIds.has(row.fixtureId)?7*24:72;
+  return at-kickoff>=45*60000&&at-kickoff<=window*3600000&&Date.parse(row.createdAt)<=kickoff;
  }).sort((a,b)=>Number(forecastIds.has(b.fixtureId))-Number(forecastIds.has(a.fixtureId))||
   Date.parse(b.kickoff)-Date.parse(a.kickoff));
 }
@@ -145,7 +146,10 @@ export function agendaResultCandidates(forecasts,events,fixtures,completed,at){
 export async function collectAgendaResults(records,{request=fetch,at=Date.now(),notFoundBefore={}}={}){
  const notFound=Object.fromEntries(Object.entries(notFoundBefore).filter(([id,time])=>
   /^agenda-cs2-\d+$/.test(id)&&at-Date.parse(time)>=0&&at-Date.parse(time)<6*3600000));
- const candidates=records.filter(row=>/^agenda-cs2-\d+$/.test(row.fixtureId)&&!notFound[row.fixtureId]).slice(0,40);
+ const eligible=records.filter(row=>/^agenda-cs2-\d+$/.test(row.fixtureId)&&!notFound[row.fixtureId]);
+ const old=eligible.filter(row=>at-Date.parse(row.kickoff)>72*3600000).slice(0,8);
+ const fresh=eligible.filter(row=>!old.includes(row)&&!(at-Date.parse(row.kickoff)>72*3600000));
+ const candidates=[...fresh.slice(0,40-old.length),...old];
  const results=[];
  let failed=0;
  const failures={};

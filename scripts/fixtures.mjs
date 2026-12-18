@@ -263,7 +263,7 @@ try{
 }catch(error){status.faceit={ok:false,source:'FACEIT',error:error.message};}
 const {bulk,specific}=await agendaResults;
 const agendaCompleted=[...new Map([...retainedAgenda,...bulk.results,...specific.results]
- .filter(row=>Date.parse(row.date)>=agendaAt-72*3600000).map(row=>[row.id,row])).values()];
+ .filter(row=>Date.parse(row.date)>=agendaAt-7*24*3600000).map(row=>[row.id,row])).values()];
 const trackedById=new Map(tracked.map(row=>[row.fixtureId,row]));
 for(const final of agendaCompleted){
  const record=trackedById.get(final.id);

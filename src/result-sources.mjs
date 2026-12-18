@@ -9,7 +9,9 @@ export function latestUnresolved(events,at){
  return [...forecasts.values()].filter(row=>{
   const age=at-Date.parse(row.kickoff);
   // Recheck settled CS2 rows too: later feed snapshots can identify a forfeit.
-  return age>0&&age<=72*3600000&&(row.game==='cs2'||!settled.has(row.fixtureId));
+  const answered=settled.has(row.fixtureId);
+  const window=row.game==='cs2'&&!answered?7*24:72;
+  return age>0&&age<=window*3600000&&(row.game==='cs2'||!answered);
  }).sort((a,b)=>Number(settled.has(a.fixtureId))-Number(settled.has(b.fixtureId))||
   Date.parse(a.kickoff)-Date.parse(b.kickoff));
 }
