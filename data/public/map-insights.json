@@ -1,497 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T05:28:02.174452+00:00",
+  "generatedAt": "2026-12-19T12:31:39.279086+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
   "historicalMaps": 34155,
   "insights": {
-    "agenda-cs2-1881108": {
-      "status": "insufficient-maps",
-      "teamAMaps": 4,
-      "teamBMaps": 3,
-      "required": 10
-    },
-    "oddslink-cs2-cs2%3Aabyssal-blazingbeavers%3A2026-12-19": {
-      "status": "insufficient-maps",
-      "teamAMaps": 126,
-      "teamBMaps": 3,
-      "required": 10
-    },
-    "oddslink-cs2-cs2%3Ajade-madlikewizards%3A2026-12-19": {
-      "status": "missing-team-identifiers"
-    },
-    "agenda-cs2-1856463": {
-      "status": "map-analysis",
-      "teamAMaps": 437,
-      "teamBMaps": 66,
-      "teamIds": [
-        "1406",
-        "25265"
-      ],
-      "availableAt": "2026-12-19T05:28:01.993300+00:00",
-      "format": "Bo3",
-      "maps": [
-        {
-          "map": "Dust2",
-          "probA": 0.5571852274503172,
-          "mapsA": 121,
-          "mapsB": 15
-        },
-        {
-          "map": "Mirage",
-          "probA": 0.4927905257055801,
-          "mapsA": 1,
-          "mapsB": 20
-        },
-        {
-          "map": "Ancient",
-          "probA": 0.5172906210693683,
-          "mapsA": 84,
-          "mapsB": 7
-        },
-        {
-          "map": "Cache",
-          "probA": 0.44251886987490824,
-          "mapsA": 17,
-          "mapsB": 9
-        },
-        {
-          "map": "Nuke",
-          "probA": 0.4884222547960416,
-          "mapsA": 78,
-          "mapsB": 4
-        },
-        {
-          "map": "Inferno",
-          "probA": 0.5550613953761171,
-          "mapsA": 54,
-          "mapsB": 2
-        },
-        {
-          "map": "Anubis",
-          "probA": 0.596219401018043,
-          "mapsA": 37,
-          "mapsB": 9
-        }
-      ],
-      "lastMap": "2026-12-04T19:17:45.000Z",
-      "model": "Map Elo v2",
-      "confirmedVeto": false,
-      "scenarios": [
-        [
-          "Dust2",
-          "Nuke",
-          "Ancient"
-        ],
-        [
-          "Nuke",
-          "Dust2",
-          "Ancient"
-        ]
-      ],
-      "vetoEstimate": [
-        "Dust2",
-        "Nuke",
-        "Ancient"
-      ],
-      "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора.",
-      "seriesProbabilityA": 0.5314719470680865
-    },
-    "agenda-cs2-1868399": {
-      "status": "missing-team-identifiers"
-    },
-    "dust-cs2-2401355": {
-      "status": "missing-team-identifiers"
-    },
-    "agenda-cs2-1856465": {
-      "status": "map-analysis",
-      "teamAMaps": 388,
-      "teamBMaps": 342,
-      "teamIds": [
-        "10703",
-        "16724"
-      ],
-      "availableAt": "2026-12-19T05:28:01.993300+00:00",
-      "format": "Bo3",
-      "maps": [
-        {
-          "map": "Dust2",
-          "probA": 0.5112489802348867,
-          "mapsA": 81,
-          "mapsB": 82
-        },
-        {
-          "map": "Mirage",
-          "probA": 0.5816231097495749,
-          "mapsA": 54,
-          "mapsB": 46
-        },
-        {
-          "map": "Ancient",
-          "probA": 0.5971633935208435,
-          "mapsA": 89,
-          "mapsB": 40
-        },
-        {
-          "map": "Cache",
-          "probA": 0.554102178896329,
-          "mapsA": 31,
-          "mapsB": 22
-        },
-        {
-          "map": "Nuke",
-          "probA": 0.5989418327192786,
-          "mapsA": 55,
-          "mapsB": 26
-        },
-        {
-          "map": "Inferno",
-          "probA": 0.3089413220957255,
-          "mapsA": 2,
-          "mapsB": 52
-        },
-        {
-          "map": "Anubis",
-          "probA": 0.4160138382679041,
-          "mapsA": 19,
-          "mapsB": 45
-        }
-      ],
-      "lastMap": "2026-12-04T19:17:45.000Z",
-      "model": "Map Elo v2",
-      "confirmedVeto": false,
-      "scenarios": [
-        [
-          "Ancient",
-          "Anubis",
-          "Cache"
-        ],
-        [
-          "Anubis",
-          "Ancient",
-          "Cache"
-        ]
-      ],
-      "vetoEstimate": [
-        "Ancient",
-        "Anubis",
-        "Cache"
-      ],
-      "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора.",
-      "seriesProbabilityA": 0.5345226940720105
-    },
-    "agenda-cs2-1868404": {
-      "status": "map-analysis",
-      "teamAMaps": 83,
-      "teamBMaps": 126,
-      "teamIds": [
-        "22861",
-        "22418"
-      ],
-      "availableAt": "2026-12-19T05:28:01.993300+00:00",
-      "format": "Bo3",
-      "maps": [
-        {
-          "map": "Dust2",
-          "probA": 0.41101238445399435,
-          "mapsA": 15,
-          "mapsB": 2
-        },
-        {
-          "map": "Mirage",
-          "probA": 0.591971838276589,
-          "mapsA": 9,
-          "mapsB": 15
-        },
-        {
-          "map": "Ancient",
-          "probA": 0.5184870178012668,
-          "mapsA": 27,
-          "mapsB": 32
-        },
-        {
-          "map": "Cache",
-          "probA": 0.546850856255669,
-          "mapsA": 6,
-          "mapsB": 21
-        },
-        {
-          "map": "Nuke",
-          "probA": 0.5205150700858038,
-          "mapsA": 9,
-          "mapsB": 20
-        },
-        {
-          "map": "Inferno",
-          "probA": 0.6097361803418236,
-          "mapsA": 6,
-          "mapsB": 18
-        },
-        {
-          "map": "Anubis",
-          "probA": 0.5429347462849157,
-          "mapsA": 6,
-          "mapsB": 13
-        }
-      ],
-      "lastMap": "2026-12-04T19:17:45.000Z",
-      "model": "Map Elo v2",
-      "confirmedVeto": false,
-      "scenarios": [
-        [
-          "Mirage",
-          "Ancient",
-          "Anubis"
-        ],
-        [
-          "Ancient",
-          "Mirage",
-          "Anubis"
-        ]
-      ],
-      "vetoEstimate": [
-        "Mirage",
-        "Ancient",
-        "Anubis"
-      ],
-      "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора.",
-      "seriesProbabilityA": 0.5765507985702297
-    },
-    "agenda-cs2-1865429": {
-      "status": "map-analysis",
-      "teamAMaps": 396,
-      "teamBMaps": 125,
-      "teamIds": [
-        "10493",
-        "22734"
-      ],
-      "availableAt": "2026-12-19T05:28:01.993300+00:00",
-      "format": "Bo3",
-      "maps": [
-        {
-          "map": "Dust2",
-          "probA": 0.3969193468635255,
-          "mapsA": 1,
-          "mapsB": 28
-        },
-        {
-          "map": "Mirage",
-          "probA": 0.4882001887585321,
-          "mapsA": 62,
-          "mapsB": 19
-        },
-        {
-          "map": "Ancient",
-          "probA": 0.5893308984992269,
-          "mapsA": 70,
-          "mapsB": 23
-        },
-        {
-          "map": "Cache",
-          "probA": 0.6511731988938398,
-          "mapsA": 27,
-          "mapsB": 11
-        },
-        {
-          "map": "Nuke",
-          "probA": 0.5931018732911584,
-          "mapsA": 69,
-          "mapsB": 11
-        },
-        {
-          "map": "Inferno",
-          "probA": 0.6027157187001072,
-          "mapsA": 74,
-          "mapsB": 2
-        },
-        {
-          "map": "Anubis",
-          "probA": 0.6655050990385952,
-          "mapsA": 37,
-          "mapsB": 28
-        }
-      ],
-      "lastMap": "2026-12-04T19:17:45.000Z",
-      "model": "Map Elo v2",
-      "confirmedVeto": false,
-      "scenarios": [
-        [
-          "Cache",
-          "Mirage",
-          "Nuke"
-        ],
-        [
-          "Mirage",
-          "Cache",
-          "Nuke"
-        ]
-      ],
-      "vetoEstimate": [
-        "Cache",
-        "Mirage",
-        "Nuke"
-      ],
-      "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора.",
-      "seriesProbabilityA": 0.6165697835473972
-    },
-    "agenda-cs2-1865430": {
-      "status": "map-analysis",
-      "teamAMaps": 223,
-      "teamBMaps": 260,
-      "teamIds": [
-        "1539",
-        "2720"
-      ],
-      "availableAt": "2026-12-19T05:28:01.993300+00:00",
-      "format": "Bo3",
-      "maps": [
-        {
-          "map": "Dust2",
-          "probA": 0.4221769054385847,
-          "mapsA": 44,
-          "mapsB": 67
-        },
-        {
-          "map": "Mirage",
-          "probA": 0.4854900141024936,
-          "mapsA": 57,
-          "mapsB": 38
-        },
-        {
-          "map": "Ancient",
-          "probA": 0.5184186389401534,
-          "mapsA": 51,
-          "mapsB": 47
-        },
-        {
-          "map": "Cache",
-          "probA": 0.4337355804456395,
-          "mapsA": 7,
-          "mapsB": 23
-        },
-        {
-          "map": "Nuke",
-          "probA": 0.42276079807878136,
-          "mapsA": 20,
-          "mapsB": 35
-        },
-        {
-          "map": "Inferno",
-          "probA": 0.4354554544003111,
-          "mapsA": 26,
-          "mapsB": 1
-        },
-        {
-          "map": "Anubis",
-          "probA": 0.3584266780072344,
-          "mapsA": 2,
-          "mapsB": 24
-        }
-      ],
-      "lastMap": "2026-12-04T19:17:45.000Z",
-      "model": "Map Elo v2",
-      "confirmedVeto": false,
-      "scenarios": [
-        [
-          "Mirage",
-          "Dust2",
-          "Cache"
-        ],
-        [
-          "Dust2",
-          "Mirage",
-          "Cache"
-        ]
-      ],
-      "vetoEstimate": [
-        "Mirage",
-        "Dust2",
-        "Cache"
-      ],
-      "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора.",
-      "seriesProbabilityA": 0.42085090314943435
-    },
-    "agenda-cs2-1865624": {
-      "status": "map-analysis",
-      "teamAMaps": 63,
-      "teamBMaps": 257,
-      "teamIds": [
-        "24929",
-        "330"
-      ],
-      "availableAt": "2026-12-19T05:28:01.993300+00:00",
-      "format": "Bo3",
-      "maps": [
-        {
-          "map": "Dust2",
-          "probA": 0.4672100534961091,
-          "mapsA": 11,
-          "mapsB": 60
-        },
-        {
-          "map": "Mirage",
-          "probA": 0.45631895875731066,
-          "mapsA": 11,
-          "mapsB": 37
-        },
-        {
-          "map": "Ancient",
-          "probA": 0.40088163047648595,
-          "mapsA": 7,
-          "mapsB": 49
-        },
-        {
-          "map": "Cache",
-          "probA": 0.4936928508577061,
-          "mapsA": 3,
-          "mapsB": 6
-        },
-        {
-          "map": "Nuke",
-          "probA": 0.43952917152807724,
-          "mapsA": 10,
-          "mapsB": 11
-        },
-        {
-          "map": "Inferno",
-          "probA": 0.41309055137009904,
-          "mapsA": 0,
-          "mapsB": 29
-        },
-        {
-          "map": "Anubis",
-          "probA": 0.6941947771225854,
-          "mapsA": 21,
-          "mapsB": 16
-        }
-      ],
-      "lastMap": "2026-12-04T19:17:45.000Z",
-      "model": "Map Elo v2",
-      "confirmedVeto": false,
-      "scenarios": [
-        [
-          "Cache",
-          "Inferno",
-          "Mirage"
-        ],
-        [
-          "Inferno",
-          "Cache",
-          "Mirage"
-        ]
-      ],
-      "vetoEstimate": [
-        "Cache",
-        "Inferno",
-        "Mirage"
-      ],
-      "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора. По одной из карт у команды нет истории. Поправка отключена."
-    },
-    "agenda-cs2-1882360": {
-      "status": "missing-team-identifiers"
-    },
-    "dust-cs2-2401356": {
-      "status": "missing-team-identifiers"
-    },
     "agenda-cs2-1865091": {
       "status": "insufficient-maps",
       "teamAMaps": 9,
@@ -506,7 +18,7 @@
         "627",
         "1059"
       ],
-      "availableAt": "2026-12-19T05:28:01.993300+00:00",
+      "availableAt": "2026-12-19T12:31:39.036284+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -575,6 +87,9 @@
       "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора.",
       "seriesProbabilityA": 0.5398353609059547
     },
+    "agenda-cs2-1868406": {
+      "status": "missing-team-identifiers"
+    },
     "agenda-cs2-1882370": {
       "status": "missing-team-identifiers"
     },
@@ -586,7 +101,7 @@
         "19186",
         "759"
       ],
-      "availableAt": "2026-12-19T05:28:01.993300+00:00",
+      "availableAt": "2026-12-19T12:31:39.036284+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -674,7 +189,7 @@
         "9847",
         "8221"
       ],
-      "availableAt": "2026-12-19T05:28:01.993300+00:00",
+      "availableAt": "2026-12-19T12:31:39.036284+00:00",
       "format": "Bo5",
       "maps": [
         {
@@ -749,6 +264,9 @@
       "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора.",
       "seriesProbabilityA": 0.35534102095439407
     },
+    "agenda-cs2-1883265": {
+      "status": "missing-team-identifiers"
+    },
     "agenda-cs2-1875139": {
       "status": "map-analysis",
       "teamAMaps": 238,
@@ -757,7 +275,7 @@
         "21012",
         "814"
       ],
-      "availableAt": "2026-12-19T05:28:01.993300+00:00",
+      "availableAt": "2026-12-19T12:31:39.036284+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -834,17 +352,29 @@
     "agenda-cs2-1882362": {
       "status": "missing-team-identifiers"
     },
+    "oddslink-cs2-cs2%3A1winglab-fortress%3A2026-12-19": {
+      "status": "missing-team-identifiers"
+    },
     "agenda-cs2-1871770": {
       "status": "missing-team-identifiers"
     },
-    "oddslink-cs2-cs2%3Afarmville-kairo%3A2026-12-20": {
+    "agenda-cs2-1873592": {
       "status": "missing-team-identifiers"
     },
-    "polymarket-cs2-cs2-mars-feet67-2026-12-19": {
+    "agenda-cs2-1877805": {
       "status": "insufficient-maps",
       "teamAMaps": 255,
       "teamBMaps": 2,
       "required": 10
+    },
+    "agenda-cs2-1877806": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1881109": {
+      "status": "missing-team-identifiers"
+    },
+    "oddslink-cs2-cs2%3Akazakhstan-lithuania%3A2026-12-20": {
+      "status": "missing-team-identifiers"
     },
     "oddslink-cs2-cs2%3Aglitch-phantom%3A2026-12-20": {
       "status": "missing-team-identifiers"
@@ -860,7 +390,7 @@
         "2719",
         "441"
       ],
-      "availableAt": "2026-12-19T05:28:01.993300+00:00",
+      "availableAt": "2026-12-19T12:31:39.036284+00:00",
       "format": null,
       "maps": [
         {
@@ -910,6 +440,12 @@
       "model": "Map Elo v2",
       "confirmedVeto": false,
       "caution": "Недостаточно данных о формате или наборе карт."
+    },
+    "oddslink-cs2-cs2%3Adnk-haze%3A2026-12-20": {
+      "status": "insufficient-maps",
+      "teamAMaps": 2,
+      "teamBMaps": 52,
+      "required": 10
     },
     "oddslink-cs2-cs2%3Awwteam-y27%3A2026-12-23": {
       "status": "missing-team-identifiers"
