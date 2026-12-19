@@ -6,7 +6,7 @@ import {matchCsResults} from '../src/cs-results.mjs';
 import {matchDotaResults} from '../src/dota-series.mjs';
 import {seriesChance,seriesUpdate,forecastTotal} from '../src/live.mjs';
 import {appendJournal, verifyJournal} from './journal-integrity.mjs';
-import {isFixedPrematchWindow,hasConfirmedCs2Format} from '../src/daily.mjs';
+import {isFixedPrematchWindow,hasConfirmedCs2Format,publishedWinnerPick} from '../src/daily.mjs';
 import {challengerForecast,challengerVersion} from '../src/research-challenger.mjs';
 
 export function adjustOpponents(p,gap,weight){
@@ -75,7 +75,17 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
       continue;
     }
     const control=forecast.result;
-    const selected=challenger?.approved&&Number.isFinite(challenger.probabilities[challenger.selected]);
+    const candidate=challenger?.approved&&Number.isFinite(challenger.probabilities[challenger.selected]);
+    const incomingGap=fixture.game==='cs2'&&candidate&&challenger.selected==='lightGBM'?challenger.evidence?.opponentGap:null;
+    const incomingA=candidate?adjustOpponents(challenger.probabilities[challenger.selected],incomingGap,.15):null;
+    const previousPick=publishedWinnerPick(previous);
+    // A feed/model becoming available isn't new evidence that justifies reversing a published pick.
+    // Once held, do not release the guard just because the fallback confidence dips.
+    const holdFallback=sameFixture&&fixture.game==='cs2'&&hasConfirmedCs2Format(fixture.format)&&
+      (previous.modelSwitchHeld===true||
+       (candidate&&previous.model===control.model&&previousPick&&
+        previousPick!==(incomingA>=.5?fixture.a:fixture.b)));
+    const selected=candidate&&!holdFallback;
     const base=selected?challenger.probabilities[challenger.selected]:control.pa;
     const gap=selected&&fixture.game==='cs2'&&challenger.selected==='lightGBM'?challenger.evidence?.opponentGap:null;
     const pa=adjustOpponents(base,gap,.15);
@@ -87,7 +97,7 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
     let record={regime:"maps-v2",id:fixture.id+'@'+recordedAt,fixtureId:fixture.id,game:fixture.game,
       a:fixture.a,b:fixture.b,pick,probability:Math.max(pa,1-pa),probabilityA:pa,mapProbability:selected?null:control.factorProbability,probabilityBasis,
       rosters,format:fixture.format,tournament:fixture.tournament,kickoff:fixture.date,createdAt:recordedAt,model,actual:null,
-      source:fixture.source, providerIds:fixture.providerIds, research:challenger,
+      source:fixture.source, sourceUrl:fixture.sourceUrl, modelSwitchHeld:holdFallback?true:undefined, providerIds:fixture.providerIds, research:challenger,
       control:challenger?{probabilityA:controlA,model:control.model}:undefined,
       adjustment,scouting:scouting??undefined,
       profileEvidence:fixture.rosters?.map(profile=>profile&&Date.parse(profile.observedAt)<=time?profile:null),
@@ -114,7 +124,14 @@ export function updateJournal(before, fixtures, history, series, recordedAt, map
   const all=[...forecasts.values()].filter(record=>record.probabilityBasis!=='map');
   const needsLink=all.filter(record=>!finished.some(row=>row.id===record.fixtureId));
   const completed=[...history,...finished,...matchCsResults(needsLink,history),...matchDotaResults(needsLink,history),...reviewed];
-  const result=reconcilePaper(all.filter(p=>!technical.has(p.fixtureId)),completed,recordedAt);
+  // A manually verified forfeit can supersede an automatic score, not rewrite it.
+  // Validate reviewed entries in isolation (conflicting reviews still fail closed).
+  const eligible=all.filter(p=>!technical.has(p.fixtureId));
+  const overrides=reconcilePaper(eligible,reviewed.filter(r=>r.manualTechnical===true),recordedAt)
+    .records.filter(r=>r.technical);
+  const overridden=new Set(overrides.map(r=>r.fixtureId));
+  const result=reconcilePaper(eligible.filter(r=>!overridden.has(r.fixtureId)),completed,recordedAt);
+  result.records.unshift(...overrides);
   for(const record of result.records){
     if(record.technical){
       technical.add(record.fixtureId);

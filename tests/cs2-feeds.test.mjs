@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {exchangeLines,attachExchange,dustDetail,dustList,dustEvidence} from '../src/cs2-feeds.mjs';
+import {exchangeLines,attachExchange,dustDetail,dustDirectBo1,dustList,dustEvidence} from '../src/cs2-feeds.mjs';
 import {adjustOpponents} from '../scripts/journal.mjs';
 import {parseAgenda} from '../src/esportagenda.mjs';
 import {sameTeams} from '../src/team-names.mjs';
@@ -75,4 +75,45 @@ test('fresh opponent evidence and prestart checks append once even inside six ho
  assert.equal(last.events.length,3);
  assert.deepEqual(step(last,20,-.4),last);
  assert.deepEqual(step(last,60,.5),last);
+});
+
+test('a later model cannot reverse a published fallback pick just by becoming available',async()=>{
+ const {updateJournal}=await import('../scripts/journal.mjs');
+ const history=Array.from({length:24},(_,i)=>({id:'s'+i,discipline:'cs2',a:'Alpha',b:'Beta',winner:'Alpha',
+  date:new Date(Date.UTC(2026,9,i+1)).toISOString(),source:'archive'}));
+ const fixture={id:'agenda-cs2-45',game:'cs2',a:'Alpha',b:'Beta',date:iso(at+3600000),status:'upcoming',format:'Bo3'};
+ function step(before,minutes,p){
+  const time=iso(at+minutes*60000);
+  const research=p==null?new Map():new Map([[fixture.id,{approved:true,selected:'lightGBM',version:'x',probabilities:{lightGBM:p}}]]);
+  return updateJournal(before,[{...fixture,fetchedAt:time}],history,[],time,{},{},research);
+ }
+ const empty={schemaVersion:1,events:[]};
+ const first=step(empty,0,null);
+ const p=first.events.at(-1).record;
+ assert.ok(p.probability>=.55);
+ const opposite=p.pick==='Alpha'?.3:.7;
+ const next=step(first,5,opposite).events.at(-1).record;
+ assert.equal(next.model,p.model);
+ assert.equal(next.pick,p.pick);
+ assert.equal(next.modelSwitchHeld,true);
+ assert.equal(step(first,5,1-opposite).events.at(-1).record.model,'lightGBM@x');
+ assert.equal(step(empty,5,opposite).events.at(-1).record.model,'lightGBM@x');
+});
+
+test('missing Dust2 Bo1 can settle from its exact page and never from a mismatched score or URL',async()=>{
+ const sourceUrl='https://www.dust2.us/matches/123/alpha-vs-beta';
+ const record={game:'cs2',a:'Alpha',b:'Beta',kickoff:iso(at-3600000),createdAt:iso(at-4000000),
+  fixtureId:'dust-cs2-123',format:'Bo1',sourceUrl};
+ const page='<div class="match-page-header">'+names.map(n=>'<div class="team-name-container text-ellipsis">'+n+'</div>').join('')+
+  '<div class="match-page-header-day"><span class="time" data-date="'+(at-3600000)+'"></span></div>'+
+  '<div class="match-page-header-time">13 - 7</div><div class="navigation-sub-tabs"><a href="/matches/123/alpha-vs-beta" class="tab active">'+
+  teams+maps.replace(/<div class="map-container-map-name">Mirage.*$/,'');
+ assert.equal(dustDirectBo1(page,record,at)?.winner,'Alpha');
+ assert.equal(dustDirectBo1(page.replace('13 - 7','13 - 9'),record,at),null);
+ assert.equal(dustDirectBo1(page+' forfeit',record,at),null);
+ assert.equal(dustDirectBo1(page,{...record,sourceUrl:sourceUrl.replace('123','124')},at),null);
+ const result=await dustEvidence({schedule:[],finals:[]},[],[record],null,at,async url=>{
+  assert.equal(url,sourceUrl);return page;
+ });
+ assert.equal(result.reviewed[0]?.winner,'Alpha');
 });

@@ -701,5 +701,27 @@
     "observedAt": "2026-12-17T11:11:03.753Z",
     "mapCount": 1,
     "url": "https://www.hltv.org/matches/2401226/famalico-vs-abt-roman-imperium-cup-x"
+  },
+  {
+    "fixtureId": "agenda-cs2-1875955",
+    "format": "Bo3",
+    "a": "Without a Roof",
+    "b": "Marsborne",
+    "winner": "Without a Roof",
+    "scheduledAt": "2026-12-18T23:45:00.000Z",
+    "observedAt": "2026-12-19T20:08:00.000Z",
+    "resultKind": "technical",
+    "url": "https://www.hltv.org/matches/2401388/without-a-roof-vs-marsborne-nstlga-black-pearl-cup-2026"
+  },
+  {
+    "fixtureId": "dust-cs2-2401370",
+    "format": "Bo1",
+    "a": "BC.Game",
+    "b": "6yuBoJlbl",
+    "winner": "BC.Game",
+    "startedAt": "2026-12-19T05:30:00.000Z",
+    "observedAt": "2026-12-19T20:08:00.000Z",
+    "mapCount": 1,
+    "url": "https://www.dust2.us/matches/2401370/bcgame-vs-6yubojlbl"
   }
 ]

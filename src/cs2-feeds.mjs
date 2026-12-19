@@ -92,6 +92,32 @@ export function dustDetail(body,row){
  return {players,maps,veto,ratings:players.map(team=>team.map(p=>metrics.get(p)??null))};
 }
 
+function dustBo1Url(record){
+ if(record.format!=='Bo1')return null;
+ const id=/^dust-cs2-(\d+)$/.exec(record.fixtureId)?.[1];
+ if(!id)return null;
+ const url=record.sourceUrl;
+ return typeof url==='string'&&new RegExp('^https://www\\.dust2\\.us/matches/'+id+'/[a-z0-9-]+$').test(url)?url:null;
+}
+
+export function dustDirectBo1(body,record,at){
+ const url=dustBo1Url(record);
+ if(!url||!body.includes('href="'+new URL(url).pathname+'" class="tab active"'))return null;
+ const header=body.split('class="match-page-header"')[1]?.split('class="navigation-sub-tabs"')[0];
+ if(!header)return null;
+ const names=[...header.matchAll(/class="team-name-container text-ellipsis">([^<]+)</g)].map(m=>decode(m[1]));
+ const date=Number(/class="match-page-header-day"><span [^>]+data-date="(\d{13})"/.exec(header)?.[1]);
+ const score=/class="match-page-header-time">\s*(\d+)\s*-\s*(\d+)\s*</.exec(header)?.slice(1).map(Number);
+ if(names.length!==2||!score||!Number.isFinite(date)||Math.abs(date-Date.parse(record.kickoff))>15*60000)return null;
+ const wins=score[0]>score[1]?[1,0]:[0,1];
+ const detail=dustDetail(body,{a:names[0],b:names[1],status:'finished',format:'Bo1',wins});
+ if(detail?.maps.length!==1||detail.maps[0].score.some((n,i)=>n!==score[i]))return null;
+ const result=auditResult({fixtureId:record.fixtureId,a:names[0],b:names[1],format:'Bo1',
+  winner:names[wins.indexOf(1)],startedAt:new Date(date).toISOString(),
+  observedAt:new Date(at).toISOString(),mapCount:1,url},record,at);
+ return result&&{...result,source:'Dust2.us · страница матча'};
+}
+
 export async function dustFeed(at,request=html){
  const [schedule,finals]=await Promise.allSettled(['/matches','/results'].map(async(path,i)=>dustList(await request(origin+path),i===1,at)));
  return {schedule:schedule.value??[],finals:finals.value??[],scheduleOK:schedule.status==='fulfilled',resultsOK:finals.status==='fulfilled'};
@@ -133,6 +159,10 @@ export async function dustEvidence(feed,fixtures,tracked,previous,at,request=htm
   const result=auditResult({...x,fixtureId:r.fixtureId,startedAt:x.date,url:x.sourceUrl,mapCount:x.maps.length},{...r,format:x.format},Date.now());
   if(result)reviewed.push({...result,source:'Dust2.us · карты',matchedProviderId:x.id});
  }
+ const linkedIds=new Set(reviewed.map(r=>r.id));
+ const direct=tracked.filter(r=>!linkedIds.has(r.fixtureId)&&dustBo1Url(r)&&at-Date.parse(r.kickoff)>=45*60000);
+ const extra=await Promise.allSettled(rotate(direct,3).map(async r=>dustDirectBo1(await request(dustBo1Url(r)),r,at)));
+ reviewed.push(...extra.flatMap(r=>r.status==='fulfilled'&&r.value?[r.value]:[]));
  const enriched=fixtures.map(f=>{
   if(f.status!=='upcoming'||Date.parse(f.date)<=Date.now())return f;
   const linked=upcoming.filter(x=>near(x,f));

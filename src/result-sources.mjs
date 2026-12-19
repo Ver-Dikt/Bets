@@ -83,6 +83,7 @@ export function auditResult(entry,record,at){
   discipline:record.game,kind:'series',date:new Date(start).toISOString(),finishedAt:entry.finishedAt?new Date(end).toISOString():null,
   resultObservedAt:entry.finishedAt?null:new Date(end).toISOString(),
   a:record.a,b:record.b,winner,format:entry.format,resultKind:entry.resultKind,mapCount:entry.mapCount,
+  manualTechnical:entry.resultKind==='technical'?true:undefined,
   source:manualHosts[host]+' · ручная сверка',sourceUrl:sourceURL.href,verifiedReview:true};
  if(!result.resultKind&&entry.mapCount!=null&&verifiedMapCount(result)===null)return null;
  return result;
