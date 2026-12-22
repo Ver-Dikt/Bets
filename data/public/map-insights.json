@@ -1,21 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T14:21:35.010347+00:00",
+  "generatedAt": "2026-12-22T23:19:15.037166+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
   "historicalMaps": 34155,
   "insights": {
-    "oddslink-cs2-cs2%3Alaser-sahur%3A2026-12-22": {
-      "status": "missing-team-identifiers"
-    },
-    "oddslink-cs2-cs2%3Aimotion-rynox%3A2026-12-22": {
-      "status": "missing-team-identifiers"
-    },
-    "agenda-cs2-1882377": {
-      "status": "missing-team-identifiers"
-    },
-    "agenda-cs2-1882378": {
-      "status": "missing-team-identifiers"
-    },
     "agenda-cs2-1885393": {
       "status": "missing-team-identifiers"
     },
@@ -30,7 +18,7 @@
         "18773",
         "25193"
       ],
-      "availableAt": "2026-12-22T14:21:34.866470+00:00",
+      "availableAt": "2026-12-22T23:19:14.841257+00:00",
       "format": "Bo1",
       "maps": [
         {
@@ -104,7 +92,7 @@
         "16724",
         "441"
       ],
-      "availableAt": "2026-12-22T14:21:34.866470+00:00",
+      "availableAt": "2026-12-22T23:19:14.841257+00:00",
       "format": "Bo5",
       "maps": [
         {
@@ -187,7 +175,7 @@
         "3629",
         "22418"
       ],
-      "availableAt": "2026-12-22T14:21:34.866470+00:00",
+      "availableAt": "2026-12-22T23:19:14.841257+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -258,6 +246,12 @@
     "agenda-cs2-1885241": {
       "status": "missing-team-identifiers"
     },
+    "agenda-cs2-1882382": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1882379": {
+      "status": "missing-team-identifiers"
+    },
     "agenda-cs2-1885231": {
       "status": "missing-team-identifiers"
     },
@@ -281,7 +275,7 @@
         "21032",
         "22125"
       ],
-      "availableAt": "2026-12-22T14:21:34.866470+00:00",
+      "availableAt": "2026-12-22T23:19:14.841257+00:00",
       "format": null,
       "maps": [
         {
@@ -332,6 +326,9 @@
       "confirmedVeto": false,
       "caution": "Недостаточно данных о формате или наборе карт."
     },
+    "agenda-cs2-1865914": {
+      "status": "missing-team-identifiers"
+    },
     "oddslink-cs2-cs2%3Athehuns-wxm%3A2026-12-25": {
       "status": "map-analysis",
       "teamAMaps": 165,
@@ -340,7 +337,7 @@
         "9127",
         "25531"
       ],
-      "availableAt": "2026-12-22T14:21:34.866470+00:00",
+      "availableAt": "2026-12-22T23:19:14.841257+00:00",
       "format": null,
       "maps": [
         {
