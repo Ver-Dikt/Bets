@@ -1,37 +1,25 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T14:01:57.238070+00:00",
+  "generatedAt": "2026-12-23T23:14:40.166584+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
   "historicalMaps": 34155,
   "insights": {
-    "oddslink-cs2-cs2%3Aimotion-rynox%3A2026-12-23": {
-      "status": "missing-team-identifiers"
-    },
-    "oddslink-cs2-cs2%3Ateamshadowkek-vladr%3A2026-12-23": {
-      "status": "missing-team-identifiers"
-    },
-    "oddslink-cs2-cs2%3Aimotion-laser%3A2026-12-23": {
-      "status": "missing-team-identifiers"
-    },
-    "oddslink-cs2-cs2%3Alaser-rynox%3A2026-12-23": {
-      "status": "missing-team-identifiers"
-    },
-    "agenda-cs2-1882379": {
-      "status": "missing-team-identifiers"
-    },
-    "agenda-cs2-1885232": {
-      "status": "missing-team-identifiers"
-    },
-    "oddslink-cs2-cs2%3Ateamoverdrive-teamsolo%3A2026-12-23": {
-      "status": "missing-team-identifiers"
-    },
     "agenda-cs2-1885231": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1885406": {
       "status": "missing-team-identifiers"
     },
     "agenda-cs2-1882382": {
       "status": "missing-team-identifiers"
     },
-    "oddslink-cs2-cs2%3Aeacopenhagen-passionacademy%3A2026-12-24": {
+    "agenda-cs2-1885405": {
+      "status": "insufficient-maps",
+      "teamAMaps": 8,
+      "teamBMaps": 3,
+      "required": 10
+    },
+    "agenda-cs2-1882380": {
       "status": "missing-team-identifiers"
     },
     "agenda-cs2-1865905": {
@@ -51,7 +39,7 @@
         "21032",
         "22125"
       ],
-      "availableAt": "2026-12-23T14:01:57.107709+00:00",
+      "availableAt": "2026-12-23T23:14:39.962276+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -123,6 +111,83 @@
     "agenda-cs2-1865914": {
       "status": "missing-team-identifiers"
     },
+    "agenda-cs2-1885238": {
+      "status": "map-analysis",
+      "teamAMaps": 83,
+      "teamBMaps": 126,
+      "teamIds": [
+        "22861",
+        "22418"
+      ],
+      "availableAt": "2026-12-23T23:14:39.962276+00:00",
+      "format": "Bo3",
+      "maps": [
+        {
+          "map": "Dust2",
+          "probA": 0.41101238445399435,
+          "mapsA": 15,
+          "mapsB": 2
+        },
+        {
+          "map": "Mirage",
+          "probA": 0.591971838276589,
+          "mapsA": 9,
+          "mapsB": 15
+        },
+        {
+          "map": "Ancient",
+          "probA": 0.5184870178012668,
+          "mapsA": 27,
+          "mapsB": 32
+        },
+        {
+          "map": "Cache",
+          "probA": 0.546850856255669,
+          "mapsA": 6,
+          "mapsB": 21
+        },
+        {
+          "map": "Nuke",
+          "probA": 0.5205150700858038,
+          "mapsA": 9,
+          "mapsB": 20
+        },
+        {
+          "map": "Inferno",
+          "probA": 0.6097361803418236,
+          "mapsA": 6,
+          "mapsB": 18
+        },
+        {
+          "map": "Anubis",
+          "probA": 0.5429347462849157,
+          "mapsA": 6,
+          "mapsB": 13
+        }
+      ],
+      "lastMap": "2026-12-04T19:17:45.000Z",
+      "model": "Map Elo v2",
+      "confirmedVeto": false,
+      "scenarios": [
+        [
+          "Mirage",
+          "Ancient",
+          "Anubis"
+        ],
+        [
+          "Ancient",
+          "Mirage",
+          "Anubis"
+        ]
+      ],
+      "vetoEstimate": [
+        "Mirage",
+        "Ancient",
+        "Anubis"
+      ],
+      "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора.",
+      "seriesProbabilityA": 0.5765507985702297
+    },
     "oddslink-cs2-cs2%3Athehuns-wxm%3A2026-12-25": {
       "status": "map-analysis",
       "teamAMaps": 165,
@@ -131,7 +196,7 @@
         "9127",
         "25531"
       ],
-      "availableAt": "2026-12-23T14:01:57.107709+00:00",
+      "availableAt": "2026-12-23T23:14:39.962276+00:00",
       "format": null,
       "maps": [
         {
