@@ -1,30 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T06:24:02.023233+00:00",
+  "generatedAt": "2026-12-24T18:56:56.595393+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
   "historicalMaps": 34155,
   "insights": {
-    "agenda-cs2-1885231": {
-      "status": "missing-team-identifiers"
-    },
-    "agenda-cs2-1885406": {
-      "status": "missing-team-identifiers"
-    },
-    "agenda-cs2-1882382": {
-      "status": "missing-team-identifiers"
-    },
-    "oddslink-cs2-cs2%3Aeacopenhagen-passionacademy%3A2026-12-24": {
-      "status": "missing-team-identifiers"
-    },
-    "agenda-cs2-1885405": {
-      "status": "insufficient-maps",
-      "teamAMaps": 8,
-      "teamBMaps": 3,
-      "required": 10
-    },
-    "agenda-cs2-1882380": {
-      "status": "missing-team-identifiers"
-    },
     "agenda-cs2-1865905": {
       "status": "insufficient-maps",
       "teamAMaps": 174,
@@ -42,7 +21,7 @@
         "21032",
         "22125"
       ],
-      "availableAt": "2026-12-24T06:24:01.795566+00:00",
+      "availableAt": "2026-12-24T18:56:56.390241+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -122,7 +101,7 @@
         "22861",
         "22418"
       ],
-      "availableAt": "2026-12-24T06:24:01.795566+00:00",
+      "availableAt": "2026-12-24T18:56:56.390241+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -199,7 +178,7 @@
         "9127",
         "25531"
       ],
-      "availableAt": "2026-12-24T06:24:01.795566+00:00",
+      "availableAt": "2026-12-24T18:56:56.390241+00:00",
       "format": null,
       "maps": [
         {
@@ -250,6 +229,12 @@
       "confirmedVeto": false,
       "caution": "Недостаточно данных о формате или наборе карт."
     },
+    "agenda-cs2-1885239": {
+      "status": "insufficient-maps",
+      "teamAMaps": 33,
+      "teamBMaps": 4,
+      "required": 10
+    },
     "agenda-cs2-1884275": {
       "status": "missing-team-identifiers"
     },
@@ -258,6 +243,9 @@
       "teamAMaps": 293,
       "teamBMaps": 3,
       "required": 10
+    },
+    "agenda-cs2-1885233": {
+      "status": "missing-team-identifiers"
     }
   }
 }
