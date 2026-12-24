@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T23:14:40.166584+00:00",
+  "generatedAt": "2026-12-24T06:24:02.023233+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
   "historicalMaps": 34155,
   "insights": {
@@ -11,6 +11,9 @@
       "status": "missing-team-identifiers"
     },
     "agenda-cs2-1882382": {
+      "status": "missing-team-identifiers"
+    },
+    "oddslink-cs2-cs2%3Aeacopenhagen-passionacademy%3A2026-12-24": {
       "status": "missing-team-identifiers"
     },
     "agenda-cs2-1885405": {
@@ -39,7 +42,7 @@
         "21032",
         "22125"
       ],
-      "availableAt": "2026-12-23T23:14:39.962276+00:00",
+      "availableAt": "2026-12-24T06:24:01.795566+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -119,7 +122,7 @@
         "22861",
         "22418"
       ],
-      "availableAt": "2026-12-23T23:14:39.962276+00:00",
+      "availableAt": "2026-12-24T06:24:01.795566+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -196,7 +199,7 @@
         "9127",
         "25531"
       ],
-      "availableAt": "2026-12-23T23:14:39.962276+00:00",
+      "availableAt": "2026-12-24T06:24:01.795566+00:00",
       "format": null,
       "maps": [
         {
