@@ -1,18 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T18:56:56.595393+00:00",
+  "generatedAt": "2026-12-25T06:27:23.016219+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
   "historicalMaps": 34155,
   "insights": {
-    "agenda-cs2-1865905": {
-      "status": "insufficient-maps",
-      "teamAMaps": 174,
-      "teamBMaps": 4,
-      "required": 10
-    },
-    "agenda-cs2-1865913": {
-      "status": "missing-team-identifiers"
-    },
     "agenda-cs2-1865906": {
       "status": "map-analysis",
       "teamAMaps": 87,
@@ -21,7 +12,7 @@
         "21032",
         "22125"
       ],
-      "availableAt": "2026-12-24T18:56:56.390241+00:00",
+      "availableAt": "2026-12-25T06:27:22.805805+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -90,6 +81,12 @@
       "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора.",
       "seriesProbabilityA": 0.5183415388211824
     },
+    "oddslink-cs2-cs2%3Ajumbo-m33%3A2026-12-25": {
+      "status": "missing-team-identifiers"
+    },
+    "oddslink-cs2-cs2%3Amsklaners-partizanteam%3A2026-12-25": {
+      "status": "missing-team-identifiers"
+    },
     "agenda-cs2-1865914": {
       "status": "missing-team-identifiers"
     },
@@ -101,7 +98,7 @@
         "22861",
         "22418"
       ],
-      "availableAt": "2026-12-24T18:56:56.390241+00:00",
+      "availableAt": "2026-12-25T06:27:22.805805+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -170,6 +167,9 @@
       "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора.",
       "seriesProbabilityA": 0.5765507985702297
     },
+    "oddslink-cs2-cs2%3Ag300-komanda%3A2026-12-25": {
+      "status": "missing-team-identifiers"
+    },
     "oddslink-cs2-cs2%3Athehuns-wxm%3A2026-12-25": {
       "status": "map-analysis",
       "teamAMaps": 165,
@@ -178,7 +178,7 @@
         "9127",
         "25531"
       ],
-      "availableAt": "2026-12-24T18:56:56.390241+00:00",
+      "availableAt": "2026-12-25T06:27:22.805805+00:00",
       "format": null,
       "maps": [
         {
@@ -231,9 +231,15 @@
     },
     "agenda-cs2-1885239": {
       "status": "insufficient-maps",
-      "teamAMaps": 33,
-      "teamBMaps": 4,
+      "teamAMaps": 4,
+      "teamBMaps": 33,
       "required": 10
+    },
+    "oddslink-cs2-cs2%3Abadbeavers-invictadan%3A2026-12-25": {
+      "status": "missing-team-identifiers"
+    },
+    "oddslink-cs2-cs2%3Alunacy-rejectedbyall%3A2026-12-25": {
+      "status": "missing-team-identifiers"
     },
     "agenda-cs2-1884275": {
       "status": "missing-team-identifiers"
@@ -244,7 +250,22 @@
       "teamBMaps": 3,
       "required": 10
     },
+    "oddslink-cs2-cs2%3Arcsfxcrazytime97z-yatorogod%3A2026-12-25": {
+      "status": "missing-team-identifiers"
+    },
+    "oddslink-cs2-cs2%3Awinx-wordexe%3A2026-12-25": {
+      "status": "missing-team-identifiers"
+    },
+    "oddslink-cs2-cs2%3Asynergy-vpprodigy%3A2026-12-25": {
+      "status": "missing-team-identifiers"
+    },
+    "oddslink-cs2-cs2%3Aavtostopompogalaktike-nomorepain%3A2026-12-25": {
+      "status": "missing-team-identifiers"
+    },
     "agenda-cs2-1885233": {
+      "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1882384": {
       "status": "missing-team-identifiers"
     }
   }
