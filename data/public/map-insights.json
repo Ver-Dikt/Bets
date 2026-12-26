@@ -1,97 +1,64 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T06:14:28.036400+00:00",
+  "generatedAt": "2026-12-26T13:27:06.976017+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
   "historicalMaps": 34155,
   "insights": {
-    "agenda-cs2-1865908": {
-      "status": "insufficient-maps",
-      "teamAMaps": 4,
-      "teamBMaps": 87,
-      "required": 10
-    },
-    "oddslink-cs2-cs2%3Amsklaners-opgsypq0%3A2026-12-26": {
+    "agenda-cs2-1884278": {
       "status": "missing-team-identifiers"
     },
-    "oddslink-cs2-cs2%3Anepriehali-vpprodigy%3A2026-12-26": {
-      "status": "missing-team-identifiers"
-    },
-    "oddslink-cs2-cs2%3Anotime-yatorogod%3A2026-12-26": {
-      "status": "missing-team-identifiers"
-    },
-    "oddslink-cs2-cs2%3Arejectedbyall-weclear%3A2026-12-26": {
-      "status": "missing-team-identifiers"
-    },
-    "agenda-cs2-1885233": {
-      "status": "missing-team-identifiers"
-    },
-    "agenda-cs2-1865916": {
-      "status": "missing-team-identifiers"
-    },
-    "oddslink-cs2-cs2%3Aavtostopompogalaktike-strashilki%3A2026-12-26": {
-      "status": "missing-team-identifiers"
-    },
-    "oddslink-cs2-cs2%3Ajumbo-partizanteam%3A2026-12-26": {
-      "status": "missing-team-identifiers"
-    },
-    "oddslink-cs2-cs2%3Alunacy-n9mo4ka%3A2026-12-26": {
-      "status": "missing-team-identifiers"
-    },
-    "oddslink-cs2-cs2%3Anightmare-rcsfxcrazytime97z%3A2026-12-26": {
-      "status": "missing-team-identifiers"
-    },
-    "agenda-cs2-1885237": {
+    "agenda-cs2-1865909": {
       "status": "map-analysis",
-      "teamAMaps": 126,
-      "teamBMaps": 33,
+      "teamAMaps": 69,
+      "teamBMaps": 87,
       "teamIds": [
-        "22418",
-        "22420"
+        "22125",
+        "21032"
       ],
-      "availableAt": "2026-12-26T06:14:27.791055+00:00",
+      "availableAt": "2026-12-26T13:27:06.781094+00:00",
       "format": "Bo3",
       "maps": [
         {
           "map": "Dust2",
-          "probA": 0.4888243716021895,
-          "mapsA": 2,
-          "mapsB": 2
+          "probA": 0.4525798931796909,
+          "mapsA": 21,
+          "mapsB": 18
         },
         {
           "map": "Mirage",
-          "probA": 0.4091498716264313,
-          "mapsA": 15,
-          "mapsB": 4
+          "probA": 0.48989030287847635,
+          "mapsA": 10,
+          "mapsB": 18
         },
         {
           "map": "Ancient",
-          "probA": 0.44300037270744597,
-          "mapsA": 32,
-          "mapsB": 6
+          "probA": 0.46527977498240924,
+          "mapsA": 20,
+          "mapsB": 19
         },
         {
           "map": "Cache",
-          "probA": 0.39061490937411514,
-          "mapsA": 21,
-          "mapsB": 2
+          "probA": 0.5028234745357292,
+          "mapsA": 2,
+          "mapsB": 4
         },
         {
           "map": "Nuke",
-          "probA": 0.4630687740940256,
-          "mapsA": 20,
-          "mapsB": 7
+          "probA": 0.47934846055914593,
+          "mapsA": 0,
+          "mapsB": 4
         },
         {
           "map": "Inferno",
-          "probA": 0.33380734224993747,
-          "mapsA": 18,
-          "mapsB": 9
+          "probA": 0.5862784892770196,
+          "mapsA": 13,
+          "mapsB": 18
         },
         {
           "map": "Anubis",
-          "probA": 0.4231209267384438,
-          "mapsA": 13,
-          "mapsB": 0
+          "probA": 0.5081582991063197,
+          "mapsA": 2,
+          "mapsB": 3
         }
       ],
       "lastMap": "2026-12-04T19:17:45.000Z",
@@ -99,33 +66,34 @@
       "confirmedVeto": false,
       "scenarios": [
         [
-          "Nuke",
-          "Cache",
-          "Anubis"
+          "Anubis",
+          "Ancient",
+          "Mirage"
         ],
         [
-          "Cache",
-          "Nuke",
-          "Anubis"
+          "Ancient",
+          "Anubis",
+          "Mirage"
         ]
       ],
       "vetoEstimate": [
-        "Nuke",
-        "Cache",
-        "Anubis"
+        "Anubis",
+        "Ancient",
+        "Mirage"
       ],
-      "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора. По одной из карт у команды нет истории. Поправка отключена."
+      "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора.",
+      "seriesProbabilityA": 0.4816584611788178
     },
-    "agenda-cs2-1884277": {
-      "status": "insufficient-maps",
-      "teamAMaps": 8,
-      "teamBMaps": 3,
-      "required": 10
+    "agenda-cs2-1865917": {
+      "status": "missing-team-identifiers"
     },
-    "agenda-cs2-1884278": {
+    "oddslink-cs2-cs2%3Abeast-weptxyloidmelancholy%3A2026-12-27": {
       "status": "missing-team-identifiers"
     },
     "agenda-cs2-1882384": {
+      "status": "missing-team-identifiers"
+    },
+    "oddslink-cs2-cs2%3Apassionacademy-vasterasesport%3A2026-12-27": {
       "status": "missing-team-identifiers"
     }
   }
