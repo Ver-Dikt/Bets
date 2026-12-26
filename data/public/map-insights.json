@@ -1,12 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T13:27:06.976017+00:00",
+  "generatedAt": "2026-12-26T22:03:42.628580+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
   "historicalMaps": 34155,
   "insights": {
-    "agenda-cs2-1884278": {
-      "status": "missing-team-identifiers"
-    },
     "agenda-cs2-1865909": {
       "status": "map-analysis",
       "teamAMaps": 69,
@@ -15,7 +12,7 @@
         "22125",
         "21032"
       ],
-      "availableAt": "2026-12-26T13:27:06.781094+00:00",
+      "availableAt": "2026-12-26T22:03:42.440728+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -93,8 +90,20 @@
     "agenda-cs2-1882384": {
       "status": "missing-team-identifiers"
     },
+    "agenda-cs2-1885236": {
+      "status": "missing-team-identifiers"
+    },
+    "oddslink-cs2-cs2%3Aeacopenhagen-invictadan%3A2026-12-27": {
+      "status": "missing-team-identifiers"
+    },
     "oddslink-cs2-cs2%3Apassionacademy-vasterasesport%3A2026-12-27": {
       "status": "missing-team-identifiers"
+    },
+    "agenda-cs2-1884279": {
+      "status": "insufficient-maps",
+      "teamAMaps": 8,
+      "teamBMaps": 293,
+      "required": 10
     }
   }
 }
