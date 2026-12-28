@@ -1,161 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T22:28:10.612268+00:00",
+  "generatedAt": "2026-12-28T06:57:27.917671+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
   "historicalMaps": 34155,
   "insights": {
-    "agenda-cs2-1865899": {
-      "status": "map-analysis",
-      "teamAMaps": 65,
-      "teamBMaps": 69,
-      "teamIds": [
-        "23051",
-        "22125"
-      ],
-      "availableAt": "2026-12-27T22:28:10.354657+00:00",
-      "format": "Bo3",
-      "maps": [
-        {
-          "map": "Dust2",
-          "probA": 0.49072710485588,
-          "mapsA": 2,
-          "mapsB": 21
-        },
-        {
-          "map": "Ancient",
-          "probA": 0.42109727713838657,
-          "mapsA": 15,
-          "mapsB": 20
-        },
-        {
-          "map": "Mirage",
-          "probA": 0.4905288969906165,
-          "mapsA": 5,
-          "mapsB": 10
-        },
-        {
-          "map": "Cache",
-          "probA": 0.5020042511563471,
-          "mapsA": 3,
-          "mapsB": 2
-        },
-        {
-          "map": "Nuke",
-          "probA": 0.5470670174144706,
-          "mapsA": 16,
-          "mapsB": 0
-        },
-        {
-          "map": "Inferno",
-          "probA": 0.57707496064695,
-          "mapsA": 16,
-          "mapsB": 13
-        },
-        {
-          "map": "Anubis",
-          "probA": 0.5405131966284459,
-          "mapsA": 6,
-          "mapsB": 2
-        }
-      ],
-      "lastMap": "2026-12-04T19:17:45.000Z",
-      "model": "Map Elo v2",
-      "confirmedVeto": false,
-      "scenarios": [
-        [
-          "Nuke",
-          "Mirage",
-          "Cache"
-        ],
-        [
-          "Mirage",
-          "Nuke",
-          "Cache"
-        ]
-      ],
-      "vetoEstimate": [
-        "Nuke",
-        "Mirage",
-        "Cache"
-      ],
-      "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора. По одной из карт у команды нет истории. Поправка отключена."
-    },
-    "agenda-cs2-1865898": {
-      "status": "map-analysis",
-      "teamAMaps": 174,
-      "teamBMaps": 10,
-      "teamIds": [
-        "476",
-        "25531"
-      ],
-      "availableAt": "2026-12-27T22:28:10.354657+00:00",
-      "format": "Bo3",
-      "maps": [
-        {
-          "map": "Dust2",
-          "probA": 0.6740652710059475,
-          "mapsA": 54,
-          "mapsB": 4
-        },
-        {
-          "map": "Ancient",
-          "probA": 0.5287150501547827,
-          "mapsA": 36,
-          "mapsB": 3
-        },
-        {
-          "map": "Mirage",
-          "probA": 0.49662397652724444,
-          "mapsA": 0,
-          "mapsB": 1
-        },
-        {
-          "map": "Cache",
-          "probA": 0.5366988636203136,
-          "mapsA": 5,
-          "mapsB": 0
-        },
-        {
-          "map": "Nuke",
-          "probA": 0.5808562538042255,
-          "mapsA": 24,
-          "mapsB": 1
-        },
-        {
-          "map": "Inferno",
-          "probA": 0.620999552085758,
-          "mapsA": 33,
-          "mapsB": 0
-        },
-        {
-          "map": "Anubis",
-          "probA": 0.48502526532060036,
-          "mapsA": 9,
-          "mapsB": 1
-        }
-      ],
-      "lastMap": "2026-12-04T19:17:45.000Z",
-      "model": "Map Elo v2",
-      "confirmedVeto": false,
-      "scenarios": [
-        [
-          "Inferno",
-          "Mirage",
-          "Cache"
-        ],
-        [
-          "Mirage",
-          "Inferno",
-          "Cache"
-        ]
-      ],
-      "vetoEstimate": [
-        "Inferno",
-        "Mirage",
-        "Cache"
-      ],
-      "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора. По одной из карт у команды нет истории. Поправка отключена."
-    },
     "agenda-cs2-1885235": {
       "status": "missing-team-identifiers"
     },
@@ -176,7 +24,7 @@
         "786",
         "9847"
       ],
-      "availableAt": "2026-12-27T22:28:10.354657+00:00",
+      "availableAt": "2026-12-28T06:57:27.714529+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -253,7 +101,7 @@
         "11174",
         "4122"
       ],
-      "availableAt": "2026-12-27T22:28:10.354657+00:00",
+      "availableAt": "2026-12-28T06:57:27.714529+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -338,7 +186,7 @@
         "637",
         "25640"
       ],
-      "availableAt": "2026-12-27T22:28:10.354657+00:00",
+      "availableAt": "2026-12-28T06:57:27.714529+00:00",
       "format": null,
       "maps": [
         {
