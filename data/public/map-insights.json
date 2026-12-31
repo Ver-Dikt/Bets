@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T06:50:59.683774+00:00",
+  "generatedAt": "2026-12-31T19:58:58.928554+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
   "historicalMaps": 34155,
   "insights": {
@@ -30,7 +30,7 @@
         "22560",
         "22125"
       ],
-      "availableAt": "2026-12-31T06:50:59.495494+00:00",
+      "availableAt": "2026-12-31T19:58:58.722339+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -40,16 +40,16 @@
           "mapsB": 21
         },
         {
-          "map": "Ancient",
-          "probA": 0.6510388632986266,
-          "mapsA": 34,
-          "mapsB": 20
-        },
-        {
           "map": "Mirage",
           "probA": 0.44826067616860826,
           "mapsA": 0,
           "mapsB": 10
+        },
+        {
+          "map": "Ancient",
+          "probA": 0.6510388632986266,
+          "mapsA": 34,
+          "mapsB": 20
         },
         {
           "map": "Cache",
@@ -116,7 +116,7 @@
         "786",
         "9847"
       ],
-      "availableAt": "2026-12-31T06:50:59.495494+00:00",
+      "availableAt": "2026-12-31T19:58:58.722339+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -126,16 +126,16 @@
           "mapsB": 52
         },
         {
-          "map": "Ancient",
-          "probA": 0.7425620839196841,
-          "mapsA": 59,
-          "mapsB": 25
-        },
-        {
           "map": "Mirage",
           "probA": 0.5470081590533488,
           "mapsA": 45,
           "mapsB": 65
+        },
+        {
+          "map": "Ancient",
+          "probA": 0.7425620839196841,
+          "mapsA": 59,
+          "mapsB": 25
         },
         {
           "map": "Cache",
@@ -193,7 +193,7 @@
         "11174",
         "25640"
       ],
-      "availableAt": "2026-12-31T06:50:59.495494+00:00",
+      "availableAt": "2026-12-31T19:58:58.722339+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -203,16 +203,16 @@
           "mapsB": 0
         },
         {
-          "map": "Ancient",
-          "probA": 0.5652320546719235,
-          "mapsA": 25,
-          "mapsB": 1
-        },
-        {
           "map": "Mirage",
           "probA": 0.48457497079214656,
           "mapsA": 42,
           "mapsB": 4
+        },
+        {
+          "map": "Ancient",
+          "probA": 0.5652320546719235,
+          "mapsA": 25,
+          "mapsB": 1
         },
         {
           "map": "Cache",
@@ -261,65 +261,6 @@
       ],
       "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора. По одной из карт у команды нет истории. Поправка отключена."
     },
-    "oddslink-cs2-cs2%3Ashinden-turmadopagode%3A2027-01-02": {
-      "status": "map-analysis",
-      "teamAMaps": 255,
-      "teamBMaps": 112,
-      "teamIds": [
-        "11174",
-        "4122"
-      ],
-      "availableAt": "2026-12-31T06:50:59.495494+00:00",
-      "format": null,
-      "maps": [
-        {
-          "map": "Dust2",
-          "probA": 0.6176499908821614,
-          "mapsA": 50,
-          "mapsB": 29
-        },
-        {
-          "map": "Ancient",
-          "probA": 0.4056893322606633,
-          "mapsA": 25,
-          "mapsB": 35
-        },
-        {
-          "map": "Mirage",
-          "probA": 0.47832492466191007,
-          "mapsA": 42,
-          "mapsB": 5
-        },
-        {
-          "map": "Cache",
-          "probA": 0.49444810553873997,
-          "mapsA": 10,
-          "mapsB": 4
-        },
-        {
-          "map": "Nuke",
-          "probA": 0.6749183920359074,
-          "mapsA": 65,
-          "mapsB": 14
-        },
-        {
-          "map": "Inferno",
-          "probA": 0.6239358438098458,
-          "mapsA": 46,
-          "mapsB": 6
-        },
-        {
-          "map": "Anubis",
-          "probA": 0.5067363590871938,
-          "mapsA": 0,
-          "mapsB": 16
-        }
-      ],
-      "lastMap": "2026-12-04T19:17:45.000Z",
-      "model": "Map Elo v2",
-      "confirmedVeto": false,
-      "caution": "Недостаточно данных о формате или наборе карт."
-    },
     "agenda-cs2-1900138": {
       "status": "insufficient-maps",
       "teamAMaps": 123,
@@ -329,16 +270,10 @@
     "agenda-cs2-1904253": {
       "status": "missing-team-identifiers"
     },
-    "oddslink-cs2-cs2%3Aimperial-telas%3A2027-01-02": {
-      "status": "missing-team-identifiers"
-    },
     "agenda-cs2-1904254": {
       "status": "missing-team-identifiers"
     },
     "oddslink-cs2-cs2%3Agta6telas-paingaming%3A2027-01-03": {
-      "status": "missing-team-identifiers"
-    },
-    "oddslink-cs2-cs2%3Apaingaming-taotoma%3A2027-01-03": {
       "status": "missing-team-identifiers"
     },
     "agenda-cs2-1903126": {
@@ -355,8 +290,8 @@
         "24977",
         "22861"
       ],
-      "availableAt": "2026-12-31T06:50:59.495494+00:00",
-      "format": null,
+      "availableAt": "2026-12-31T19:58:58.722339+00:00",
+      "format": "Bo3",
       "maps": [
         {
           "map": "Dust2",
@@ -365,16 +300,16 @@
           "mapsB": 15
         },
         {
-          "map": "Ancient",
-          "probA": 0.577593162423272,
-          "mapsA": 15,
-          "mapsB": 27
-        },
-        {
           "map": "Mirage",
           "probA": 0.5566514502358735,
           "mapsA": 22,
           "mapsB": 9
+        },
+        {
+          "map": "Ancient",
+          "probA": 0.577593162423272,
+          "mapsA": 15,
+          "mapsB": 27
         },
         {
           "map": "Cache",
@@ -404,7 +339,25 @@
       "lastMap": "2026-12-04T19:17:45.000Z",
       "model": "Map Elo v2",
       "confirmedVeto": false,
-      "caution": "Недостаточно данных о формате или наборе карт."
+      "scenarios": [
+        [
+          "Dust2",
+          "Inferno",
+          "Mirage"
+        ],
+        [
+          "Inferno",
+          "Dust2",
+          "Mirage"
+        ]
+      ],
+      "vetoEstimate": [
+        "Dust2",
+        "Inferno",
+        "Mirage"
+      ],
+      "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора.",
+      "seriesProbabilityA": 0.6323895774649375
     },
     "agenda-cs2-1903128": {
       "status": "insufficient-maps",
