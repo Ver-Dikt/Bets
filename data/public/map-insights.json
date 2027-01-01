@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T07:15:35.465011+00:00",
+  "generatedAt": "2027-01-01T20:04:04.856543+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
   "historicalMaps": 34155,
   "insights": {
@@ -30,7 +30,7 @@
         "22560",
         "22125"
       ],
-      "availableAt": "2027-01-01T07:15:35.220882+00:00",
+      "availableAt": "2027-01-01T20:04:04.695675+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -116,7 +116,7 @@
         "786",
         "9847"
       ],
-      "availableAt": "2027-01-01T07:15:35.220882+00:00",
+      "availableAt": "2027-01-01T20:04:04.695675+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -193,7 +193,7 @@
         "11174",
         "25640"
       ],
-      "availableAt": "2027-01-01T07:15:35.220882+00:00",
+      "availableAt": "2027-01-01T20:04:04.695675+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -261,6 +261,65 @@
       ],
       "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора. По одной из карт у команды нет истории. Поправка отключена."
     },
+    "oddslink-cs2-cs2%3Ashinden-turmadopagode%3A2027-01-02": {
+      "status": "map-analysis",
+      "teamAMaps": 255,
+      "teamBMaps": 112,
+      "teamIds": [
+        "11174",
+        "4122"
+      ],
+      "availableAt": "2027-01-01T20:04:04.695675+00:00",
+      "format": null,
+      "maps": [
+        {
+          "map": "Dust2",
+          "probA": 0.6176499908821614,
+          "mapsA": 50,
+          "mapsB": 29
+        },
+        {
+          "map": "Mirage",
+          "probA": 0.47832492466191007,
+          "mapsA": 42,
+          "mapsB": 5
+        },
+        {
+          "map": "Ancient",
+          "probA": 0.4056893322606633,
+          "mapsA": 25,
+          "mapsB": 35
+        },
+        {
+          "map": "Cache",
+          "probA": 0.49444810553873997,
+          "mapsA": 10,
+          "mapsB": 4
+        },
+        {
+          "map": "Nuke",
+          "probA": 0.6749183920359074,
+          "mapsA": 65,
+          "mapsB": 14
+        },
+        {
+          "map": "Inferno",
+          "probA": 0.6239358438098458,
+          "mapsA": 46,
+          "mapsB": 6
+        },
+        {
+          "map": "Anubis",
+          "probA": 0.5067363590871938,
+          "mapsA": 0,
+          "mapsB": 16
+        }
+      ],
+      "lastMap": "2026-12-04T19:17:45.000Z",
+      "model": "Map Elo v2",
+      "confirmedVeto": false,
+      "caution": "Недостаточно данных о формате или наборе карт."
+    },
     "agenda-cs2-1900138": {
       "status": "insufficient-maps",
       "teamAMaps": 123,
@@ -268,6 +327,9 @@
       "required": 10
     },
     "agenda-cs2-1904253": {
+      "status": "missing-team-identifiers"
+    },
+    "oddslink-cs2-cs2%3Adkresports-imperial%3A2027-01-02": {
       "status": "missing-team-identifiers"
     },
     "agenda-cs2-1904254": {
@@ -290,7 +352,7 @@
         "24977",
         "22861"
       ],
-      "availableAt": "2027-01-01T07:15:35.220882+00:00",
+      "availableAt": "2027-01-01T20:04:04.695675+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -368,8 +430,87 @@
     "oddslink-cs2-cs2%3Afortress-wraithpcific%3A2027-01-04": {
       "status": "missing-team-identifiers"
     },
+    "polymarket-cs2-cs2-wraith-for10-2027-01-04": {
+      "status": "missing-team-identifiers"
+    },
     "oddslink-cs2-cs2%3Ainvictadnk-navijunior%3A2027-01-04": {
       "status": "missing-team-identifiers"
+    },
+    "polymarket-cs2-cs2-invict1-navij1-2027-01-04": {
+      "status": "map-analysis",
+      "teamAMaps": 33,
+      "teamBMaps": 223,
+      "teamIds": [
+        "22420",
+        "441"
+      ],
+      "availableAt": "2027-01-01T20:04:04.695675+00:00",
+      "format": "Bo3",
+      "maps": [
+        {
+          "map": "Dust2",
+          "probA": 0.4790163188528228,
+          "mapsA": 2,
+          "mapsB": 40
+        },
+        {
+          "map": "Mirage",
+          "probA": 0.2979232617550516,
+          "mapsA": 4,
+          "mapsB": 59
+        },
+        {
+          "map": "Ancient",
+          "probA": 0.6024629736360652,
+          "mapsA": 6,
+          "mapsB": 40
+        },
+        {
+          "map": "Cache",
+          "probA": 0.5427455348846534,
+          "mapsA": 2,
+          "mapsB": 8
+        },
+        {
+          "map": "Nuke",
+          "probA": 0.5460767920534082,
+          "mapsA": 7,
+          "mapsB": 20
+        },
+        {
+          "map": "Inferno",
+          "probA": 0.6340079643446351,
+          "mapsA": 9,
+          "mapsB": 22
+        },
+        {
+          "map": "Anubis",
+          "probA": 0.3943384612696449,
+          "mapsA": 0,
+          "mapsB": 26
+        }
+      ],
+      "lastMap": "2026-12-04T19:17:45.000Z",
+      "model": "Map Elo v2",
+      "confirmedVeto": false,
+      "scenarios": [
+        [
+          "Ancient",
+          "Anubis",
+          "Cache"
+        ],
+        [
+          "Anubis",
+          "Ancient",
+          "Cache"
+        ]
+      ],
+      "vetoEstimate": [
+        "Ancient",
+        "Anubis",
+        "Cache"
+      ],
+      "caution": "Набор карт оценён по архиву за 45 дней. Показаны оба варианта первого выбора. По одной из карт у команды нет истории. Поправка отключена."
     },
     "oddslink-cs2-cs2%3Amix5-thechampiongg%3A2027-01-06": {
       "status": "missing-team-identifiers"
