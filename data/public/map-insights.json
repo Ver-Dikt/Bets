@@ -1,14 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T20:04:04.856543+00:00",
+  "generatedAt": "2027-01-02T06:46:56.032030+00:00",
   "source": "verified bo3.gg map scores via MIT Aokua/csgopred map model",
   "historicalMaps": 34155,
   "insights": {
-    "agenda-cs2-1900161": {
-      "status": "insufficient-maps",
-      "teamAMaps": 188,
-      "teamBMaps": 5,
-      "required": 10
+    "oddslink-cs2-cs2%3A5star-thehuns%3A2027-01-02": {
+      "status": "missing-team-identifiers"
     },
     "agenda-cs2-1900162": {
       "status": "missing-team-identifiers"
@@ -30,7 +27,7 @@
         "22560",
         "22125"
       ],
-      "availableAt": "2027-01-01T20:04:04.695675+00:00",
+      "availableAt": "2027-01-02T06:46:55.898809+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -116,7 +113,7 @@
         "786",
         "9847"
       ],
-      "availableAt": "2027-01-01T20:04:04.695675+00:00",
+      "availableAt": "2027-01-02T06:46:55.898809+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -193,7 +190,7 @@
         "11174",
         "25640"
       ],
-      "availableAt": "2027-01-01T20:04:04.695675+00:00",
+      "availableAt": "2027-01-02T06:46:55.898809+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -269,7 +266,7 @@
         "11174",
         "4122"
       ],
-      "availableAt": "2027-01-01T20:04:04.695675+00:00",
+      "availableAt": "2027-01-02T06:46:55.898809+00:00",
       "format": null,
       "maps": [
         {
@@ -352,7 +349,7 @@
         "24977",
         "22861"
       ],
-      "availableAt": "2027-01-01T20:04:04.695675+00:00",
+      "availableAt": "2027-01-02T06:46:55.898809+00:00",
       "format": "Bo3",
       "maps": [
         {
@@ -444,7 +441,7 @@
         "22420",
         "441"
       ],
-      "availableAt": "2027-01-01T20:04:04.695675+00:00",
+      "availableAt": "2027-01-02T06:46:55.898809+00:00",
       "format": "Bo3",
       "maps": [
         {
